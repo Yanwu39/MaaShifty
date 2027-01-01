@@ -1,0 +1,271 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "ShopHub_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_InShopReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      "ShopHub_OpenFromLobby",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "ShopHub_OpenFromLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/entry_shop.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 1124,
+    "post_delay": 1268,
+    "max_hit": 3,
+    "next": [
+      "ShopHub_WaitEntryLoaded"
+    ]
+  },
+  "ShopHub_InShopReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/common_shop_header.png",
+        "roi": [
+          105,
+          455,
+          210,
+          85
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_Stage1_Common"
+    ]
+  },
+  "ShopHub_Stage1_Common": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_EnableCommonShop",
+      "ShopHub_Stage2_Arena"
+    ]
+  },
+  "ShopHub_EnableCommonShop": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_Start"
+    ]
+  },
+  "ShopHub_Stage2_Arena": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_EnableArenaShop",
+      "ShopHub_Stage3_Scrap"
+    ]
+  },
+  "ShopHub_EnableArenaShop": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ArenaShop_Entry"
+    ]
+  },
+  "ShopHub_Stage3_Scrap": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_EnableScrapShop",
+      "Common_BackToLobby"
+    ]
+  },
+  "ShopHub_EnableScrapShop": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Entry"
+    ]
+  },
+  "ShopHub_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 8,
+    "next": [
+      "ShopHub_InShopReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "ShopHub_OpenFromLobby",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  }
+}

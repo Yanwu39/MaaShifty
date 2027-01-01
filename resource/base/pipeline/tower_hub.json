@@ -1,0 +1,1334 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Tower_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 35000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_EscapeRankingPage",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_CloseDrawerX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      "Tower_AtHubAlready",
+      "Tower_ArkReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Tower_OpenArk",
+      {
+        "name": "Tower_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Tower_FailToArkHub"
+    ]
+  },
+  "Tower_OpenArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 698,
+    "post_delay": 2600,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Tower_WaitEntryLoaded"
+    ]
+  },
+  "Tower_ArkReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/ark_header.png",
+        "roi": [
+          0,
+          12,
+          120,
+          62
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_PreGate_AnyEnabled"
+    ]
+  },
+  "Tower_PreGate_AnyEnabled": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Gate_NeedHub_Corp",
+      "Tower_Gate_NeedHub_Main",
+      "Tower_Gate_NoneDone"
+    ],
+    "on_error": [
+      "Tower_ExitToArkHub"
+    ]
+  },
+  "Tower_Gate_NeedHub_Corp": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_OpenTowerHub"
+    ]
+  },
+  "Tower_Gate_NeedHub_Main": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_OpenTowerHub"
+    ]
+  },
+  "Tower_Gate_NoneDone": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_ExitToArkHub"
+    ]
+  },
+  "Tower_OpenTowerHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 25000,
+    "max_hit": 4,
+    "next": [
+      "Tower_AtHubAlready",
+      {
+        "name": "Tower_ClickArkCard",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_ClickArkCardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Tower_FailToArkHub"
+    ]
+  },
+  "Tower_ClickArkCard": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "tower/entry_tower_card.png",
+        "roi": [
+          425,
+          455,
+          185,
+          75
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          455,
+          340,
+          125,
+          125
+        ]
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Tower_ClickArkCardOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "无限之塔"
+        ],
+        "roi": [
+          425,
+          455,
+          185,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          455,
+          340,
+          125,
+          125
+        ]
+      }
+    },
+    "pre_delay": 636,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Tower_AtHubAlready": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "正常开启"
+        ],
+        "roi": [
+          400,
+          405,
+          280,
+          210
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Stage_CorpGate"
+    ]
+  },
+  "Tower_Stage_CorpGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Corp_Enabled",
+      "Tower_Corp_Disabled"
+    ],
+    "on_error": [
+      "Tower_Stage_MainGate"
+    ]
+  },
+  "Tower_Corp_Enabled": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Corp_CheckCol1"
+    ]
+  },
+  "Tower_Corp_Disabled": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Stage_MainGate"
+    ]
+  },
+  "Tower_Stage_MainGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Main_Enabled",
+      "Tower_Main_Disabled"
+    ],
+    "on_error": [
+      "Tower_ExitToArkHub"
+    ]
+  },
+  "Tower_Main_Enabled": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_Main_EnterHubCard"
+    ]
+  },
+  "Tower_Main_Disabled": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_ExitToArkHub"
+    ]
+  },
+  "Tower_WaitLoading": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^LOADING",
+          "^LOAD",
+          "^\\s*PILGRIM\\s*$",
+          "^\\s*ELYSION\\s*$",
+          "^\\s*TETRA\\s*$",
+          "^\\s*MISSILIS\\s*$",
+          "^\\s*INDUSTRY\\s*$",
+          "^\\s*ABNORMAL\\s*$",
+          "CONNECT\\s*TO\\s*SYSTEM"
+        ],
+        "roi": [
+          220,
+          560,
+          280,
+          190
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 2500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1000
+  },
+  "Tower_ClickAutoNextCheckbox": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "自动挑战下一关",
+          "自动挑战"
+        ],
+        "roi": [
+          470,
+          1072,
+          205,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          445,
+          1091,
+          24,
+          24
+        ]
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10
+  },
+  "Tower_RetryClickEnterBattle": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          410,
+          1140,
+          290,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10
+  },
+  "Tower_CloseDrawerX": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "关卡信息",
+          "自动挑战下一关"
+        ],
+        "roi": [
+          470,
+          695,
+          205,
+          430
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          680,
+          666,
+          24,
+          24
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "Tower_ClickBackInTower": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/btn_back.png",
+        "roi": [
+          0,
+          1165,
+          175,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 1450,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "Tower_BattleClickAimOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          22,
+          28,
+          28,
+          28
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 1200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  },
+  "Tower_BattleAlive_BurstOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1800
+  },
+  "Tower_BattleClickBurstOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          86,
+          28,
+          66,
+          28
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 1200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60
+  },
+  "Tower_BattleAlive_AimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1800
+  },
+  "Tower_BattleAlive_AutoOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1800
+  },
+  "Tower_EscapeRankingPage": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "排名信息"
+        ],
+        "roi": [
+          200,
+          65,
+          320,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          20,
+          1185,
+          130,
+          55
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 1450,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "Tower_VictoryExhaustedDismiss": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*3(?:$|[^0-9])",
+          "剩余次数\\s*[0Oo]"
+        ],
+        "roi": [
+          475,
+          1212,
+          225,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          220,
+          1095,
+          280,
+          55
+        ]
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1820,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  },
+  "Tower_VictoryExhaustedToast": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "已超出每日通关次数限制",
+          "超出每日通关次数"
+        ],
+        "roi": [
+          140,
+          560,
+          440,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          220,
+          1095,
+          280,
+          55
+        ]
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1820,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  },
+  "Tower_VictoryNextStage": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "下一关卡",
+          "下一关"
+        ],
+        "roi": [
+          470,
+          1165,
+          230,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 100
+  },
+  "Tower_ResultWaitForNext": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "点击进行下一步",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1060,
+          440,
+          170
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 512,
+    "post_delay": 2000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 4000,
+    "max_hit": 100,
+    "next": [
+      "Tower_VictoryExhaustedDismiss",
+      "Tower_VictoryExhaustedToast",
+      "Tower_VictoryNextStage",
+      "Tower_DismissDefeatBanner",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "Tower_WaitLoading",
+      "Tower_BattleAlive_BurstOrange",
+      "Tower_BattleAlive_AimOrange",
+      "Tower_BattleAlive_AutoOCR",
+      "Tower_DismissResult",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Tower_ResultWaitResume"
+    ]
+  },
+  "Tower_ResultWaitResume": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 100
+  },
+  "Tower_DismissResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "点击进行下一步",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1060,
+          440,
+          170
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 746,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 100
+  },
+  "Tower_DismissDefeatBanner": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*DEFEAT\\s*$",
+          "^\\s*FAILED\\s*$",
+          "OPERATION\\s*FAILED",
+          "TIME\\s*OVER",
+          "作战失败",
+          "任务失败",
+          "战败",
+          "逾时"
+        ],
+        "roi": [
+          80,
+          100,
+          560,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          35,
+          1173,
+          33,
+          31
+        ]
+      }
+    },
+    "pre_delay": 784,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 15
+  },
+  "Tower_ReturnedToArkHub": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/ark_header.png",
+        "roi": [
+          0,
+          12,
+          120,
+          62
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_ExitToArkHub"
+    ]
+  },
+  "Tower_ReturnedToLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Tower_ExitToArkHub"
+    ]
+  },
+  "Tower_ExitToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 30000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Tower_EscapeRankingPage",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_CloseDrawerX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Ark_HubConfirmed",
+      {
+        "name": "Tower_ClickBackInTower",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk"
+    ],
+    "on_error": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Tower_FailToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 60000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Tower_EscapeRankingPage",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_CloseDrawerX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Ark_FailHubReached",
+      {
+        "name": "Tower_ClickBackInTower",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "Tower_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 35000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_EscapeRankingPage",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_CloseDrawerX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      "Tower_AtHubAlready",
+      "Tower_ArkReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Tower_OpenArk",
+      {
+        "name": "Tower_WaitLoading",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Tower_FailToArkHub"
+    ]
+  }
+}

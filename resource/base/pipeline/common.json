@@ -1,0 +1,705 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Common_BackToLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 20000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRaidResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_CloseDrawerX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk"
+    ],
+    "on_error": [
+      "Common_BackEscapeAndRetry"
+    ]
+  },
+  "Common_BackEscapeAndRetry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "ClickKey",
+      "param": {
+        "key": [
+          4
+        ]
+      }
+    },
+    "pre_delay": 819,
+    "post_delay": 1382,
+    "max_hit": 3,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Common_AndroidBackKey": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "ClickKey",
+      "param": {
+        "key": [
+          4
+        ]
+      }
+    },
+    "pre_delay": 1356,
+    "post_delay": 518,
+    "max_hit": 6
+  },
+  "Common_LobbyCheck": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0
+  },
+  "Common_LobbyCheckArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0
+  },
+  "Common_ClickHomeButton": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/btn_home.png",
+        "roi": [
+          130,
+          1165,
+          120,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 717,
+    "post_delay": 665,
+    "max_hit": 6
+  },
+  "Common_ClickBackButton": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/btn_back.png",
+        "roi": [
+          0,
+          1165,
+          175,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 519,
+    "post_delay": 598,
+    "max_hit": 8
+  },
+  "Common_ClosePopupBlue": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "startup/notice_close_x.png",
+          "startup/event_close_x.png",
+          "common/btn_close_x.png"
+        ],
+        "roi": [
+          420,
+          20,
+          300,
+          660
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 1173,
+    "post_delay": 1231,
+    "max_hit": 10
+  },
+  "Common_ClosePopupWhiteMask": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "common/btn_close_x_white_mask.png",
+          "common/btn_close_x_white_small_mask.png",
+          "common/btn_close_x_white_large_mask.png"
+        ],
+        "roi": [
+          420,
+          20,
+          300,
+          660
+        ],
+        "threshold": 0.72,
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 914,
+    "post_delay": 1146,
+    "max_hit": 10
+  },
+  "Common_ClosePopupDark": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/btn_close_x_dark.png",
+        "roi": [
+          420,
+          20,
+          300,
+          660
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 721,
+    "post_delay": 1099,
+    "max_hit": 8
+  },
+  "Common_DismissRewardOverlay": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/reward_overlay.png",
+        "roi": [
+          220,
+          340,
+          280,
+          340
+        ],
+        "threshold": 0.8
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          960,
+          360,
+          150
+        ]
+      }
+    },
+    "pre_delay": 773,
+    "post_delay": 1093,
+    "max_hit": 60
+  },
+  "Common_DismissRewardOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击领取奖励"
+        ],
+        "roi": [
+          180,
+          700,
+          360,
+          300
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          960,
+          360,
+          150
+        ]
+      }
+    },
+    "pre_delay": 701,
+    "post_delay": 874,
+    "max_hit": 60
+  },
+  "Common_DismissRaidResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "单人突击最终排名",
+          "RAID\\s*RESULT"
+        ],
+        "roi": [
+          140,
+          320,
+          440,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1080,
+          360,
+          120
+        ]
+      }
+    },
+    "pre_delay": 724,
+    "post_delay": 1386,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "Common_DismissFlashSaleConfirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/flash_sale_confirm_text.png",
+        "roi": [
+          80,
+          520,
+          560,
+          120
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 612,
+    "post_delay": 748,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 20,
+    "next": [
+      "Common_DismissFlashSaleConfirmClick"
+    ]
+  },
+  "Common_DismissFlashSaleConfirmClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "确认",
+          "确定"
+        ],
+        "roi": [
+          360,
+          755,
+          300,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 734,
+    "post_delay": 1186,
+    "max_hit": 20
+  },
+  "Common_DismissFlashSale": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/flash_sale_close.png",
+        "roi": [
+          220,
+          1150,
+          280,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1142,
+    "max_hit": 20
+  },
+  "Common_HandleDisconnect": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "重新连接",
+          "断开连接",
+          "重连"
+        ],
+        "roi": [
+          60,
+          440,
+          600,
+          480
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 681,
+    "post_delay": 3000,
+    "max_hit": 5
+  },
+  "Common_HandleNetworkError": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "重试",
+          "网络异常"
+        ],
+        "roi": [
+          60,
+          440,
+          600,
+          480
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 1006,
+    "post_delay": 2500,
+    "max_hit": 5
+  },
+  "Common_TimeoutFallback": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "StopTask"
+    },
+    "pre_delay": 627,
+    "post_delay": 970,
+    "post_wait_freezes": 0,
+    "max_hit": 1
+  },
+  "Common_FailAfterLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 25000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRaidResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Tower_CloseDrawerX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Common_FailBackEscape",
+      "Common_FailTrigger"
+    ]
+  },
+  "Common_FailBackEscape": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "ClickKey",
+      "param": {
+        "key": [
+          4
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 1280,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Common_FailLobbyReached": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 300,
+    "max_hit": 2,
+    "next": [
+      "Common_FailMarkTask"
+    ]
+  },
+  "Common_FailLobbyReachedArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 300,
+    "max_hit": 2,
+    "next": [
+      "Common_FailMarkTask"
+    ]
+  },
+  "Common_FailTrigger": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 300,
+    "max_hit": 2,
+    "next": [
+      "Common_FailMarkTask"
+    ]
+  },
+  "Common_FailMarkTask": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "__MAASHIFTY_TASK_FAILED__"
+        ],
+        "roi": [
+          0,
+          0,
+          100,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1
+  }
+}

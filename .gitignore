@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# MaaFramework / MaaDebugger runtime artifacts
+debug/
+crash/
+*.log
+maa.log
+.hotreload
+logs/
+captures/
+screenshots/
+
+# Local configs, databases, design notes & OS files
+local.properties
+config.local.*
+*.db
+*.sqlite
+*.sqlite3
+DESIGN.md
+.local-build/
+dist/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Signing keys, certificates & secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.bks
+signing.properties
+keystore.properties
+.env
+.env.*
+
+# Stray build outputs, archives & temp files
+*.apk
+*.aab
+*.apks
+*.zip
+build/
+.gradle/
+tmp/
+temp/
+*.bak
+*.tmp

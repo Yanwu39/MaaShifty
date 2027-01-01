@@ -1,0 +1,3283 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Interception_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 35000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_EntryDismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_EntryBackFromPrep",
+        "jump_back": true
+      },
+      "Interception_AtAnomalyHub",
+      "Interception_AtAnomalyHubHeader",
+      "Interception_AtNormalHub",
+      "Interception_AtNormalHubSpecial",
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Interception_OpenFromArk",
+      "Interception_OpenFromArkOCR",
+      "Interception_OpenArk",
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_ExitToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Interception_EntryDismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_EntryBackFromPrep",
+        "jump_back": true
+      },
+      "Ark_HubConfirmed",
+      "Interception_ExitHandoffAnomaly",
+      "Interception_ExitHandoffNormal",
+      "Interception_ExitHandoffNormalSpecial",
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk"
+    ],
+    "on_error": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Interception_ExitHandoffAnomaly": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "异常个体"
+        ],
+        "roi": [
+          0,
+          14,
+          280,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Interception_ExitHandoffNormal": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_d_label.png",
+        "roi": [
+          45,
+          480,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Interception_ExitHandoffNormalSpecial": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊目标拦截战",
+          "特殊目标"
+        ],
+        "roi": [
+          215,
+          835,
+          460,
+          240
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Interception_EntryDismissResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1085,
+          440,
+          90
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1090,
+          360,
+          62
+        ]
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1420,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "Interception_EntryBackFromPrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          24,
+          1184,
+          104,
+          48
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 1384,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4
+  },
+  "Interception_OpenArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 698,
+    "post_delay": 2600,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Interception_WaitEntryLoaded"
+    ]
+  },
+  "Interception_OpenFromArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/entry_interception.png",
+        "roi": [
+          105,
+          1005,
+          195,
+          80
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          132,
+          920,
+          136,
+          110
+        ]
+      }
+    },
+    "pre_delay": 654,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Interception_WaitEntryLoaded"
+    ]
+  },
+  "Interception_OpenFromArkOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "拦截战"
+        ],
+        "roi": [
+          105,
+          1005,
+          195,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          132,
+          920,
+          136,
+          110
+        ]
+      }
+    },
+    "pre_delay": 648,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Interception_WaitEntryLoaded"
+    ]
+  },
+  "Interception_AtAnomalyHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "挑\\s*战"
+        ],
+        "roi": [
+          220,
+          1005,
+          280,
+          82
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Interception_HubRouter"
+    ]
+  },
+  "Interception_AtAnomalyHubHeader": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "异常个体"
+        ],
+        "roi": [
+          0,
+          14,
+          280,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Interception_HubRouter"
+    ]
+  },
+  "Interception_AtNormalHub": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_d_label.png",
+        "roi": [
+          45,
+          480,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Interception_HubRouter"
+    ]
+  },
+  "Interception_AtNormalHubSpecial": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊目标拦截战",
+          "特殊目标"
+        ],
+        "roi": [
+          215,
+          835,
+          460,
+          240
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Interception_HubRouter"
+    ]
+  },
+  "Interception_HubRouter": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_Mode_Normal",
+      "Interception_Mode_Anomaly"
+    ],
+    "on_error": [
+      "Interception_ExitToArkHub"
+    ]
+  },
+  "Interception_Hub_Exhausted": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*3(?:$|[^0-9])"
+        ],
+        "roi": [
+          25,
+          95,
+          260,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Interception_ExitToArkHub"
+    ]
+  },
+  "Interception_Mode_Normal": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_Normal_EnsureTab"
+    ]
+  },
+  "Interception_Mode_Anomaly": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_Anomaly_EnsureTab"
+    ]
+  },
+  "Interception_Normal_EnsureTab": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 4,
+    "next": [
+      "Interception_Hub_Exhausted",
+      "Interception_Normal_TabReady",
+      "Interception_Normal_TabReadySpecial",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_SwitchToNormalTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_Normal_TabReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_d_label.png",
+        "roi": [
+          45,
+          480,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_Normal_SelectLevel"
+    ]
+  },
+  "Interception_Normal_TabReadySpecial": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊目标拦截战",
+          "特殊目标"
+        ],
+        "roi": [
+          215,
+          835,
+          460,
+          240
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_Normal_SelectLevel"
+    ]
+  },
+  "Interception_SwitchToNormalTab": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "挑\\s*战"
+        ],
+        "roi": [
+          220,
+          1005,
+          280,
+          82
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          468,
+          1136,
+          64,
+          64
+        ]
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1286,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Interception_Normal_SelectLevel": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 4,
+    "next": [
+      "Interception_Hub_Exhausted",
+      "Interception_Level_D",
+      "Interception_Level_S",
+      "Interception_Level_Special",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_Level_D": {
+    "enabled": false,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_d_label.png",
+        "roi": [
+          45,
+          480,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          72,
+          360,
+          118,
+          190
+        ]
+      }
+    },
+    "pre_delay": 634,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitNormalPrepLoaded"
+    ]
+  },
+  "Interception_Level_S": {
+    "enabled": false,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_s_label.png",
+        "roi": [
+          505,
+          575,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          535,
+          445,
+          118,
+          190
+        ]
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitNormalPrepLoaded"
+    ]
+  },
+  "Interception_Level_Special": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊目标拦截战",
+          "特殊目标"
+        ],
+        "roi": [
+          215,
+          835,
+          460,
+          240
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          320,
+          900,
+          250,
+          115
+        ]
+      }
+    },
+    "pre_delay": 646,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitNormalPrepLoaded"
+    ]
+  },
+  "Interception_WaitNormalPrepLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 6,
+    "next": [
+      "Interception_PrepConfirmed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Interception_RetryNormalLevel",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_RetryNormalLevel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_d_label.png",
+        "roi": [
+          45,
+          480,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Interception_Normal_SelectLevel"
+    ]
+  },
+  "Interception_Anomaly_EnsureTab": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 4,
+    "next": [
+      "Interception_Hub_Exhausted",
+      "Interception_Anomaly_TabReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_SwitchToAnomalyTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_Anomaly_TabReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "挑\\s*战"
+        ],
+        "roi": [
+          220,
+          1005,
+          280,
+          82
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_Anomaly_SelectBoss"
+    ]
+  },
+  "Interception_SwitchToAnomalyTab": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "异常个体"
+        ],
+        "roi": [
+          555,
+          1210,
+          165,
+          45
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          598,
+          1136,
+          64,
+          64
+        ]
+      }
+    },
+    "pre_delay": 622,
+    "post_delay": 1294,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Interception_Anomaly_SelectBoss": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 900,
+    "timeout": 28000,
+    "max_hit": 4,
+    "next": [
+      "Interception_Hub_Exhausted",
+      "Interception_Boss_Kraken",
+      "Interception_Boss_Mirror",
+      "Interception_Boss_Indivilia",
+      "Interception_Boss_Ultra",
+      "Interception_Boss_Harvester",
+      {
+        "name": "Interception_Anomaly_RotateNext",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_Boss_Kraken": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "克拉肯",
+          "拉肯"
+        ],
+        "roi": [
+          190,
+          930,
+          340,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          290,
+          1012,
+          140,
+          32
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 2800,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitAnomalyPrepLoaded"
+    ]
+  },
+  "Interception_Boss_Mirror": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "镜像容器",
+          "镜像"
+        ],
+        "roi": [
+          190,
+          930,
+          340,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          290,
+          1012,
+          140,
+          32
+        ]
+      }
+    },
+    "pre_delay": 628,
+    "post_delay": 2800,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitAnomalyPrepLoaded"
+    ]
+  },
+  "Interception_Boss_Indivilia": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "茵迪维利亚",
+          "迪维利亚"
+        ],
+        "roi": [
+          190,
+          930,
+          340,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          290,
+          1012,
+          140,
+          32
+        ]
+      }
+    },
+    "pre_delay": 632,
+    "post_delay": 2800,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitAnomalyPrepLoaded"
+    ]
+  },
+  "Interception_Boss_Ultra": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "过激派",
+          "激派"
+        ],
+        "roi": [
+          190,
+          930,
+          340,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          290,
+          1012,
+          140,
+          32
+        ]
+      }
+    },
+    "pre_delay": 636,
+    "post_delay": 2800,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitAnomalyPrepLoaded"
+    ]
+  },
+  "Interception_Boss_Harvester": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "死神"
+        ],
+        "roi": [
+          190,
+          930,
+          340,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          290,
+          1012,
+          140,
+          32
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 2800,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_WaitAnomalyPrepLoaded"
+    ]
+  },
+  "Interception_Anomaly_RotateNext": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "挑\\s*战"
+        ],
+        "roi": [
+          220,
+          1005,
+          280,
+          82
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          556,
+          948,
+          34,
+          34
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 1420,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 14
+  },
+  "Interception_WaitAnomalyPrepLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 6,
+    "next": [
+      "Interception_PrepConfirmed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_WaitPrep_RetryChallenge",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_PrepConfirmed": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_SquadRouter"
+    ]
+  },
+  "Interception_SquadRouter": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_Default",
+      "Interception_Squad_Select01",
+      "Interception_Squad_Select02",
+      "Interception_Squad_Select03",
+      "Interception_Squad_Select04",
+      "Interception_Squad_Select05"
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_Default": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_Select01": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_Ensure01"
+    ]
+  },
+  "Interception_Squad_Ensure01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 6000,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_01_Selected",
+      {
+        "name": "Interception_Squad_01_Click",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_01_Selected": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          302,
+          820,
+          74,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          55,
+          230,
+          255
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_01_Click": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          316,
+          834,
+          46,
+          32
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Interception_Squad_Select02": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_Ensure02"
+    ]
+  },
+  "Interception_Squad_Ensure02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 6000,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_02_Selected",
+      {
+        "name": "Interception_Squad_02_Click",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_02_Selected": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          381,
+          820,
+          72,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          55,
+          230,
+          255
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_02_Click": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          394,
+          834,
+          44,
+          32
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Interception_Squad_Select03": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_Ensure03"
+    ]
+  },
+  "Interception_Squad_Ensure03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 6000,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_03_Selected",
+      {
+        "name": "Interception_Squad_03_Click",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_03_Selected": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          456,
+          820,
+          76,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          55,
+          230,
+          255
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_03_Click": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          472,
+          834,
+          42,
+          32
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Interception_Squad_Select04": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_Ensure04"
+    ]
+  },
+  "Interception_Squad_Ensure04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 6000,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_04_Selected",
+      {
+        "name": "Interception_Squad_04_Click",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_04_Selected": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          532,
+          820,
+          80,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          55,
+          230,
+          255
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_04_Click": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          552,
+          834,
+          38,
+          32
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Interception_Squad_Select05": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_Ensure05"
+    ]
+  },
+  "Interception_Squad_Ensure05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 6000,
+    "max_hit": 10,
+    "next": [
+      "Interception_Squad_05_Selected",
+      {
+        "name": "Interception_Squad_05_Click",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_05_Selected": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          608,
+          820,
+          84,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          55,
+          230,
+          255
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Squad_05_Click": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          630,
+          834,
+          36,
+          32
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Interception_WaitPrep_RetryChallenge": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "挑\\s*战"
+        ],
+        "roi": [
+          220,
+          1005,
+          280,
+          82
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          290,
+          1012,
+          140,
+          32
+        ]
+      }
+    },
+    "pre_delay": 524,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Interception_PrepLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 30,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_ResultClick",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "Interception_Prep_ExhaustedOCR",
+      "Interception_Prep_QuickBattleOrange",
+      "Interception_Prep_EnterBattleRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Interception_Prep_AllGrayCheck"
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  },
+  "Interception_ResultClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1085,
+          440,
+          90
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1090,
+          360,
+          62
+        ]
+      }
+    },
+    "pre_delay": 746,
+    "post_delay": 1456,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  },
+  "Interception_Prep_ExhaustedOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*3(?:$|[^0-9])"
+        ],
+        "roi": [
+          375,
+          1135,
+          330,
+          115
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_ExitToArkHub"
+    ]
+  },
+  "Interception_Prep_StillHasAttemptsOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[1-3]\\s*/\\s*3(?:$|[^0-9])"
+        ],
+        "roi": [
+          375,
+          1135,
+          330,
+          115
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Prep_QuickBattleOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          385,
+          1054,
+          300,
+          82
+        ],
+        "method": 4,
+        "lower": [
+          190,
+          95,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          70
+        ],
+        "count": 5000,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_WaitQuickResult"
+    ]
+  },
+  "Interception_WaitQuickResult": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 524,
+    "post_delay": 518,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 15,
+    "next": [
+      "Interception_QuickResultClick",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_QuickResultClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1085,
+          440,
+          90
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1090,
+          360,
+          62
+        ]
+      }
+    },
+    "pre_delay": 768,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 15,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Prep_EnterBattleRed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          380,
+          1142,
+          320,
+          96
+        ],
+        "method": 4,
+        "lower": [
+          180,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          85,
+          85
+        ],
+        "count": 7500,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_WaitBattleStart"
+    ]
+  },
+  "Interception_Prep_AllGrayCheck": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 6,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_ResultClick",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Interception_Prep_ExhaustedOCR",
+      "Interception_Prep_QuickBattleOrange",
+      "Interception_Prep_EnterBattleRed",
+      "Interception_Prep_StillHasAttemptsOCR",
+      "Interception_Prep_AllGrayDone"
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_Prep_AllGrayDone": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          380,
+          1142,
+          320,
+          96
+        ],
+        "method": 4,
+        "lower": [
+          55,
+          55,
+          55
+        ],
+        "upper": [
+          135,
+          135,
+          135
+        ],
+        "count": 10000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Interception_ExitToArkHub"
+    ]
+  },
+  "Interception_WaitBattleStart": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 546,
+    "post_delay": 524,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1500,
+    "timeout": 90000,
+    "max_hit": 15,
+    "next": [
+      "Interception_BattleResult",
+      "Interception_EnterBattle_BurstOrange",
+      "Interception_EnterBattle_AimOrange",
+      "Interception_EnterBattle_HudOCR",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_RetryEnterBattleRed",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_BattleLowPowerLoop"
+    ]
+  },
+  "Interception_RetryEnterBattleRed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          380,
+          1142,
+          320,
+          96
+        ],
+        "method": 4,
+        "lower": [
+          180,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          85,
+          85
+        ],
+        "count": 7500,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 520,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "Interception_EnterBattle_BurstOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 320
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "Interception_BattleInitAuto"
+    ]
+  },
+  "Interception_EnterBattle_AimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 160
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "Interception_BattleInitAuto"
+    ]
+  },
+  "Interception_EnterBattle_HudOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "Interception_BattleInitAuto"
+    ]
+  },
+  "Interception_BattleInitAuto": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 15000,
+    "max_hit": 60,
+    "next": [
+      "Interception_BattleResult",
+      "Interception_BattleAimAlreadyOn",
+      {
+        "name": "Interception_BattleClickAimOn",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_BattleLowPowerLoop"
+    ]
+  },
+  "Interception_BattleAimAlreadyOn": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Interception_BattleCheckBurst"
+    ]
+  },
+  "Interception_BattleClickAimOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          22,
+          28,
+          28,
+          28
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 1200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "Interception_BattleCheckBurst": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 15000,
+    "max_hit": 60,
+    "next": [
+      "Interception_BattleResult",
+      "Interception_BattleBurstAlreadyOn",
+      {
+        "name": "Interception_BattleClickBurstOn",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_BattleLowPowerLoop"
+    ]
+  },
+  "Interception_BattleBurstAlreadyOn": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Interception_BattleLowPowerLoop"
+    ]
+  },
+  "Interception_BattleClickBurstOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          86,
+          28,
+          66,
+          28
+        ]
+      }
+    },
+    "pre_delay": 558,
+    "post_delay": 1200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "Interception_BattleLowPowerLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 2500,
+    "timeout": 600000,
+    "max_hit": 200,
+    "next": [
+      "Interception_BattleResult",
+      {
+        "name": "Interception_BattleAlive_BurstOrange",
+        "jump_back": true
+      },
+      "Interception_BattleAutoRecovered",
+      {
+        "name": "Interception_BattleAlive_AimOrange",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Interception_ReturnedToPrep",
+      "Interception_ReturnedToHubAnomaly",
+      "Interception_ReturnedToHubNormal",
+      "Interception_ReturnedToLobby",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_BattleAlive_BurstOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 320
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 260
+  },
+  "Interception_BattleAlive_AimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 160
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 260
+  },
+  "Interception_BattleAutoRecovered": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Interception_BattleInitAuto"
+    ]
+  },
+  "Interception_BattleResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1085,
+          440,
+          90
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1090,
+          360,
+          62
+        ]
+      }
+    },
+    "pre_delay": 784,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_ReturnedToPrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          20,
+          1045,
+          345,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "Interception_PrepLoop"
+    ]
+  },
+  "Interception_ReturnedToHubAnomaly": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "挑\\s*战"
+        ],
+        "roi": [
+          220,
+          1005,
+          280,
+          82
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_HubRouter"
+    ]
+  },
+  "Interception_ReturnedToHubNormal": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "interception/level_d_label.png",
+        "roi": [
+          45,
+          480,
+          190,
+          145
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Interception_HubRouter"
+    ]
+  },
+  "Interception_ReturnedToLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Interception_ExitToArkHub"
+    ]
+  },
+  "Interception_FailToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 25000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Interception_EntryDismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_EntryBackFromPrep",
+        "jump_back": true
+      },
+      "Ark_FailHubReached",
+      {
+        "name": "Ark_ClickBackToHub",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "Interception_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 35000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Interception_EntryDismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "Interception_AtAnomalyHub",
+      "Interception_AtAnomalyHubHeader",
+      "Interception_AtNormalHub",
+      "Interception_AtNormalHubSpecial",
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Interception_OpenFromArk",
+      "Interception_OpenFromArkOCR",
+      "Interception_OpenArk"
+    ],
+    "on_error": [
+      "Interception_FailToArkHub"
+    ]
+  }
+}

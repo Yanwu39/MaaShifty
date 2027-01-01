@@ -1,0 +1,1032 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "LoginPopups_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 1412,
+    "post_delay": 1314,
+    "post_wait_freezes": {
+      "time": 1000,
+      "threshold": 0.92,
+      "timeout": 4500
+    },
+    "timeout": 15000,
+    "max_hit": 1,
+    "next": [
+      "LoginPopups_SweepLoop"
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "LoginPopups_SweepLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 10,
+    "next": [
+      {
+        "name": "LoginPopups_MonthCard",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_RewardOrContinueOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_NewYearGacha",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_NoticeOrEvent",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_SignInEvent",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_StartEventMission",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_NewCharBanner",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_Event5x5Supplies",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_NewYearGachaDismissFallback",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_GenericCloseOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "LoginPopups_VerifyCleanLobby"
+    ]
+  },
+  "LoginPopups_MonthCard": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "30天补给",
+          "30天"
+        ],
+        "roi": [
+          60,
+          220,
+          600,
+          760
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          900,
+          360,
+          160
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 793,
+    "max_hit": 4
+  },
+  "LoginPopups_RewardOrContinueOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击领取奖励",
+          "领取奖励",
+          "点击继续",
+          "点击任意处"
+        ],
+        "roi": [
+          120,
+          660,
+          480,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          960,
+          360,
+          150
+        ]
+      }
+    },
+    "pre_delay": 1007,
+    "post_delay": 1267,
+    "max_hit": 10
+  },
+  "LoginPopups_NoticeOrEvent": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动公告",
+          "系统公告",
+          "今日不再显示",
+          "一周内不再显示"
+        ],
+        "roi": [
+          40,
+          90,
+          640,
+          920
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 666,
+    "post_delay": 1474,
+    "timeout": 2500,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Common_ClosePopupBlue",
+      "Common_ClosePopupWhiteMask",
+      "Common_ClosePopupDark"
+    ],
+    "on_error": [
+      "LoginPopups_TapMaskClose",
+      "LoginPopups_TapMaskCloseRight",
+      "LoginPopups_TapMaskCloseBottom",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_SignInEvent": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "累计登录",
+          "累计登入",
+          "连续登录",
+          "连续登入",
+          "签到",
+          "活动期间"
+        ],
+        "roi": [
+          40,
+          140,
+          640,
+          880
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 521,
+    "post_delay": 1038,
+    "timeout": 2500,
+    "max_hit": 10,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_RewardOrContinueOCR",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_SignInClaimBottomBright",
+        "jump_back": true
+      },
+      "LoginPopups_SignInClickClaim",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Common_ClosePopupBlue",
+      "Common_ClosePopupWhiteMask",
+      "Common_ClosePopupDark",
+      "Common_ClickBackButton",
+      "Common_ClickHomeButton"
+    ],
+    "on_error": [
+      "LoginPopups_TapMaskClose",
+      "LoginPopups_TapMaskCloseRight",
+      "LoginPopups_TapMaskCloseBottom",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_SignInClaimBottomBright": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          445,
+          1176,
+          235,
+          48
+        ],
+        "method": 4,
+        "lower": [
+          205,
+          205,
+          205
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 100
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 512,
+    "post_delay": 516,
+    "post_wait_freezes": 0,
+    "timeout": 1500,
+    "max_hit": 6,
+    "next": [
+      "LoginPopups_SignInClaimBottomOCR",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "LoginPopups_SignInClaimBottomOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全部领取",
+          "点击领取",
+          "立刻领取",
+          "领取"
+        ],
+        "roi": [
+          360,
+          1145,
+          350,
+          110
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1520,
+    "max_hit": 12
+  },
+  "LoginPopups_SignInClickClaim": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全部领取",
+          "点击领取",
+          "立刻领取",
+          "领取",
+          "确定"
+        ],
+        "roi": [
+          100,
+          680,
+          520,
+          440
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 877,
+    "post_delay": 1180,
+    "max_hit": 8
+  },
+  "LoginPopups_StartEventMission": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "启动活动任务",
+          "启动限时活动任务"
+        ],
+        "roi": [
+          80,
+          260,
+          560,
+          700
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 524,
+    "post_delay": 518,
+    "post_wait_freezes": 0,
+    "timeout": 3500,
+    "max_hit": 4,
+    "next": [
+      "LoginPopups_StartEventMissionConfirm",
+      "LoginPopups_StartEventMissionConfirmBlue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Common_ClosePopupDark",
+      "Common_ClosePopupWhiteMask"
+    ],
+    "on_error": [
+      "LoginPopups_TapMaskClose",
+      "LoginPopups_TapMaskCloseRight",
+      "LoginPopups_TapMaskCloseBottom",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_StartEventMissionConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "确认",
+          "确定"
+        ],
+        "roi": [
+          180,
+          960,
+          360,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 648,
+    "post_delay": 1460,
+    "max_hit": 4
+  },
+  "LoginPopups_StartEventMissionConfirmBlue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          228,
+          1002,
+          265,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          190
+        ],
+        "upper": [
+          90,
+          210,
+          255
+        ],
+        "count": 3000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          250,
+          1012,
+          220,
+          40
+        ]
+      }
+    },
+    "pre_delay": 652,
+    "post_delay": 1480,
+    "max_hit": 4
+  },
+  "LoginPopups_NewYearGacha": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "每日扭蛋次数",
+          "累计的抽取机会",
+          "点击进行扭蛋"
+        ],
+        "roi": [
+          80,
+          100,
+          560,
+          920
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 524,
+    "post_delay": 518,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "LoginPopups_NewYearGachaLoop"
+    ]
+  },
+  "LoginPopups_NewYearGachaLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 15000,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_RewardOrContinueOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "LoginPopups_NewYearGachaDone",
+      {
+        "name": "LoginPopups_NewYearGachaPull",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "LoginPopups_NewYearGachaClose",
+      "LoginPopups_TapMaskCloseRight",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_NewYearGachaDone": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[0０oO]\\s*[/／]\\s*[3３]",
+          "每日扭蛋次数\\s*[0０oO]"
+        ],
+        "roi": [
+          180,
+          715,
+          360,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 6,
+    "next": [
+      "LoginPopups_NewYearGachaClose",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "LoginPopups_TapMaskCloseRight",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_NewYearGachaPull": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[1-3１-３]\\s*[/／]\\s*[3３]",
+          "每日扭蛋次数\\s*[1-3１-３]"
+        ],
+        "roi": [
+          180,
+          715,
+          360,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          295,
+          865,
+          130,
+          130
+        ]
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 3200,
+    "max_hit": 8
+  },
+  "LoginPopups_NewYearGachaClose": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击关闭画面",
+          "关闭画面"
+        ],
+        "roi": [
+          200,
+          1080,
+          320,
+          100
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1480,
+    "max_hit": 4
+  },
+  "LoginPopups_NewYearGachaDismissFallback": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "每日扭蛋次数",
+          "累计的抽取机会"
+        ],
+        "roi": [
+          80,
+          200,
+          560,
+          620
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 518,
+    "post_delay": 514,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 4,
+    "next": [
+      "LoginPopups_NewYearGachaClose",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "LoginPopups_TapMaskCloseRight",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_NewCharBanner": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全新角色"
+        ],
+        "roi": [
+          80,
+          180,
+          560,
+          760
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 933,
+    "post_delay": 819,
+    "timeout": 2500,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Common_ClosePopupBlue",
+      "Common_ClosePopupWhiteMask",
+      "Common_ClosePopupDark"
+    ],
+    "on_error": [
+      "LoginPopups_TapMaskClose",
+      "LoginPopups_TapMaskCloseRight",
+      "LoginPopups_TapMaskCloseBottom",
+      "Common_AndroidBackKey"
+    ]
+  },
+  "LoginPopups_GenericCloseOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "跳过",
+          "关闭"
+        ],
+        "roi": [
+          80,
+          220,
+          560,
+          860
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 898,
+    "post_delay": 1413,
+    "max_hit": 6
+  },
+  "LoginPopups_VerifyCleanLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 1217,
+    "post_delay": 624,
+    "post_wait_freezes": 0,
+    "timeout": 3500,
+    "max_hit": 10,
+    "next": [
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "LoginPopups_ResweepBeforeEscape",
+      "LoginPopups_TapMaskEscape",
+      "LoginPopups_BackEscape",
+      "Common_BackToLobby"
+    ]
+  },
+  "LoginPopups_ResweepBeforeEscape": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "LoginPopups_SweepLoop"
+    ]
+  },
+  "LoginPopups_Event5x5Supplies": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "5x5",
+          "Supplies",
+          "获取10份物资",
+          "获取物资",
+          "开启下个物资箱"
+        ],
+        "roi": [
+          40,
+          120,
+          640,
+          1120
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 768,
+    "post_delay": 842,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "LoginPopups_Event5x5Loop"
+    ]
+  },
+  "LoginPopups_Event5x5Loop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3500,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_RewardOrContinueOCR",
+        "jump_back": true
+      },
+      {
+        "name": "LoginPopups_Event5x5ClaimOrange",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_ClosePopupWhiteMask",
+      "Common_ClosePopupBlue",
+      "Common_ClosePopupDark"
+    ]
+  },
+  "LoginPopups_Event5x5ClaimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          370,
+          1130,
+          235,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          [
+            220,
+            140,
+            30
+          ]
+        ],
+        "upper": [
+          [
+            255,
+            195,
+            100
+          ]
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          400,
+          1142,
+          175,
+          34
+        ]
+      }
+    },
+    "pre_delay": 836,
+    "post_delay": 1448,
+    "max_hit": 15
+  },
+  "LoginPopups_TapMaskClose": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          350,
+          18,
+          150,
+          44
+        ]
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1480,
+    "max_hit": 3
+  },
+  "LoginPopups_TapMaskCloseRight": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          696,
+          560,
+          20,
+          260
+        ]
+      }
+    },
+    "pre_delay": 668,
+    "post_delay": 1460,
+    "max_hit": 3
+  },
+  "LoginPopups_TapMaskCloseBottom": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          60,
+          1185,
+          250,
+          55
+        ]
+      }
+    },
+    "pre_delay": 674,
+    "post_delay": 1470,
+    "max_hit": 3
+  },
+  "LoginPopups_TapMaskEscape": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          696,
+          560,
+          20,
+          260
+        ]
+      }
+    },
+    "pre_delay": 842,
+    "post_delay": 1076,
+    "max_hit": 2,
+    "next": [
+      "LoginPopups_SweepLoop"
+    ]
+  },
+  "LoginPopups_BackEscape": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "ClickKey",
+      "param": {
+        "key": [
+          4
+        ]
+      }
+    },
+    "pre_delay": 1032,
+    "post_delay": 595,
+    "max_hit": 2,
+    "next": [
+      "LoginPopups_SweepLoop"
+    ]
+  }
+}

@@ -1,0 +1,1456 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Ark_BackToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 20000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_DismissOverclockReset",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_Retreat_ConfirmEnd",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_CloseDiffModal",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Ark_HubConfirmed",
+      {
+        "name": "Ark_ClickBackToHub",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk"
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Ark_HubConfirmed": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/ark_header.png",
+        "roi": [
+          0,
+          12,
+          120,
+          62
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Ark_ClickBackToHub": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/btn_back.png",
+        "roi": [
+          0,
+          1165,
+          175,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 1446,
+    "max_hit": 4
+  },
+  "ArkSim_DismissOverclockReset": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "CMOS\\s*RESET",
+          "模拟室超频新赛季",
+          "超频选项已变更"
+        ],
+        "roi": [
+          120,
+          460,
+          480,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          295,
+          738,
+          130,
+          33
+        ]
+      }
+    },
+    "pre_delay": 674,
+    "post_delay": 1286,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "ArkSim_CloseDiffModal": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_quick_orange.png",
+        "roi": [
+          360,
+          1050,
+          340,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          638,
+          82,
+          34,
+          34
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 962,
+    "max_hit": 3
+  },
+  "ArkArena_CloseInfoModal": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/arena_info_header.png",
+        "roi": [
+          220,
+          180,
+          280,
+          75
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          628,
+          196,
+          36,
+          36
+        ]
+      }
+    },
+    "pre_delay": 586,
+    "post_delay": 984,
+    "max_hit": 3
+  },
+  "ArkArena_ClickSpecialReward": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/special_reward_badge.png",
+        "roi": [
+          490,
+          545,
+          220,
+          68
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 692,
+    "post_delay": 1068,
+    "max_hit": 2
+  },
+  "ArkArena_ClickSpecialRewardOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "SPECIAL REWARD",
+          "SPECIAL"
+        ],
+        "roi": [
+          490,
+          545,
+          220,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 639,
+    "post_delay": 1079,
+    "max_hit": 2
+  },
+  "ArkSim_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 35000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_DismissOverclockReset",
+        "jump_back": true
+      },
+      "ArkSim_ResumeClearPopup",
+      "ArkSim_ResumeRetreatEndConfirm",
+      "ArkSim_ResumeRetreatBuff",
+      "ArkSim_ResumeRetreatPrep",
+      "ArkSim_ResumeRetreatMap",
+      "ArkSim_DiffModalReady",
+      "ArkSim_SimLobbyReady",
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "ArkSim_OpenSimRoom",
+      "ArkSim_OpenSimRoomOCR",
+      "ArkSim_OpenArk",
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "ArkSim_OpenArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 710,
+    "post_delay": 1422,
+    "max_hit": 3,
+    "next": [
+      "ArkSim_WaitEntryLoaded"
+    ]
+  },
+  "ArkSim_OpenSimRoom": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/entry_sim_room.png",
+        "roi": [
+          45,
+          690,
+          195,
+          75
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 662,
+    "post_delay": 2600,
+    "max_hit": 3,
+    "next": [
+      "ArkSim_WaitEntryLoaded"
+    ]
+  },
+  "ArkSim_OpenSimRoomOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^模拟室$"
+        ],
+        "roi": [
+          45,
+          690,
+          195,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 656,
+    "post_delay": 2600,
+    "max_hit": 3,
+    "next": [
+      "ArkSim_WaitEntryLoaded"
+    ]
+  },
+  "ArkSim_SimLobbyReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_lobby_header.png",
+        "roi": [
+          240,
+          595,
+          240,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_StartHasRedDot",
+      "ArkSim_AlreadyClearedDone",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "ArkSim_StartHasRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          460,
+          708,
+          34,
+          28
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          90,
+          70
+        ],
+        "count": 25
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          260,
+          736,
+          200,
+          44
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 2500,
+    "max_hit": 3,
+    "next": [
+      "ArkSim_WaitDiffModal"
+    ]
+  },
+  "ArkSim_WaitDiffModal": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 12000,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_DiffModalReady",
+      "ArkSim_ResumeRetreatBuff",
+      "ArkSim_ResumeRetreatPrep",
+      "ArkSim_ResumeRetreatMap",
+      {
+        "name": "ArkSim_RetryClickStart",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ],
+    "rate_limit": 1000
+  },
+  "ArkSim_RetryClickStart": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_start.png",
+        "roi": [
+          225,
+          700,
+          270,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          260,
+          736,
+          200,
+          44
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 2400,
+    "max_hit": 2
+  },
+  "ArkSim_AlreadyClearedDone": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_start.png",
+        "roi": [
+          225,
+          700,
+          270,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "ArkSim_DiffModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_quick_orange.png",
+        "roi": [
+          360,
+          1050,
+          340,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_SkipToggleAlreadyOn",
+      {
+        "name": "ArkSim_EnableSkipToggle",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "ArkSim_SkipToggleAlreadyOn": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          990,
+          72,
+          38
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          150,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 400
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 4000,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_ClickQuickOrange",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "ArkSim_EnableSkipToggle": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "快速模拟将跳过战斗",
+          "跳过战斗"
+        ],
+        "roi": [
+          290,
+          985,
+          400,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          230,
+          996,
+          52,
+          26
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 826,
+    "max_hit": 2
+  },
+  "ArkSim_ClickQuickOrange": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_quick_orange.png",
+        "roi": [
+          360,
+          1050,
+          340,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          410,
+          1072,
+          240,
+          46
+        ]
+      }
+    },
+    "pre_delay": 648,
+    "post_delay": 1426,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_AfterQuickLoop"
+    ]
+  },
+  "ArkSim_ResumeClearPopup": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_end.png",
+        "roi": [
+          200,
+          860,
+          320,
+          110
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_AfterQuickLoop"
+    ]
+  },
+  "ArkSim_ResumeRetreatBuff": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "跳过增益效果",
+          "跳过增益"
+        ],
+        "roi": [
+          210,
+          1120,
+          300,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_AfterQuickLoop"
+    ]
+  },
+  "ArkSim_ResumeRetreatEndConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟即将结束",
+          "重置本次",
+          "所有进度"
+        ],
+        "roi": [
+          100,
+          420,
+          520,
+          320
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_AfterQuickLoop"
+    ]
+  },
+  "ArkSim_ResumeRetreatPrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          400,
+          1120,
+          300,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_AfterQuickLoop"
+    ]
+  },
+  "ArkSim_ResumeRetreatMap": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟结束"
+        ],
+        "roi": [
+          495,
+          88,
+          220,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "ArkSim_AfterQuickLoop"
+    ]
+  },
+  "ArkSim_AfterQuickLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_ClickEndClear",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_ClickEndClearOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_Retreat_SkipBuff",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_DismissOverclockReset",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_Retreat_ConfirmEnd",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_Retreat_ClosePrep",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_Retreat_TopRightEndBright",
+        "jump_back": true
+      },
+      "ArkSim_BackInLobbyCheck",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "ArkSim_ClickEndClear": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_end.png",
+        "roi": [
+          200,
+          860,
+          320,
+          110
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1900,
+    "max_hit": 3
+  },
+  "ArkSim_ClickEndClearOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^模拟结束$"
+        ],
+        "roi": [
+          200,
+          860,
+          320,
+          110
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1900,
+    "max_hit": 3
+  },
+  "ArkSim_Retreat_SkipBuff": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "跳过增益效果",
+          "跳过增益",
+          "增益效果选择"
+        ],
+        "roi": [
+          210,
+          1120,
+          300,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          250,
+          1140,
+          220,
+          44
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 1246,
+    "max_hit": 10
+  },
+  "ArkSim_Retreat_ConfirmEnd": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟即将结束",
+          "重置本次",
+          "所有进度"
+        ],
+        "roi": [
+          100,
+          420,
+          520,
+          320
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          405,
+          780,
+          200,
+          40
+        ]
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1446,
+    "max_hit": 4
+  },
+  "ArkSim_Retreat_ClosePrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          400,
+          1120,
+          300,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          684,
+          666,
+          22,
+          22
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 1084,
+    "max_hit": 4
+  },
+  "ArkSim_Retreat_TopRightEndBright": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟结束"
+        ],
+        "roi": [
+          495,
+          88,
+          220,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1500,
+    "max_hit": 6,
+    "next": [
+      "ArkSim_Retreat_TopRightEnd",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ArkSim_Retreat_DimSkip"
+    ],
+    "on_error": [
+      "ArkSim_Retreat_DimSkip"
+    ]
+  },
+  "ArkSim_Retreat_TopRightEnd": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          500,
+          92,
+          212,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          160,
+          160,
+          160
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 5000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          545,
+          102,
+          145,
+          38
+        ]
+      }
+    },
+    "pre_delay": 586,
+    "post_delay": 1168,
+    "max_hit": 4
+  },
+  "ArkSim_Retreat_DimSkip": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "ArkSim_BackInLobbyCheck": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_start.png",
+        "roi": [
+          225,
+          700,
+          270,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 4000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_ClickEndClear",
+        "jump_back": true
+      },
+      "ArkSim_ConfirmLobbyClean",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "ArkSim_ConfirmLobbyClean": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/sim_btn_start.png",
+        "roi": [
+          225,
+          700,
+          270,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Ark_FailAfterArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 20000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_DismissOverclockReset",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_Retreat_ConfirmEnd",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_CloseDiffModal",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Ark_FailHubReached",
+      {
+        "name": "Ark_ClickBackToHub",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Ark_FailHubReached": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/ark_header.png",
+        "roi": [
+          0,
+          12,
+          120,
+          62
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "timeout": 300,
+    "next": [
+      "Common_FailMarkTask"
+    ]
+  },
+  "ArkSim_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 35000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkSim_DismissOverclockReset",
+        "jump_back": true
+      },
+      "ArkSim_ResumeClearPopup",
+      "ArkSim_ResumeRetreatEndConfirm",
+      "ArkSim_ResumeRetreatBuff",
+      "ArkSim_ResumeRetreatPrep",
+      "ArkSim_ResumeRetreatMap",
+      "ArkSim_DiffModalReady",
+      "ArkSim_SimLobbyReady",
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "ArkSim_OpenSimRoom",
+      "ArkSim_OpenSimRoomOCR",
+      "ArkSim_OpenArk"
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  }
+}

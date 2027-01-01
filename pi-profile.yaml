@@ -1,0 +1,39 @@
+# MaaShifty MaaFwApp 打包配方（720×1280 竖屏原生方案）
+# 相对路径均相对本文件所在目录（即 MaaShifty 仓库根目录）
+# 字段语义参考 Aliothmoon/MaaFwApp: build-logic/.../BuildProfile.kt
+
+# 含 interface.json 的资源根目录
+assets: .
+
+# 进包白名单（显式声明，仅打包运行必需资源）
+include:
+  - interface.json
+  - resource/**
+
+# 排除目录占位文件，保持 APK 精简
+exclude:
+  - "**/.gitkeep"
+
+# 导出日志时一并收集运行日志与 Screencap 生成的 720×1280 无损截图
+logs:
+  include:
+    - debug/**/*.log
+    - debug/**/*.png
+
+# 强制启用 720×1280（9:16）竖屏后台虚拟屏：
+# 1. 保持手机端默认竖屏游玩习惯，无需在游戏设置里来回切换横/竖屏；
+# 2. 统一 9:16 画面比例，彻底规避 20:9 等超宽全面屏的 UI 坐标偏移。
+# 注：需配合本地脚本/CI 自动放开 MaaFwApp BuildProfile.kt 中的横屏单行校验。
+display:
+  foreground: false
+  presets:
+    - label: 720P竖屏
+      width: 720
+      height: 1280
+      dpi: 240
+
+# 生成独立应用包名与桌面名称：com.aliothmoon.maafw.nikke（保留原包名以无损覆盖升级）
+app:
+  id: nikke
+  label: MaaShifty
+  icon: assets/app_icon.png

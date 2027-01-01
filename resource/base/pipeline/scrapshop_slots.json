@@ -1,0 +1,3131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "ScrapShop_R1C1_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C1_Gate",
+      "ScrapShop_R1C2_Check"
+    ]
+  },
+  "ScrapShop_R1C1_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R1C1_SoldOut",
+      "ScrapShop_R1C1_RedPrice",
+      {
+        "name": "ScrapShop_R1C1_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R1C1_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R1C2_Check"
+    ]
+  },
+  "ScrapShop_R1C1_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          125,
+          635,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C2_Check"
+    ]
+  },
+  "ScrapShop_R1C1_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          860,
+          85,
+          44
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C2_Check"
+    ]
+  },
+  "ScrapShop_R1C1_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          135,
+          785,
+          165,
+          70
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          160,
+          710,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 750,
+    "post_delay": 1153,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R1C1_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C2_Check"
+    ]
+  },
+  "ScrapShop_R1C2_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C2_Gate",
+      "ScrapShop_R1C3_Check"
+    ]
+  },
+  "ScrapShop_R1C2_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R1C2_SoldOut",
+      "ScrapShop_R1C2_RedPrice",
+      {
+        "name": "ScrapShop_R1C2_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R1C2_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R1C3_Check"
+    ]
+  },
+  "ScrapShop_R1C2_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          318,
+          635,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C3_Check"
+    ]
+  },
+  "ScrapShop_R1C2_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          412,
+          860,
+          85,
+          44
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C3_Check"
+    ]
+  },
+  "ScrapShop_R1C2_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          328,
+          785,
+          165,
+          70
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          353,
+          710,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 752,
+    "post_delay": 1105,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R1C2_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C3_Check"
+    ]
+  },
+  "ScrapShop_R1C3_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C3_Gate",
+      "ScrapShop_R2C1_Check"
+    ]
+  },
+  "ScrapShop_R1C3_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R1C3_SoldOut",
+      "ScrapShop_R1C3_RedPrice",
+      {
+        "name": "ScrapShop_R1C3_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R1C3_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R2C1_Check"
+    ]
+  },
+  "ScrapShop_R1C3_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          510,
+          635,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C1_Check"
+    ]
+  },
+  "ScrapShop_R1C3_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          602,
+          860,
+          85,
+          44
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C1_Check"
+    ]
+  },
+  "ScrapShop_R1C3_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          520,
+          785,
+          165,
+          70
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          545,
+          710,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 788,
+    "post_delay": 987,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R1C3_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C1_Check"
+    ]
+  },
+  "ScrapShop_R2C1_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C1_Gate",
+      "ScrapShop_R2C2_Check"
+    ]
+  },
+  "ScrapShop_R2C1_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R2C1_SoldOut",
+      "ScrapShop_R2C1_RedPrice",
+      {
+        "name": "ScrapShop_R2C1_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R2C1_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R2C2_Check"
+    ]
+  },
+  "ScrapShop_R2C1_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          125,
+          945,
+          185,
+          250
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C2_Check"
+    ]
+  },
+  "ScrapShop_R2C1_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          1170,
+          85,
+          44
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C2_Check"
+    ]
+  },
+  "ScrapShop_R2C1_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          135,
+          1095,
+          165,
+          65
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          160,
+          1015,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 803,
+    "post_delay": 991,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R2C1_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C2_Check"
+    ]
+  },
+  "ScrapShop_R2C2_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C2_Gate",
+      "ScrapShop_R2C3_Check"
+    ]
+  },
+  "ScrapShop_R2C2_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R2C2_SoldOut",
+      "ScrapShop_R2C2_RedPrice",
+      {
+        "name": "ScrapShop_R2C2_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R2C2_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R2C3_Check"
+    ]
+  },
+  "ScrapShop_R2C2_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          318,
+          945,
+          185,
+          250
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C3_Check"
+    ]
+  },
+  "ScrapShop_R2C2_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          412,
+          1170,
+          85,
+          44
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C3_Check"
+    ]
+  },
+  "ScrapShop_R2C2_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          328,
+          1095,
+          165,
+          65
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          353,
+          1015,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 764,
+    "post_delay": 954,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R2C2_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C3_Check"
+    ]
+  },
+  "ScrapShop_R2C3_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R2C3_Gate",
+      "ScrapShop_Mid_Check"
+    ]
+  },
+  "ScrapShop_R2C3_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R2C3_SoldOut",
+      "ScrapShop_R2C3_RedPrice",
+      {
+        "name": "ScrapShop_R2C3_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R2C3_Done"
+    ],
+    "on_error": [
+      "ScrapShop_Mid_Check"
+    ]
+  },
+  "ScrapShop_R2C3_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          510,
+          945,
+          185,
+          250
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Mid_Check"
+    ]
+  },
+  "ScrapShop_R2C3_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          602,
+          1170,
+          85,
+          44
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Mid_Check"
+    ]
+  },
+  "ScrapShop_R2C3_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          520,
+          1095,
+          165,
+          65
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          545,
+          1015,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1147,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R2C3_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Mid_Check"
+    ]
+  },
+  "ScrapShop_R3C1_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C1_Gate",
+      "ScrapShop_R3C2_Check"
+    ]
+  },
+  "ScrapShop_R3C1_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R3C1_SoldOut",
+      "ScrapShop_R3C1_RedPrice",
+      {
+        "name": "ScrapShop_R3C1_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R3C1_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R3C2_Check"
+    ]
+  },
+  "ScrapShop_R3C1_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          125,
+          610,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C2_Check"
+    ]
+  },
+  "ScrapShop_R3C1_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          850,
+          85,
+          52
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C2_Check"
+    ]
+  },
+  "ScrapShop_R3C1_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          135,
+          760,
+          165,
+          80
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          160,
+          690,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 759,
+    "post_delay": 1147,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R3C1_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C2_Check"
+    ]
+  },
+  "ScrapShop_R3C2_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C2_Gate",
+      "ScrapShop_R3C3_Check"
+    ]
+  },
+  "ScrapShop_R3C2_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R3C2_SoldOut",
+      "ScrapShop_R3C2_RedPrice",
+      {
+        "name": "ScrapShop_R3C2_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R3C2_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R3C3_Check"
+    ]
+  },
+  "ScrapShop_R3C2_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          318,
+          610,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C3_Check"
+    ]
+  },
+  "ScrapShop_R3C2_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          412,
+          850,
+          85,
+          52
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C3_Check"
+    ]
+  },
+  "ScrapShop_R3C2_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          328,
+          760,
+          165,
+          80
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          353,
+          690,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 834,
+    "post_delay": 1125,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R3C2_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C3_Check"
+    ]
+  },
+  "ScrapShop_R3C3_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C3_Gate",
+      "ScrapShop_R4C1_Check"
+    ]
+  },
+  "ScrapShop_R3C3_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R3C3_SoldOut",
+      "ScrapShop_R3C3_RedPrice",
+      {
+        "name": "ScrapShop_R3C3_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R3C3_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R4C1_Check"
+    ]
+  },
+  "ScrapShop_R3C3_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          510,
+          610,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C1_Check"
+    ]
+  },
+  "ScrapShop_R3C3_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          602,
+          850,
+          85,
+          52
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C1_Check"
+    ]
+  },
+  "ScrapShop_R3C3_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          520,
+          760,
+          165,
+          80
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          545,
+          690,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 728,
+    "post_delay": 998,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R3C3_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C1_Check"
+    ]
+  },
+  "ScrapShop_R4C1_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C1_Gate",
+      "ScrapShop_R4C2_Check"
+    ]
+  },
+  "ScrapShop_R4C1_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R4C1_SoldOut",
+      "ScrapShop_R4C1_RedPrice",
+      {
+        "name": "ScrapShop_R4C1_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R4C1_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R4C2_Check"
+    ]
+  },
+  "ScrapShop_R4C1_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          125,
+          915,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C2_Check"
+    ]
+  },
+  "ScrapShop_R4C1_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          1158,
+          85,
+          52
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C2_Check"
+    ]
+  },
+  "ScrapShop_R4C1_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          135,
+          1065,
+          165,
+          80
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          160,
+          995,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 797,
+    "post_delay": 920,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R4C1_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C2_Check"
+    ]
+  },
+  "ScrapShop_R4C2_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C2_Gate",
+      "ScrapShop_R4C3_Check"
+    ]
+  },
+  "ScrapShop_R4C2_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R4C2_SoldOut",
+      "ScrapShop_R4C2_RedPrice",
+      {
+        "name": "ScrapShop_R4C2_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R4C2_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R4C3_Check"
+    ]
+  },
+  "ScrapShop_R4C2_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          318,
+          915,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C3_Check"
+    ]
+  },
+  "ScrapShop_R4C2_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          412,
+          1158,
+          85,
+          52
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C3_Check"
+    ]
+  },
+  "ScrapShop_R4C2_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          328,
+          1065,
+          165,
+          80
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          353,
+          995,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 822,
+    "post_delay": 891,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R4C2_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C3_Check"
+    ]
+  },
+  "ScrapShop_R4C3_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R4C3_Gate",
+      "ScrapShop_Bot_Check"
+    ]
+  },
+  "ScrapShop_R4C3_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R4C3_SoldOut",
+      "ScrapShop_R4C3_RedPrice",
+      {
+        "name": "ScrapShop_R4C3_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R4C3_Done"
+    ],
+    "on_error": [
+      "ScrapShop_Bot_Check"
+    ]
+  },
+  "ScrapShop_R4C3_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          510,
+          915,
+          185,
+          255
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Bot_Check"
+    ]
+  },
+  "ScrapShop_R4C3_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          602,
+          1158,
+          85,
+          52
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Bot_Check"
+    ]
+  },
+  "ScrapShop_R4C3_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          520,
+          1065,
+          165,
+          80
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          545,
+          995,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 734,
+    "post_delay": 1009,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R4C3_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Bot_Check"
+    ]
+  },
+  "ScrapShop_R5C1_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C1_Gate",
+      "ScrapShop_R5C2_Check"
+    ]
+  },
+  "ScrapShop_R5C1_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R5C1_SoldOut",
+      "ScrapShop_R5C1_RedPrice",
+      {
+        "name": "ScrapShop_R5C1_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R5C1_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R5C2_Check"
+    ]
+  },
+  "ScrapShop_R5C1_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          125,
+          595,
+          185,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C2_Check"
+    ]
+  },
+  "ScrapShop_R5C1_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          720,
+          85,
+          54
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C2_Check"
+    ]
+  },
+  "ScrapShop_R5C1_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          135,
+          635,
+          165,
+          70
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          160,
+          615,
+          115,
+          85
+        ]
+      }
+    },
+    "pre_delay": 788,
+    "post_delay": 1171,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R5C1_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C2_Check"
+    ]
+  },
+  "ScrapShop_R5C2_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C2_Gate",
+      "ScrapShop_R5C3_Check"
+    ]
+  },
+  "ScrapShop_R5C2_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R5C2_SoldOut",
+      "ScrapShop_R5C2_RedPrice",
+      {
+        "name": "ScrapShop_R5C2_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R5C2_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R5C3_Check"
+    ]
+  },
+  "ScrapShop_R5C2_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          318,
+          595,
+          185,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C3_Check"
+    ]
+  },
+  "ScrapShop_R5C2_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          412,
+          720,
+          85,
+          54
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C3_Check"
+    ]
+  },
+  "ScrapShop_R5C2_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          328,
+          635,
+          165,
+          70
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          353,
+          615,
+          115,
+          85
+        ]
+      }
+    },
+    "pre_delay": 700,
+    "post_delay": 1066,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R5C2_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C3_Check"
+    ]
+  },
+  "ScrapShop_R5C3_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C3_Gate",
+      "ScrapShop_R6C1_Check"
+    ]
+  },
+  "ScrapShop_R5C3_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R5C3_SoldOut",
+      "ScrapShop_R5C3_RedPrice",
+      {
+        "name": "ScrapShop_R5C3_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R5C3_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R6C1_Check"
+    ]
+  },
+  "ScrapShop_R5C3_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          510,
+          595,
+          185,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C1_Check"
+    ]
+  },
+  "ScrapShop_R5C3_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          602,
+          720,
+          85,
+          54
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C1_Check"
+    ]
+  },
+  "ScrapShop_R5C3_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          520,
+          635,
+          165,
+          70
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          545,
+          615,
+          115,
+          85
+        ]
+      }
+    },
+    "pre_delay": 803,
+    "post_delay": 946,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R5C3_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C1_Check"
+    ]
+  },
+  "ScrapShop_R6C1_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C1_Gate",
+      "ScrapShop_R6C2_Check"
+    ]
+  },
+  "ScrapShop_R6C1_Gate": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R6C1_SoldOut",
+      "ScrapShop_R6C1_RedPrice",
+      {
+        "name": "ScrapShop_R6C1_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R6C1_Done"
+    ],
+    "on_error": [
+      "ScrapShop_R6C2_Check"
+    ]
+  },
+  "ScrapShop_R6C1_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          125,
+          805,
+          185,
+          225
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C2_Check"
+    ]
+  },
+  "ScrapShop_R6C1_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          220,
+          1025,
+          85,
+          54
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C2_Check"
+    ]
+  },
+  "ScrapShop_R6C1_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          135,
+          955,
+          165,
+          60
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          160,
+          875,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 810,
+    "post_delay": 900,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R6C1_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C2_Check"
+    ]
+  },
+  "ScrapShop_R6C2_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R6C2_Gate",
+      "Common_BackToLobby"
+    ]
+  },
+  "ScrapShop_R6C2_Gate": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2200,
+    "max_hit": 6,
+    "next": [
+      "ScrapShop_R6C2_SoldOut",
+      "ScrapShop_R6C2_RedPrice",
+      {
+        "name": "ScrapShop_R6C2_Buy",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_R6C2_Done"
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "ScrapShop_R6C2_SoldOut": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "(?:^|[^0-9])0/"
+        ],
+        "roi": [
+          318,
+          805,
+          185,
+          225
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  },
+  "ScrapShop_R6C2_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          412,
+          1025,
+          85,
+          54
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 90
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  },
+  "ScrapShop_R6C2_Buy": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          328,
+          955,
+          165,
+          60
+        ],
+        "lower": [
+          232,
+          232,
+          232
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 450
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          353,
+          875,
+          115,
+          100
+        ]
+      }
+    },
+    "pre_delay": 619,
+    "post_delay": 922,
+    "max_hit": 2,
+    "next": [
+      "ScrapShop_Modal_BuyMaxFlow",
+      "ScrapShop_Toast_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "timeout": 5000,
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_R6C2_Done": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  }
+}

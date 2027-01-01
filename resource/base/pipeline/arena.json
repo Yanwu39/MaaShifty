@@ -1,0 +1,2960 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Arena_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 35000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClosePrepModal",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_EntryBackFromSubpage",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Arena_ArkReady",
+      "Arena_OpenArk",
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  },
+  "Arena_OpenArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 698,
+    "post_delay": 1446,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Arena_WaitEntryLoaded"
+    ]
+  },
+  "Arena_EntryBackFromSubpage": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场",
+          "特殊竞技场",
+          "^竞技场$"
+        ],
+        "roi": [
+          0,
+          14,
+          200,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          24,
+          1184,
+          104,
+          48
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4
+  },
+  "Arena_ArkReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/ark_header.png",
+        "roi": [
+          0,
+          12,
+          120,
+          62
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage1_RewardGate"
+    ]
+  },
+  "Arena_Stage1_RewardGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Gate_SpecialRewardOn",
+      "Arena_Gate_SpecialRewardOff"
+    ],
+    "on_error": [
+      "Arena_Stage2_BattleGate"
+    ]
+  },
+  "Arena_Gate_SpecialRewardOn": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_ClaimSpecialRewardOpen"
+    ]
+  },
+  "Arena_Gate_SpecialRewardOff": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage2_BattleGate"
+    ]
+  },
+  "Arena_ClaimSpecialRewardOpen": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 3500,
+    "max_hit": 4,
+    "next": [
+      "Arena_SpecialRewardModalReady",
+      {
+        "name": "ArkArena_ClickSpecialReward",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_ClickSpecialRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_Stage2_BattleGate"
+    ]
+  },
+  "Arena_SpecialRewardModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/arena_info_header.png",
+        "roi": [
+          220,
+          180,
+          280,
+          75
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 4500,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClickClaimBlueColor",
+        "jump_back": true
+      },
+      "Arena_RewardModalStillOpenNoClaim",
+      "Arena_ArkCleanAfterReward",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_CloseSpecialRewardToStage2"
+    ]
+  },
+  "Arena_RewardModalStillOpenNoClaim": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/arena_info_header.png",
+        "roi": [
+          220,
+          180,
+          280,
+          75
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_CloseSpecialRewardToStage2"
+    ]
+  },
+  "Arena_ClickClaimBlueColor": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          355,
+          1105,
+          250,
+          80
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          85,
+          225,
+          255
+        ],
+        "count": 4000,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 1120,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Arena_CloseSpecialRewardToStage2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 10000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Arena_ArkCleanAfterReward",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_Stage2_BattleGate"
+    ]
+  },
+  "Arena_ArkCleanAfterReward": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "ark/ark_header.png",
+        "roi": [
+          0,
+          12,
+          120,
+          62
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage2_BattleGate"
+    ]
+  },
+  "Arena_Stage2_BattleGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Gate_NeedHub_Rookie",
+      "Arena_Gate_NeedHub_Special",
+      "Arena_Gate_NoBattleDone"
+    ],
+    "on_error": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_Gate_NeedHub_Rookie": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_OpenArenaHub"
+    ]
+  },
+  "Arena_Gate_NeedHub_Special": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_OpenArenaHub"
+    ]
+  },
+  "Arena_Gate_NoBattleDone": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_OpenArenaHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 20000,
+    "max_hit": 4,
+    "next": [
+      "Arena_HubReadyForRookie",
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClickArkArenaCard",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClickArkArenaCardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  },
+  "Arena_ClickArkArenaCard": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "arena/entry_arena_card.png",
+        "roi": [
+          485,
+          795,
+          205,
+          85
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          515,
+          680,
+          140,
+          120
+        ]
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1446,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Arena_ClickArkArenaCardOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "竞技场"
+        ],
+        "roi": [
+          485,
+          795,
+          205,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          515,
+          680,
+          140,
+          120
+        ]
+      }
+    },
+    "pre_delay": 636,
+    "post_delay": 1438,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Arena_HubReadyForRookie": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场",
+          "ROOKIE"
+        ],
+        "roi": [
+          40,
+          620,
+          290,
+          180
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage_RookieGate"
+    ]
+  },
+  "Arena_Stage_RookieGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Rookie_Enabled",
+      "Arena_Rookie_Disabled"
+    ],
+    "on_error": [
+      "Arena_Stage_SpecialGate"
+    ]
+  },
+  "Arena_Rookie_Enabled": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Rookie_CheckHub"
+    ]
+  },
+  "Arena_Rookie_Disabled": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage_SpecialGate"
+    ]
+  },
+  "Arena_Rookie_CheckHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 4,
+    "next": [
+      "Arena_Rookie_HubOffSeason",
+      "Arena_Rookie_HubExhausted",
+      "Arena_Rookie_EnterCard",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_Stage_SpecialGate"
+    ]
+  },
+  "Arena_Rookie_HubOffSeason": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "离下一赛季",
+          "距离下一赛季"
+        ],
+        "roi": [
+          140,
+          570,
+          220,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage_SpecialGate"
+    ]
+  },
+  "Arena_Rookie_HubExhausted": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          155,
+          600,
+          200,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage_SpecialGate"
+    ]
+  },
+  "Arena_Rookie_EnterCard": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场",
+          "ROOKIE"
+        ],
+        "roi": [
+          40,
+          620,
+          290,
+          180
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          75,
+          650,
+          220,
+          120
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 3500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Arena_Rookie_WaitListLoaded"
+    ]
+  },
+  "Arena_Rookie_WaitListLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 45000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      "Arena_Rookie_ListConfirmed",
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_Rookie_RetryEnterCard",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_BackToHubForSpecial"
+    ]
+  },
+  "Arena_Rookie_RetryEnterCard": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场",
+          "ROOKIE"
+        ],
+        "roi": [
+          40,
+          620,
+          290,
+          180
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          75,
+          650,
+          220,
+          120
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Arena_Rookie_ListConfirmed": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场"
+        ],
+        "roi": [
+          0,
+          14,
+          180,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_RookieLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 90000,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      "Arena_Rookie_PrepModalReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Arena_Rookie_Opp3FreeBlue",
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      "Arena_Rookie_NoFreeCheck"
+    ],
+    "on_error": [
+      "Arena_BackToHubForSpecial"
+    ]
+  },
+  "Arena_Rookie_Opp3FreeBlue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          545,
+          1020,
+          118,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          140,
+          210
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1200
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 12,
+    "next": [
+      "Arena_Rookie_Opp3FreeOCRClick",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_BackToHubForSpecial"
+    ]
+  },
+  "Arena_Rookie_Opp3FreeOCRClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^免\\s*费$"
+        ],
+        "roi": [
+          545,
+          1020,
+          118,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          552,
+          1072,
+          100,
+          34
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 1340,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 12,
+    "next": [
+      "Arena_Rookie_WaitPrepModal"
+    ]
+  },
+  "Arena_Rookie_WaitPrepModal": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 900,
+    "timeout": 10000,
+    "max_hit": 15,
+    "next": [
+      "Arena_Rookie_PrepModalReady",
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_Rookie_PrepModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "快速战斗"
+        ],
+        "roi": [
+          120,
+          1000,
+          180,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 900,
+    "timeout": 8000,
+    "max_hit": 15,
+    "next": [
+      "Arena_Rookie_QuickOnConfirmed",
+      {
+        "name": "Arena_ClickQuickToggleOn",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_Rookie_QuickOnConfirmed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          122,
+          1049,
+          86,
+          38
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          140,
+          210
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1800
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 15,
+    "next": [
+      "Arena_Rookie_ClickEnterBattle",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_Rookie_ClickEnterBattle": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          360,
+          1005,
+          260,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 15,
+    "next": [
+      "Arena_Rookie_WaitBattleResult"
+    ]
+  },
+  "Arena_Rookie_WaitBattleResult": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 640,
+    "post_delay": 524,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 90000,
+    "max_hit": 15,
+    "next": [
+      "Arena_Rookie_ResultClick",
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_Rookie_ResultClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击进行下一步",
+          "下一步"
+        ],
+        "roi": [
+          160,
+          1080,
+          400,
+          150
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          210,
+          1110,
+          300,
+          75
+        ]
+      }
+    },
+    "pre_delay": 746,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 15,
+    "next": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_Rookie_NoFreeCheck": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场"
+        ],
+        "roi": [
+          0,
+          14,
+          180,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4500,
+    "max_hit": 6,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      "Arena_Rookie_PrepModalReady",
+      "Arena_Rookie_Opp3FreeBlue",
+      "Arena_Rookie_NoFreeDone"
+    ],
+    "on_error": [
+      "Arena_RookieLoop"
+    ]
+  },
+  "Arena_Rookie_NoFreeDone": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          525,
+          1055,
+          155,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_BackToHubForSpecial"
+    ]
+  },
+  "Arena_BackToHubForSpecial": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 60000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClosePrepModal",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Arena_HubReadyForSpecial",
+      {
+        "name": "Arena_BackFromRookieList",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  },
+  "Arena_BackFromRookieList": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场"
+        ],
+        "roi": [
+          0,
+          14,
+          180,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          24,
+          1184,
+          104,
+          48
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 3500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "Arena_HubReadyForSpecial": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊竞技场",
+          "SPECIAL"
+        ],
+        "roi": [
+          375,
+          620,
+          290,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Stage_SpecialGate"
+    ]
+  },
+  "Arena_Stage_SpecialGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Special_Enabled",
+      "Arena_Special_Disabled"
+    ],
+    "on_error": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_Special_Enabled": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_Special_CheckHub"
+    ]
+  },
+  "Arena_Special_Disabled": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_Special_CheckHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 4,
+    "next": [
+      "Arena_Special_HubOffSeason",
+      "Arena_Special_HubExhausted",
+      "Arena_Special_EnterCard",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  },
+  "Arena_Special_HubOffSeason": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "离下一赛季",
+          "距离下一赛季"
+        ],
+        "roi": [
+          450,
+          570,
+          240,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_Special_HubExhausted": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*2(?:$|[^0-9])"
+        ],
+        "roi": [
+          485,
+          600,
+          200,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_Special_EnterCard": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊竞技场",
+          "SPECIAL"
+        ],
+        "roi": [
+          375,
+          620,
+          290,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          405,
+          650,
+          220,
+          90
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 3500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "Arena_Special_WaitListLoaded"
+    ]
+  },
+  "Arena_Special_WaitListLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 45000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      "Arena_Special_ListConfirmed",
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_Special_RetryEnterCard",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  },
+  "Arena_Special_RetryEnterCard": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊竞技场",
+          "SPECIAL"
+        ],
+        "roi": [
+          375,
+          620,
+          290,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          405,
+          650,
+          220,
+          90
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Arena_Special_ListConfirmed": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊竞技场"
+        ],
+        "roi": [
+          0,
+          14,
+          180,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_SpecialLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 90000,
+    "max_hit": 12,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      "Arena_Special_PrepModalReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Arena_Special_Opp3FreeBlue",
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      "Arena_Special_NoFreeCheck"
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  },
+  "Arena_Special_Opp3FreeBlue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          545,
+          1020,
+          118,
+          62
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          140,
+          210
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1200
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 8,
+    "next": [
+      "Arena_Special_Opp3FreeOCRClick",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_Special_Opp3FreeOCRClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^免\\s*费$"
+        ],
+        "roi": [
+          545,
+          1020,
+          118,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          552,
+          1072,
+          100,
+          34
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 1340,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8,
+    "next": [
+      "Arena_Special_WaitPrepModal"
+    ]
+  },
+  "Arena_Special_WaitPrepModal": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 900,
+    "timeout": 10000,
+    "max_hit": 10,
+    "next": [
+      "Arena_Special_PrepModalReady",
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_Special_PrepModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "快速战斗"
+        ],
+        "roi": [
+          120,
+          1000,
+          180,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 900,
+    "timeout": 8000,
+    "max_hit": 10,
+    "next": [
+      "Arena_Special_QuickOnConfirmed",
+      {
+        "name": "Arena_ClickQuickToggleOn",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_Special_QuickOnConfirmed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          122,
+          1049,
+          86,
+          38
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          140,
+          210
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1800
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 10,
+    "next": [
+      "Arena_Special_ClickEnterBattle",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_Special_ClickEnterBattle": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          360,
+          1005,
+          260,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Arena_Special_WaitBattleResult"
+    ]
+  },
+  "Arena_Special_WaitBattleResult": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 640,
+    "post_delay": 524,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 90000,
+    "max_hit": 10,
+    "next": [
+      "Arena_Special_ResultClick",
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_Special_ResultClick": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击进行下一步",
+          "下一步"
+        ],
+        "roi": [
+          160,
+          1080,
+          400,
+          150
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          210,
+          1110,
+          300,
+          75
+        ]
+      }
+    },
+    "pre_delay": 746,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_Special_NoFreeCheck": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "特殊竞技场"
+        ],
+        "roi": [
+          0,
+          14,
+          180,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4500,
+    "max_hit": 6,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      "Arena_Special_PrepModalReady",
+      "Arena_Special_Opp3FreeBlue",
+      "Arena_Special_NoFreeDone"
+    ],
+    "on_error": [
+      "Arena_SpecialLoop"
+    ]
+  },
+  "Arena_Special_NoFreeDone": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进入战斗"
+        ],
+        "roi": [
+          525,
+          1055,
+          155,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Arena_ExitToArkHub"
+    ]
+  },
+  "Arena_ClickQuickToggleOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "快速战斗"
+        ],
+        "roi": [
+          120,
+          1000,
+          180,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          135,
+          1054,
+          145,
+          28
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 920,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8
+  },
+  "Arena_HandleRankChangedAlert": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "排名.*变更",
+          "对手.*变更",
+          "信息.*变更",
+          "重新.*挑战",
+          "无法.*进行"
+        ],
+        "roi": [
+          80,
+          480,
+          560,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 512,
+    "post_delay": 508,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 10,
+    "next": [
+      "Arena_ClickRankAlertConfirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "Arena_ClickRankAlertConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^确认$",
+          "^确定$"
+        ],
+        "roi": [
+          180,
+          720,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 1080,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10
+  },
+  "Arena_DismissBattleResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击进行下一步",
+          "下一步"
+        ],
+        "roi": [
+          160,
+          1080,
+          400,
+          150
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          210,
+          1110,
+          300,
+          75
+        ]
+      }
+    },
+    "pre_delay": 746,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "Arena_ClosePrepModal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "快速战斗"
+        ],
+        "roi": [
+          120,
+          1000,
+          180,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          626,
+          194,
+          34,
+          34
+        ]
+      }
+    },
+    "pre_delay": 586,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4
+  },
+  "Arena_CloseProfileModal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^基本信息$"
+        ],
+        "roi": [
+          120,
+          1145,
+          210,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          636,
+          104,
+          30,
+          30
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 1080,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "Arena_WaitLoading": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^LOADING",
+          "^LOAD",
+          "^\\s*PILGRIM\\s*$",
+          "^\\s*ELYSION\\s*$",
+          "^\\s*TETRA\\s*$",
+          "^\\s*MISSILIS\\s*$",
+          "^\\s*INDUSTRY\\s*$",
+          "^\\s*ABNORMAL\\s*$",
+          "CONNECT\\s*TO\\s*SYSTEM"
+        ],
+        "roi": [
+          220,
+          560,
+          280,
+          190
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 2500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1000
+  },
+  "Arena_ExitToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 60000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClosePrepModal",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "Ark_HubConfirmed",
+      {
+        "name": "Arena_ExitClickBack",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk"
+    ],
+    "on_error": [
+      "Ark_BackToArkHub"
+    ]
+  },
+  "Arena_ExitClickBack": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人竞技场",
+          "特殊竞技场",
+          "^竞技场$"
+        ],
+        "roi": [
+          0,
+          14,
+          200,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          24,
+          1184,
+          104,
+          48
+        ]
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 3000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4
+  },
+  "Arena_FailToArkHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 60000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_HandleRankChangedAlert",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClosePrepModal",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Ark_FailHubReached",
+      {
+        "name": "Arena_ExitClickBack",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Ark_FailAfterArkHub"
+    ]
+  },
+  "Arena_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 35000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_DismissBattleResult",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_ClosePrepModal",
+        "jump_back": true
+      },
+      {
+        "name": "Arena_CloseProfileModal",
+        "jump_back": true
+      },
+      {
+        "name": "ArkArena_CloseInfoModal",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      "Arena_ArkReady",
+      "Arena_OpenArk"
+    ],
+    "on_error": [
+      "Arena_FailToArkHub"
+    ]
+  }
+}

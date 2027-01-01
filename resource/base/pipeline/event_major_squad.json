@@ -1,0 +1,1375 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "EventMajor_Squad_Loop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 40000,
+    "max_hit": 25,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor_Squad_SortModal_ClickPower",
+      "EventMajor_Squad_PageReady",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_PageReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_squad_save_blue.png",
+        "roi": [
+          515,
+          1165,
+          195,
+          90
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 5000,
+    "max_hit": 25,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "EventMajor_Squad_CheckFullAndSave",
+      "EventMajor_Squad_ModeIsPower",
+      "EventMajor_Squad_BonusFull_OpenSort",
+      "EventMajor_Squad_ModeIsBonus"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_CheckFullAndSave": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_slot_plus.png",
+        "roi": [
+          545,
+          315,
+          120,
+          110
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 3,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "EventMajor_Squad_SlotStillEmpty",
+      "EventMajor_Squad_ClickSave"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_SlotStillEmpty": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_slot_plus.png",
+        "roi": [
+          545,
+          315,
+          120,
+          110
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 3,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ],
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_ClickSave": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_squad_save_blue.png",
+        "roi": [
+          515,
+          1165,
+          195,
+          90
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor_Story_WaitAfterSquadSave"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_BonusFull_OpenSort": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "100%"
+        ],
+        "roi": [
+          500,
+          165,
+          205,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 4,
+    "next": [
+      "EventMajor_Squad_ClickSortDropdownFromBonus",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_ClickSortDropdownFromBonus": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "加成奖励"
+        ],
+        "roi": [
+          465,
+          495,
+          240,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1080,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_SortModal_ClickPower": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "战斗力"
+        ],
+        "roi": [
+          305,
+          620,
+          150,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor_Squad_SortModal_CloseOutside"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_SortModal_CloseOutside": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          40,
+          565,
+          115,
+          36
+        ]
+      }
+    },
+    "pre_delay": 580,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_ModeIsBonus": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "加成奖励"
+        ],
+        "roi": [
+          465,
+          495,
+          240,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 10,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "EventMajor_Squad_Bonus_PickR1C1",
+      "EventMajor_Squad_Bonus_PickR1C2",
+      "EventMajor_Squad_Bonus_PickR1C3",
+      "EventMajor_Squad_Bonus_PickR1C4",
+      "EventMajor_Squad_Bonus_PickR2C1",
+      "EventMajor_Squad_Bonus_PickR2C2",
+      "EventMajor_Squad_Bonus_PickR2C3",
+      "EventMajor_Squad_Bonus_PickR2C4"
+    ],
+    "on_error": [
+      "EventMajor_Squad_ClickSortDropdownFromBonus",
+      "EventMajor_FailAfterLobby"
+    ],
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_PickR1C1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          120,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR1C1",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR1C1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          45,
+          622,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          62,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR1C2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          287,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR1C2",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR1C2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          212,
+          622,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          228,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR1C3": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          453,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR1C3",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR1C3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          379,
+          622,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          395,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR1C4": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          620,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR1C4",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR1C4": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          545,
+          622,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          562,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR2C1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          120,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR2C1",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR2C1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          45,
+          942,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          62,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR2C2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          287,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR2C2",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR2C2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          212,
+          942,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          228,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR2C3": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          453,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR2C3",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR2C3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          379,
+          942,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          395,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Bonus_PickR2C4": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          620,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Bonus_HasTagR2C4",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Bonus_HasTagR2C4": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "\\+\\d+%"
+        ],
+        "roi": [
+          545,
+          942,
+          130,
+          46
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          562,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_ModeIsPower": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "战斗力"
+        ],
+        "roi": [
+          465,
+          495,
+          240,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 10,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "EventMajor_Squad_Power_PickR1C1",
+      "EventMajor_Squad_Power_PickR1C2",
+      "EventMajor_Squad_Power_PickR1C3",
+      "EventMajor_Squad_Power_PickR1C4",
+      "EventMajor_Squad_Power_PickR2C1",
+      "EventMajor_Squad_Power_PickR2C2",
+      "EventMajor_Squad_Power_PickR2C3",
+      "EventMajor_Squad_Power_PickR2C4"
+    ],
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ],
+    "rate_limit": 1000
+  },
+  "EventMajor_Squad_Power_PickR1C1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          120,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          62,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR1C2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          287,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          228,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR1C3": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          453,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          395,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR1C4": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          620,
+          645,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          562,
+          715,
+          96,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR2C1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          120,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          62,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR2C2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          287,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          228,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR2C3": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          453,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          395,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  },
+  "EventMajor_Squad_Power_PickR2C4": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_selected_p1.png",
+        "roi": [
+          620,
+          965,
+          70,
+          55
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          562,
+          1025,
+          96,
+          105
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor_Squad_Loop"
+    ],
+    "inverse": true,
+    "on_error": [
+      "EventMajor_FailAfterLobby"
+    ]
+  }
+}

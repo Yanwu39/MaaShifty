@@ -1,0 +1,467 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Startup_LaunchGame": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "StartApp",
+      "param": {
+        "package": "com.tencent.nikke"
+      }
+    },
+    "pre_delay": 1279,
+    "post_delay": 5000,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 1,
+    "next": [
+      "Startup_WaitLoginOrGame"
+    ],
+    "on_error": [
+      "Common_TimeoutFallback"
+    ]
+  },
+  "Startup_WaitLoginOrGame": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 300000,
+    "max_hit": 1,
+    "next": [
+      "Startup_CheckMaintenance",
+      "Startup_CheckNeedLogin",
+      {
+        "name": "Startup_PermissionAllow",
+        "jump_back": true
+      },
+      {
+        "name": "Startup_HotUpdateConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Startup_TitleNoticeClose",
+        "jump_back": true
+      },
+      {
+        "name": "Startup_TapStartByText",
+        "jump_back": true
+      },
+      {
+        "name": "Startup_TapStartBySideMenu",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Startup_EnteredGamePopup",
+      "Startup_EnteredPopupWhiteMask",
+      "Startup_EnteredPopupBlueOrDark",
+      "Startup_EnteredLobbyAnchor",
+      "Startup_EnteredLobbyArk"
+    ],
+    "on_error": [
+      "LoginPopups_Entry"
+    ]
+  },
+  "Startup_CheckMaintenance": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "正在维护",
+          "维护中"
+        ],
+        "roi": [
+          60,
+          320,
+          600,
+          620
+        ]
+      }
+    },
+    "action": {
+      "type": "StopTask"
+    },
+    "pre_delay": 678,
+    "post_delay": 1395,
+    "max_hit": 1
+  },
+  "Startup_CheckNeedLogin": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "微信登录",
+          "QQ登录",
+          "微信登陆",
+          "QQ登陆"
+        ],
+        "roi": [
+          40,
+          420,
+          640,
+          680
+        ]
+      }
+    },
+    "action": {
+      "type": "StopTask"
+    },
+    "pre_delay": 1053,
+    "post_delay": 1175,
+    "max_hit": 1
+  },
+  "Startup_PermissionAllow": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "仅在使用中允许",
+          "允许",
+          "同意并继续",
+          "同意"
+        ],
+        "roi": [
+          40,
+          420,
+          640,
+          760
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 597,
+    "post_delay": 1234,
+    "max_hit": 5
+  },
+  "Startup_HotUpdateConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "后台下载",
+          "是否继续",
+          "立即更新",
+          "下载更新",
+          "确认下载"
+        ],
+        "roi": [
+          60,
+          420,
+          600,
+          560
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 692,
+    "post_delay": 597,
+    "max_hit": 5,
+    "next": [
+      "Startup_HotUpdateClickConfirm"
+    ]
+  },
+  "Startup_HotUpdateClickConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "确认",
+          "确定",
+          "立即更新",
+          "下载更新"
+        ],
+        "roi": [
+          180,
+          620,
+          480,
+          400
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 886,
+    "post_delay": 3000,
+    "max_hit": 5
+  },
+  "Startup_TitleNoticeClose": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "一周内不再显示",
+          "亲爱的指挥官"
+        ],
+        "roi": [
+          40,
+          320,
+          640,
+          700
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 1154,
+    "post_delay": 1042,
+    "timeout": 4000,
+    "max_hit": 5,
+    "next": [
+      "Common_ClosePopupBlue",
+      "Common_ClosePopupWhiteMask",
+      "Common_ClosePopupDark"
+    ],
+    "on_error": [
+      "Common_AndroidBackKey"
+    ]
+  },
+  "Startup_TapStartByText": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击开始",
+          "点击继续",
+          "点击屏幕"
+        ],
+        "roi": [
+          160,
+          920,
+          400,
+          180
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          200,
+          940,
+          320,
+          140
+        ]
+      }
+    },
+    "repeat": 3,
+    "repeat_delay": 450,
+    "pre_delay": 868,
+    "post_delay": 2500,
+    "max_hit": 8
+  },
+  "Startup_TapStartBySideMenu": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "登出",
+          "清除资料",
+          "修复"
+        ],
+        "roi": [
+          0,
+          315,
+          130,
+          315
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          200,
+          940,
+          320,
+          140
+        ]
+      }
+    },
+    "repeat": 3,
+    "repeat_delay": 450,
+    "pre_delay": 891,
+    "post_delay": 2500,
+    "max_hit": 8
+  },
+  "Startup_EnteredGamePopup": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动公告",
+          "系统公告",
+          "今日不再显示",
+          "30天补给",
+          "累计登录",
+          "累计登入",
+          "启动活动任务",
+          "每日扭蛋次数",
+          "累计的抽取机会",
+          "同时出现的礼包",
+          "点击领取奖励"
+        ],
+        "roi": [
+          20,
+          80,
+          680,
+          1100
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "max_hit": 1,
+    "next": [
+      "LoginPopups_Entry"
+    ]
+  },
+  "Startup_EnteredPopupWhiteMask": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "common/btn_close_x_white_mask.png",
+          "common/btn_close_x_white_small_mask.png",
+          "common/btn_close_x_white_large_mask.png"
+        ],
+        "roi": [
+          420,
+          20,
+          300,
+          660
+        ],
+        "threshold": 0.72,
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "max_hit": 1,
+    "next": [
+      "LoginPopups_Entry"
+    ]
+  },
+  "Startup_EnteredPopupBlueOrDark": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "startup/notice_close_x.png",
+          "startup/event_close_x.png",
+          "common/btn_close_x.png",
+          "common/btn_close_x_dark.png"
+        ],
+        "roi": [
+          420,
+          60,
+          300,
+          620
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "max_hit": 1,
+    "next": [
+      "LoginPopups_Entry"
+    ]
+  },
+  "Startup_EnteredLobbyAnchor": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "max_hit": 1,
+    "next": [
+      "LoginPopups_Entry"
+    ]
+  },
+  "Startup_EnteredLobbyArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "max_hit": 1,
+    "next": [
+      "LoginPopups_Entry"
+    ]
+  },
+  "Startup_StopGame": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "StopApp",
+      "param": {
+        "package": "com.tencent.nikke"
+      }
+    },
+    "pre_delay": 1430,
+    "post_delay": 1441,
+    "post_wait_freezes": 0,
+    "max_hit": 1
+  }
+}

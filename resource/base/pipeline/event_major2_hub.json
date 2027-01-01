@@ -1,0 +1,1101 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "EventMajor2_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 45000,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_HubReady",
+      "EventMajor2_OpenLobbyBanner",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ResultClickExit",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRaidResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Mission_CloseX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_SwitchLobbyBanner",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_OpenLobbyBanner": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major2/current/lobby_banner.png",
+        "roi": [
+          395,
+          1000,
+          310,
+          150
+        ],
+        "threshold": 0.62
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 505,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "EventMajor2_OpenLobbyBannerConfirmed"
+    ],
+    "timeout": 1500,
+    "rate_limit": 500,
+    "on_error": [
+      "EventMajor2_Entry",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_OpenLobbyBannerConfirmed": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major2/current/lobby_banner.png",
+        "roi": [
+          395,
+          1000,
+          310,
+          150
+        ],
+        "threshold": 0.62
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 505,
+    "post_delay": 2520,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5,
+    "next": [
+      "EventMajor2_WaitEntryLoaded"
+    ]
+  },
+  "EventMajor2_SwitchLobbyBanner": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_lobby_event_switch.png",
+        "roi": [
+          652,
+          1096,
+          68,
+          68
+        ],
+        "threshold": 0.78,
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 720,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5
+  },
+  "EventMajor2_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 45000,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_HubReady",
+      {
+        "name": "EventMajor2_OpenLobbyBannerRetry",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkip",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkipOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissFieldChanged",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "EventMajor2_WrongHubFastExit",
+      "EventMajor2_WrongHubConfirmWait",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_OpenLobbyBannerRetry": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major2/current/lobby_banner.png",
+        "roi": [
+          395,
+          1000,
+          310,
+          150
+        ],
+        "threshold": 0.62
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 505,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5,
+    "timeout": 1500,
+    "rate_limit": 500,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "EventMajor2_OpenLobbyBannerRetryConfirmed"
+    ],
+    "on_error": [
+      "EventMajor2_BannerRetryExpired",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_OpenLobbyBannerRetryConfirmed": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major2/current/lobby_banner.png",
+        "roi": [
+          395,
+          1000,
+          310,
+          150
+        ],
+        "threshold": 0.62
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 505,
+    "post_delay": 2340,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5
+  },
+  "EventMajor2_BannerRetryExpired": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5
+  },
+  "EventMajor2_WrongHubFastExit": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动地区"
+        ],
+        "roi": [
+          0,
+          12,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          174,
+          1185,
+          44,
+          42
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_Entry"
+    ]
+  },
+  "EventMajor2_WrongHubConfirmWait": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动地区",
+          "剧情活动"
+        ],
+        "roi": [
+          0,
+          12,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 3000,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_HubReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_WrongHubExit",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_WrongHubExit": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动地区",
+          "剧情活动"
+        ],
+        "roi": [
+          0,
+          12,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          174,
+          1185,
+          44,
+          42
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_Entry"
+    ]
+  },
+  "EventMajor2_HubReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major2/current/hub_logo.png",
+        "roi": [
+          160,
+          650,
+          400,
+          220
+        ],
+        "threshold": 0.78
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 1100,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_CheckExpiringSoon"
+    ]
+  },
+  "EventMajor2_CheckExpiringSoon": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 500,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_NotifyExpiringSoon",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Phase_PreBuyTickets"
+    ]
+  },
+  "EventMajor2_NotifyExpiringSoon": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^[^天]*(?:\\d+\\s*小时|\\d+\\s*分钟)[^天]*$"
+        ],
+        "roi": [
+          200,
+          845,
+          340,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "focus": {
+      "Node.Action.Starting": {
+        "content": "⚠️ 限时活动「ARK GUARDIAN 方舟守护者」仅剩不到 24 小时，记得手动清完剩余活动代币！",
+        "display": [
+          "log",
+          "toast",
+          "notification"
+        ]
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_PreBuyTickets"
+    ]
+  },
+  "EventMajor2_Phase_Mission": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 1000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Gate_MissionOn",
+      "EventMajor2_Gate_MissionOff"
+    ]
+  },
+  "EventMajor2_Gate_MissionOn": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Mission_OpenLoop"
+    ]
+  },
+  "EventMajor2_Gate_MissionOff": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_Shop"
+    ]
+  },
+  "EventMajor2_Mission_OpenLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 20000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Mission_PanelReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Mission_ClickEntry",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Mission_ClickEntry": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "任务"
+        ],
+        "roi": [
+          370,
+          900,
+          300,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 2460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4
+  },
+  "EventMajor2_Mission_PanelReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全部领取"
+        ],
+        "roi": [
+          420,
+          1080,
+          285,
+          145
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Mission_ClaimLoop"
+    ]
+  },
+  "EventMajor2_Mission_ClaimLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Mission_ClaimAllActive",
+        "jump_back": true
+      },
+      "EventMajor2_Mission_DailyDoneVerify",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Mission_DailyDoneVerify": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全部领取"
+        ],
+        "roi": [
+          420,
+          1080,
+          285,
+          145
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_Mission_CloseToHub"
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Mission_ClaimAllActive": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全部领取"
+        ],
+        "roi": [
+          420,
+          1080,
+          285,
+          145
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 650,
+    "post_delay": 1500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "EventMajor2_Mission_CloseX": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "全部领取"
+        ],
+        "roi": [
+          420,
+          1080,
+          285,
+          145
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          642,
+          58,
+          36,
+          36
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1080,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5
+  },
+  "EventMajor2_Mission_CloseToHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Mission_CloseX",
+        "jump_back": true
+      },
+      "EventMajor2_HubAfterMission",
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_HubAfterMission": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "剧情活动"
+        ],
+        "roi": [
+          0,
+          12,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 1100,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_Shop"
+    ]
+  },
+  "EventMajor2_ExitToLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  },
+  "EventMajor2_FailAfterLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 25000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "EventMajor2_StorySkip",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkipOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissFieldChanged",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ResultClickExit",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissOpenDrawer",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Mission_CloseX",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Common_FailMarkTask"
+    ]
+  },
+  "EventMajor2_DismissOpenDrawer": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "关卡信息"
+        ],
+        "roi": [
+          430,
+          580,
+          280,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          200,
+          360,
+          120
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  }
+}

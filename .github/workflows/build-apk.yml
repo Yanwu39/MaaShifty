@@ -1,0 +1,310 @@
+name: Build MaaShifty APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "构建类型（debug 自带调试签名可直接安装；release 需配置签名 Secrets）"
+        required: true
+        default: debug
+        type: choice
+        options:
+          - debug
+          - release
+      abi:
+        description: "目标 CPU 架构（真机推荐 arm64-v8a，体积更小、构建更快）"
+        required: true
+        default: arm64-v8a
+        type: choice
+        options:
+          - arm64-v8a
+          - universal
+      maafw_tag:
+        description: "MaaFramework 版本 Tag（默认锁定已验证的 v5.16.1）"
+        required: false
+        default: "v5.16.1"
+        type: string
+      re_randomize_delays:
+        description: "构建前重新随机化节点交互延迟"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - "interface.json"
+      - "resource/**"
+      - "assets/**"
+      - "pi-profile.yaml"
+      - "scripts/**"
+      - ".github/workflows/build-apk.yml"
+  pull_request:
+    paths:
+      - "interface.json"
+      - "resource/**"
+      - "assets/**"
+      - "pi-profile.yaml"
+      - "scripts/**"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 锁定已实机验证的上游 Aliothmoon/MaaFwApp 基线，避免上游变动导致补丁静默漂移
+  MAAFWAPP_REF: "1736e50deef562dc7bc0addf7c232a64897b55ac"
+  DEFAULT_MAAFW_TAG: "v5.16.1"
+
+jobs:
+  build-apk:
+    name: Build APK (${{ startsWith(github.ref, 'refs/tags/v') && 'release' || inputs.build_type || 'debug' }} / ${{ inputs.abi || 'arm64-v8a' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout MaaShifty resources
+        uses: actions/checkout@v4
+        with:
+          path: resource-repo
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve build parameters & version metadata
+        id: meta
+        working-directory: resource-repo
+        run: |
+          IS_TAG=false
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            IS_TAG=true
+          fi
+
+          if [ "$IS_TAG" = "true" ]; then
+            BUILD_TYPE="release"
+            ABI_VALUE="arm64-v8a"
+            TAG_NAME="${GITHUB_REF_NAME}"
+            VERSION_NAME="${TAG_NAME#v}"
+          else
+            BUILD_TYPE="${{ inputs.build_type || 'debug' }}"
+            ABI_VALUE="${{ inputs.abi || 'arm64-v8a' }}"
+            TAG_NAME=""
+            BASE_VER=$(python -c 'import json; print(json.load(open("interface.json", encoding="utf-8")).get("version", "1.0.0"))')
+            SHORT_SHA="${GITHUB_SHA::7}"
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$BUILD_TYPE" = "release" ]; then
+              VERSION_NAME="${BASE_VER}"
+            else
+              VERSION_NAME="${BASE_VER}-ci.${SHORT_SHA}"
+            fi
+          fi
+
+          MAAFW_TAG="${{ inputs.maafw_tag }}"
+          if [ -z "$MAAFW_TAG" ]; then
+            MAAFW_TAG="${DEFAULT_MAAFW_TAG}"
+          fi
+
+          VERSION_CODE=$((40000 + GITHUB_RUN_NUMBER))
+          IS_PRERELEASE=false
+          if [[ "$VERSION_NAME" == *-* ]]; then
+            IS_PRERELEASE=true
+          fi
+
+          {
+            echo "is_tag=${IS_TAG}"
+            echo "tag_name=${TAG_NAME}"
+            echo "build_type=${BUILD_TYPE}"
+            echo "abi=${ABI_VALUE}"
+            echo "maafw_tag=${MAAFW_TAG}"
+            echo "version_name=${VERSION_NAME}"
+            echo "version_code=${VERSION_CODE}"
+            echo "is_prerelease=${IS_PRERELEASE}"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Resolved: type=${BUILD_TYPE}, abi=${ABI_VALUE}, version=${VERSION_NAME} (${VERSION_CODE}), maafw=${MAAFW_TAG}, is_tag=${IS_TAG}"
+
+      - name: Run pipeline static validation
+        working-directory: resource-repo
+        run: |
+          if [ "${{ inputs.re_randomize_delays }}" = "true" ]; then
+            python scripts/inject_anti_detect.py --re-randomize
+          fi
+          python scripts/inject_anti_detect.py --check
+
+      - name: Checkout Aliothmoon/MaaFwApp (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: Aliothmoon/MaaFwApp
+          ref: ${{ env.MAAFWAPP_REF }}
+          path: maafwapp
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Ensure Android SDK Platform 37.0, Build-Tools 37.0.0 and CMake 3.22.1
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          SDKMANAGER=$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::未在 ${SDK_ROOT}/cmdline-tools 找到 sdkmanager"
+            exit 1
+          fi
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.22.1"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Download MaaFramework Android native libraries
+        working-directory: maafwapp
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS="--tag ${{ steps.meta.outputs.maafw_tag }}"
+          if [ "${{ steps.meta.outputs.abi }}" != "universal" ]; then
+            ARGS="$ARGS --abi ${{ steps.meta.outputs.abi }}"
+          fi
+          python scripts/setup_maa_framework.py $ARGS
+
+      - name: Apply unified MaaShifty patches, UI & mascot assets
+        run: |
+          python resource-repo/scripts/apply_maafwapp_patches.py \
+            --repo-root "${{ github.workspace }}/resource-repo" \
+            --maafwapp-dir "${{ github.workspace }}/maafwapp"
+
+      - name: Configure local.properties with pi.profile, version & ABI
+        working-directory: maafwapp
+        run: |
+          PROFILE_PATH="${{ github.workspace }}/resource-repo/pi-profile.yaml"
+          ABI_VALUE="${{ steps.meta.outputs.abi }}"
+          {
+            echo "pi.profile=${PROFILE_PATH}"
+            echo "build.versionCode=${{ steps.meta.outputs.version_code }}"
+            echo "build.versionName=${{ steps.meta.outputs.version_name }}"
+            if [ "${ABI_VALUE}" != "universal" ]; then
+              echo "build.debugAbi=${ABI_VALUE}"
+              echo "build.releaseAbi=${ABI_VALUE}"
+            fi
+          } > local.properties
+          cat local.properties
+
+      - name: Decode Release Keystore (required for release builds)
+        if: steps.meta.outputs.build_type == 'release'
+        working-directory: maafwapp
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "${KEYSTORE_BASE64}" ]; then
+            echo "::error::release 构建需要配置仓库 Secrets：KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD"
+            exit 1
+          fi
+          echo "${KEYSTORE_BASE64}" | base64 --decode > release-keystore.jks
+          echo "KEYSTORE_PATH=${{ github.workspace }}/maafwapp/release-keystore.jks" >> "$GITHUB_ENV"
+
+      - name: Assemble APK
+        working-directory: maafwapp
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          if [ "${{ steps.meta.outputs.build_type }}" = "release" ]; then
+            ./gradlew :app:assembleRelease --no-daemon
+          else
+            ./gradlew :app:assembleDebug --no-daemon
+          fi
+
+      - name: Collect APK & generate SHA256SUMS
+        run: |
+          OUT_DIR="${{ github.workspace }}/release-dist"
+          mkdir -p "$OUT_DIR"
+          APK_SRC=$(find "${{ github.workspace }}/maafwapp/app/build/outputs/apk/${{ steps.meta.outputs.build_type }}" -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK_SRC" ]; then
+            echo "::error::未找到编译生成的 APK 文件"
+            exit 1
+          fi
+          APK_NAME="MaaShifty-${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.build_type }}-${{ steps.meta.outputs.abi }}.apk"
+          cp "$APK_SRC" "$OUT_DIR/$APK_NAME"
+          (cd "$OUT_DIR" && sha256sum "$APK_NAME" > SHA256SUMS.txt)
+          ls -lh "$OUT_DIR"
+          cat "$OUT_DIR/SHA256SUMS.txt"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaaShifty-${{ steps.meta.outputs.version_name }}-${{ steps.meta.outputs.build_type }}-${{ steps.meta.outputs.abi }}
+          path: release-dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Generate Release notes (on v* tag)
+        if: steps.meta.outputs.is_tag == 'true'
+        working-directory: resource-repo
+        run: |
+          TAG_NAME="${{ steps.meta.outputs.tag_name }}"
+          OUT_FILE="${{ github.workspace }}/release-notes.md"
+          git fetch --force --tags origin "refs/tags/${TAG_NAME}:refs/tags/${TAG_NAME}" || true
+          OBJ_TYPE=$(git cat-file -t "refs/tags/${TAG_NAME}" 2>/dev/null || echo "")
+          PREV_TAG=$(git describe --tags --abbrev=0 "${TAG_NAME}^" 2>/dev/null || true)
+
+          if [ "$OBJ_TYPE" = "tag" ]; then
+            TAG_BODY=$(git tag -l --format='%(contents)' "${TAG_NAME}" | sed '/./,$!d')
+            {
+              echo "## 更新内容"
+              echo ""
+              echo "$TAG_BODY"
+            } > "$OUT_FILE"
+          else
+            {
+              echo "## 更新内容"
+              echo ""
+              if [ -n "$PREV_TAG" ]; then
+                git log "${PREV_TAG}..HEAD" --no-merges --pretty=format:"- %s (\`%h\`)"
+              else
+                git log -n 20 --no-merges --pretty=format:"- %s (\`%h\`)"
+              fi
+              echo ""
+            } > "$OUT_FILE"
+          fi
+
+          {
+            echo ""
+            echo "---"
+            echo "> 安装与使用见 [README](https://github.com/${{ github.repository }}#快速开始)｜基于 [MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)（AGPL-3.0）构建，定制补丁源码见 \`scripts/patches/\`。"
+            if [ -n "$PREV_TAG" ]; then
+              echo "> **完整变更记录**：https://github.com/${{ github.repository }}/compare/${PREV_TAG}...${TAG_NAME}"
+            fi
+          } >> "$OUT_FILE"
+
+          cat "$OUT_FILE"
+
+      - name: Publish GitHub Release (on v* tag)
+        if: steps.meta.outputs.is_tag == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: MaaShifty ${{ steps.meta.outputs.tag_name }}
+          prerelease: ${{ steps.meta.outputs.is_prerelease == 'true' }}
+          body_path: ${{ github.workspace }}/release-notes.md
+          files: |
+            release-dist/*.apk
+            release-dist/SHA256SUMS.txt

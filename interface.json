@@ -1,0 +1,2720 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/interface.schema.json",
+  "interface_version": 2,
+  "name": "MaaShifty",
+  "label": "MaaShifty",
+  "version": "1.0.0",
+  "license": "GPL-3.0",
+  "github": "https://github.com/Yanwu39/MaaShifty",
+  "description": "指挥官，日常就交给 MaaShifty 吧！妮姬安卓小助手，省心摸鱼不费手。",
+  "welcome": [
+    "欢迎使用 **MaaShifty**！\n\n> **适用说明**：仅适配国服安卓客户端，国际服/海外版切换简体中文不保证兼容。\n\n### 免责声明\n- 本项目为开源免费工具，与游戏官方无任何关联。\n- 任何自动化辅助均存在一定风险，使用本应用产生的一切后果（含误消耗资源、任务异常及账号风险）均由使用者自行承担；如不同意，请停止使用并卸载。\n\n### 职责范围\n- 基于图像识别与模拟点击完成每日收菜、商店采购、方舟与限时日常等重复操作。\n- 不修改游戏文件与内存，不涉及抽卡、氪金等高风险操作。\n\n### 使用前请注意\n- **核对商店开关**：默认绝不花珠宝，但普通商店信用点、竞技场商店、废铁商店默认开启，会自动消耗信用点、竞技场货币、生锈的骨头、破碎的核心等常规游戏资源（手动勾选限时活动时也会消耗对应活动代币），首次使用前请先逐项核对开关。\n- **避免同时操作**：运行期间会在后台拉起并关闭游戏，请勿同时手动登录同一账号，以免顶号或误触。\n- **设备发热提示**：进入战斗后挂机途中手机可能产生明显发热，属于正常现象，请根据自身设备状态酌情使用并注意散热。\n- **耗时与性能差异**：受手机机型性能、网络环境及游戏本身加载优化影响，完整跑完一轮流程的耗时可能较长，请耐心等待，也可按需只勾选常用模块。\n- **游戏更新波动**：战斗与限时活动均按自动策略执行，如遇网络波动、练度不足或游戏改版，可能出现识别失效或任务中断。\n- **限时活动波动**：限时活动属于实验性功能，每期活动地图、界面样式与流程变动较大，稳定性低于常规日常，建议按需勾选，并在活动结束前手动复核一次体力与商店余量。"
+  ],
+  "controller": [
+    {
+      "name": "Android_720P",
+      "label": "安卓竖屏（720×1280）",
+      "type": "Adb",
+      "display_short_side": 720,
+      "description": "通过 Shizuku 或 Root 驱动，固定 720×1280 竖屏分辨率。"
+    }
+  ],
+  "resource": [
+    {
+      "name": "CN",
+      "label": "默认（720×1280 竖屏）",
+      "path": [
+        "resource/base"
+      ],
+      "controller": [
+        "Android_720P"
+      ],
+      "description": "720×1280 竖屏基础资源包。"
+    }
+  ],
+  "group": [
+    {
+      "name": "lifecycle",
+      "label": "启动与退出",
+      "default_expand": true
+    },
+    {
+      "name": "phase1_daily",
+      "label": "常规日常",
+      "default_expand": true
+    },
+    {
+      "name": "event",
+      "label": "限时活动",
+      "default_expand": true
+    }
+  ],
+  "task": [
+    {
+      "name": "Startup",
+      "label": "启动游戏",
+      "entry": "Startup_LaunchGame",
+      "default_check": true,
+      "group": "lifecycle",
+      "option": [
+        "Event5x5AutoClaim",
+        "EventNewYearGachaAutoClaim"
+      ],
+      "description": "启动游戏并等待加载热更，自动清理公告、签到、月卡等登录弹窗直至大厅。"
+    },
+    {
+      "name": "Outpost",
+      "label": "前哨基地防御",
+      "entry": "Outpost_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "领取前哨防御奖励并执行免费一举歼灭。"
+    },
+    {
+      "name": "Dispatch",
+      "label": "派遣公告栏",
+      "entry": "Outpost_DispatchEntry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "一键领取已完成派遣并执行全部派遣。"
+    },
+    {
+      "name": "Mail",
+      "label": "邮箱领取",
+      "entry": "Common_MailEntry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "打开邮箱一键领取全部可领邮件。"
+    },
+    {
+      "name": "Social",
+      "label": "好友友情点",
+      "entry": "Social_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "一键收发好友友情点，已发完自动跳过。"
+    },
+    {
+      "name": "ShopBuy",
+      "label": "商店购买",
+      "entry": "ShopHub_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "option": [
+        "Shop_EnableCommon",
+        "Shop_EnableArena",
+        "Shop_EnableScrap"
+      ],
+      "description": "依次执行普通商店、竞技场商店与废铁商店购买，可按需开关。"
+    },
+    {
+      "name": "CashShopFree",
+      "label": "付费商店免费礼包",
+      "entry": "CashShop_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "领取付费商店每日、每周、每月免费礼包。"
+    },
+    {
+      "name": "Arena",
+      "label": "竞技场",
+      "entry": "Arena_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "option": [
+        "Arena_EnableSpecialReward",
+        "Arena_EnableRookie",
+        "Arena_EnableSpecial"
+      ],
+      "description": "支持特殊竞技场奖励领取、新人竞技场与特殊竞技场免费次数（固定第 3 位对手）。"
+    },
+    {
+      "name": "SimRoomQuick",
+      "label": "模拟室",
+      "entry": "ArkSim_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "进入模拟室执行快速模拟并结算（不涉及超频）。"
+    },
+    {
+      "name": "Interception",
+      "label": "拦截战",
+      "entry": "Interception_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "option": [
+        "Interception_Mode",
+        "Interception_Squad"
+      ],
+      "description": "支持普通/特殊拦截战与异常个体拦截战（二选一，共享每日 3 次），优先快速战斗扫荡。"
+    },
+    {
+      "name": "TribeTower",
+      "label": "无限之塔",
+      "entry": "Tower_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "option": [
+        "Tower_EnableCorp",
+        "Tower_EnableMain"
+      ],
+      "description": "自动扫荡当日开放的企业塔，可选开启主塔自动推关。"
+    },
+    {
+      "name": "CoopBattle",
+      "label": "协同作战",
+      "entry": "Coop_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "仅普通难度，开放时自动匹配并挂机打满 3 次，未开放自动跳过。"
+    },
+    {
+      "name": "SoloRaid",
+      "label": "单人突击",
+      "entry": "SoloRaid_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "option": [
+        "SoloRaid_AutoStage8"
+      ],
+      "description": "推进至第 7 阶段并扫荡日常 3 次，可选自动打第 8 阶段拿保底分，未开放自动跳过。"
+    },
+    {
+      "name": "EquipUpgrade",
+      "label": "装备升级",
+      "entry": "Equip_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "进入物品栏装备页，按级别升序喂 1 份最低级强化材料完成每日装备强化任务（遇满级自动顺延第 2/3 格）。"
+    },
+    {
+      "name": "EventMajor",
+      "label": "大型活动：ICE DRAGON SAGA 冰龙传奇",
+      "entry": "EventMajor_Entry",
+      "default_check": false,
+      "group": "event",
+      "option": [
+        "EventMajor_EnableLogin",
+        "EventMajor_EnableStory",
+        "EventMajor_EnableChallenge",
+        "EventMajor_EnableMission",
+        "EventMajor_EnableShop"
+      ],
+      "description": "自动完成签到、剧情推关与复刷、挑战关、任务领取及商店采购。"
+    },
+    {
+      "name": "EventMajor2",
+      "label": "小型活动：ARK GUARDIAN 方舟守护者",
+      "entry": "EventMajor2_Entry",
+      "default_check": false,
+      "group": "event",
+      "option": [
+        "EventMajor2_EnableStory",
+        "EventMajor2_EnableChallenge",
+        "EventMajor2_EnableMission",
+        "EventMajor2_EnableShop"
+      ],
+      "description": "自动完成剧情推关与复刷、挑战关、任务领取及商店采购。"
+    },
+    {
+      "name": "Mission",
+      "label": "每日/每周任务",
+      "entry": "Mission_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "一键领取每日任务与每周任务奖励。"
+    },
+    {
+      "name": "MissionPass",
+      "label": "通行证领取",
+      "entry": "Pass_Entry",
+      "default_check": true,
+      "group": "phase1_daily",
+      "description": "一键领取当前通行证任务点与已解锁奖励（不购买通行证）。"
+    },
+    {
+      "name": "Shutdown",
+      "label": "关闭游戏",
+      "entry": "Startup_StopGame",
+      "default_check": true,
+      "group": "lifecycle",
+      "description": "全部任务完成后自动关闭游戏。"
+    }
+  ],
+  "option": {
+    "Event5x5AutoClaim": {
+      "type": "switch",
+      "label": "5x5 活动自动领物资",
+      "description": "遇到 5x5 Supplies 弹窗时自动点完「获取物资」再关闭（不切换下个物资箱）。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "LoginPopups_Event5x5Supplies": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "LoginPopups_Event5x5Supplies": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventNewYearGachaAutoClaim": {
+      "type": "switch",
+      "label": "新年扭蛋机自动抽奖",
+      "description": "登录遇到 SPECIAL BONUS 新年扭蛋机弹窗时自动抽满每日 3 次免费扭蛋并关闭。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "LoginPopups_NewYearGacha": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "LoginPopups_NewYearGacha": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Shop_EnableCommon": {
+      "type": "switch",
+      "label": "普通商店",
+      "description": "按下方规则购买，首轮结束后若有免费刷新则自动刷新再买一轮（不花钻刷新）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ShopHub_EnableCommonShop": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "option": [
+            "ShopCommon_BuyFree",
+            "ShopCommon_GemRule",
+            "ShopCommon_GemCoreDust",
+            "ShopCommon_CreditEnable"
+          ],
+          "pipeline_override": {
+            "ShopHub_EnableCommonShop": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopCommon_BuyFree": {
+      "type": "switch",
+      "label": "免费商品",
+      "description": "购买第 1 格免费商品。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "CommonShop_Modal_RuleFree": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "CommonShop_Modal_RuleFree": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopCommon_GemRule": {
+      "type": "select",
+      "label": "珠宝商品",
+      "description": "默认不买；所有珠宝商品均会在确认弹窗核对价格后再购买。",
+      "default_case": "None",
+      "cases": [
+        {
+          "name": "None",
+          "label": "不购买",
+          "pipeline_override": {
+            "CommonShop_Modal_GemDiscount": {
+              "enabled": false
+            },
+            "CommonShop_Modal_GemUnder100": {
+              "enabled": false
+            },
+            "CommonShop_R1_Gate_GemMode": {
+              "enabled": false
+            },
+            "CommonShop_R2_Gate_GemMode": {
+              "enabled": false
+            },
+            "CommonShop_R1_Slot02_GemGate_Mode": {
+              "enabled": false
+            },
+            "CommonShop_R1_Slot03_GemGate_Mode": {
+              "enabled": false
+            },
+            "CommonShop_R2_Slot02_GemGate_Mode": {
+              "enabled": false
+            },
+            "CommonShop_R2_Slot03_GemGate_Mode": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "DiscountOnly",
+          "label": "仅买打折商品",
+          "pipeline_override": {
+            "CommonShop_Modal_GemDiscount": {
+              "enabled": true
+            },
+            "CommonShop_Modal_GemUnder100": {
+              "enabled": false
+            },
+            "CommonShop_R1_Gate_GemMode": {
+              "enabled": true
+            },
+            "CommonShop_R2_Gate_GemMode": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot02_GemGate_Mode": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot03_GemGate_Mode": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot02_GemGate_Mode": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot03_GemGate_Mode": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Under100Only",
+          "label": "仅买 ≤100 珠宝商品",
+          "pipeline_override": {
+            "CommonShop_Modal_GemDiscount": {
+              "enabled": false
+            },
+            "CommonShop_Modal_GemUnder100": {
+              "enabled": true
+            },
+            "CommonShop_R1_Gate_GemMode": {
+              "enabled": true
+            },
+            "CommonShop_R2_Gate_GemMode": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot02_GemGate_Mode": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot03_GemGate_Mode": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot02_GemGate_Mode": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot03_GemGate_Mode": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopCommon_GemCoreDust": {
+      "type": "switch",
+      "label": "始终购买芯尘 / 芯尘盒（消耗珠宝）",
+      "description": "独立开关：开启后即使上方「珠宝商品」选了「不购买」，遇到珠宝标价的芯尘或芯尘盒仍会直接消耗珠宝购买。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "CommonShop_Modal_GemCoreDust": {
+              "enabled": false
+            },
+            "CommonShop_R1_Gate_CoreDust": {
+              "enabled": false
+            },
+            "CommonShop_R2_Gate_CoreDust": {
+              "enabled": false
+            },
+            "CommonShop_R1_Slot02_GemGate_CoreDust": {
+              "enabled": false
+            },
+            "CommonShop_R1_Slot03_GemGate_CoreDust": {
+              "enabled": false
+            },
+            "CommonShop_R2_Slot02_GemGate_CoreDust": {
+              "enabled": false
+            },
+            "CommonShop_R2_Slot03_GemGate_CoreDust": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "CommonShop_Modal_GemCoreDust": {
+              "enabled": true
+            },
+            "CommonShop_R1_Gate_CoreDust": {
+              "enabled": true
+            },
+            "CommonShop_R2_Gate_CoreDust": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot02_GemGate_CoreDust": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot03_GemGate_CoreDust": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot02_GemGate_CoreDust": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot03_GemGate_CoreDust": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopCommon_CreditEnable": {
+      "type": "switch",
+      "label": "信用点特殊商品",
+      "description": "第 1 排常规信用点商品默认自动购买；开启后可额外勾选第 2 排特殊商品。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "CommonShop_R1_Gate_Credit": {
+              "enabled": false
+            },
+            "CommonShop_R2_Gate_Credit": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "option": [
+            "ShopCommon_CreditProfile",
+            "ShopCommon_CreditTicket"
+          ],
+          "pipeline_override": {
+            "CommonShop_R1_Gate_Credit": {
+              "enabled": true
+            },
+            "CommonShop_R2_Gate_Credit": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopCommon_CreditProfile": {
+      "type": "switch",
+      "label": "简介个性化礼包",
+      "description": "使用信用点购买简介个性化礼包。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "CommonShop_Modal_CreditProfile": {
+              "enabled": false
+            },
+            "CommonShop_R1_Slot05_Gate": {
+              "enabled": false
+            },
+            "CommonShop_R2_Slot05_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "CommonShop_Modal_CreditProfile": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot05_Gate": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot05_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopCommon_CreditTicket": {
+      "type": "switch",
+      "label": "好感度券",
+      "description": "使用信用点购买指挥官使唤券或自由使用券。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "CommonShop_Modal_CreditTicket": {
+              "enabled": false
+            },
+            "CommonShop_R1_Slot06_Gate": {
+              "enabled": false
+            },
+            "CommonShop_R2_Slot06_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "CommonShop_Modal_CreditTicket": {
+              "enabled": true
+            },
+            "CommonShop_R1_Slot06_Gate": {
+              "enabled": true
+            },
+            "CommonShop_R2_Slot06_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Shop_EnableArena": {
+      "type": "switch",
+      "label": "竞技场商店",
+      "description": "在竞技场商店按所选模式兑换代码手册。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ShopHub_EnableArenaShop": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "option": [
+            "ShopArena_Mode"
+          ],
+          "pipeline_override": {
+            "ShopHub_EnableArenaShop": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_Mode": {
+      "type": "select",
+      "label": "购买模式",
+      "description": "常规模式按下方开关购买；性价比模式优先买选择宝箱，余额不足时按各手册持有数从少到多补齐。",
+      "default_case": "Normal",
+      "cases": [
+        {
+          "name": "Normal",
+          "label": "常规按开关购买",
+          "option": [
+            "ShopArena_BuyBox",
+            "ShopArena_BuyDMTR",
+            "ShopArena_BuyZEUS",
+            "ShopArena_BuyANMI",
+            "ShopArena_BuyPSID",
+            "ShopArena_BuyHSTA"
+          ],
+          "pipeline_override": {
+            "ArenaShop_Mode_Normal": {
+              "enabled": true
+            },
+            "ArenaShop_Mode_Value": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "ValueFirst",
+          "label": "性价比购买",
+          "pipeline_override": {
+            "ArenaShop_Mode_Normal": {
+              "enabled": false
+            },
+            "ArenaShop_Mode_Value": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_BuyBox": {
+      "type": "switch",
+      "label": "代码手册选择宝箱",
+      "description": "优先购买代码手册选择宝箱。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ArenaShop_Slot6_BuyBox": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ArenaShop_Slot6_BuyBox": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_BuyDMTR": {
+      "type": "switch",
+      "label": "D.M.T.R.代码手册（铁甲）",
+      "description": "购买铁甲属性代码手册。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ArenaShop_Slot3_DMTR": {
+              "enabled": false
+            },
+            "ArenaShop_Slot4_DMTR": {
+              "enabled": false
+            },
+            "ArenaShop_Slot5_DMTR": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ArenaShop_Slot3_DMTR": {
+              "enabled": true
+            },
+            "ArenaShop_Slot4_DMTR": {
+              "enabled": true
+            },
+            "ArenaShop_Slot5_DMTR": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_BuyZEUS": {
+      "type": "switch",
+      "label": "Z.E.U.S.代码手册（电击）",
+      "description": "购买电击属性代码手册。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ArenaShop_Slot3_ZEUS": {
+              "enabled": false
+            },
+            "ArenaShop_Slot4_ZEUS": {
+              "enabled": false
+            },
+            "ArenaShop_Slot5_ZEUS": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ArenaShop_Slot3_ZEUS": {
+              "enabled": true
+            },
+            "ArenaShop_Slot4_ZEUS": {
+              "enabled": true
+            },
+            "ArenaShop_Slot5_ZEUS": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_BuyANMI": {
+      "type": "switch",
+      "label": "A.N.M.I.代码手册（风压）",
+      "description": "购买风压属性代码手册。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ArenaShop_Slot3_ANMI": {
+              "enabled": false
+            },
+            "ArenaShop_Slot4_ANMI": {
+              "enabled": false
+            },
+            "ArenaShop_Slot5_ANMI": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ArenaShop_Slot3_ANMI": {
+              "enabled": true
+            },
+            "ArenaShop_Slot4_ANMI": {
+              "enabled": true
+            },
+            "ArenaShop_Slot5_ANMI": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_BuyPSID": {
+      "type": "switch",
+      "label": "P.S.I.D.代码手册（水冷）",
+      "description": "购买水冷属性代码手册。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ArenaShop_Slot3_PSID": {
+              "enabled": false
+            },
+            "ArenaShop_Slot4_PSID": {
+              "enabled": false
+            },
+            "ArenaShop_Slot5_PSID": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ArenaShop_Slot3_PSID": {
+              "enabled": true
+            },
+            "ArenaShop_Slot4_PSID": {
+              "enabled": true
+            },
+            "ArenaShop_Slot5_PSID": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopArena_BuyHSTA": {
+      "type": "switch",
+      "label": "H.S.T.A.代码手册（燃烧）",
+      "description": "购买燃烧属性代码手册。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ArenaShop_Slot3_HSTA": {
+              "enabled": false
+            },
+            "ArenaShop_Slot4_HSTA": {
+              "enabled": false
+            },
+            "ArenaShop_Slot5_HSTA": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ArenaShop_Slot3_HSTA": {
+              "enabled": true
+            },
+            "ArenaShop_Slot4_HSTA": {
+              "enabled": true
+            },
+            "ArenaShop_Slot5_HSTA": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Shop_EnableScrap": {
+      "type": "switch",
+      "label": "废铁商店",
+      "description": "按下方开关购买并自动 MAX 拉满，售罄或余额不足自动跳过。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ShopHub_EnableScrapShop": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "option": [
+            "ShopScrap_CoopBox",
+            "ShopScrap_MaintenanceBox",
+            "ShopScrap_CorpArms",
+            "ShopScrap_WeeklyGems",
+            "ShopScrap_CoreDustBox",
+            "ShopScrap_CreditBox",
+            "ShopScrap_BattleDataBox",
+            "ShopScrap_GiftTickets",
+            "ShopScrap_Credit100K"
+          ],
+          "pipeline_override": {
+            "ShopHub_EnableScrapShop": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_CoopBox": {
+      "type": "switch",
+      "label": "优秀团队合作宝箱",
+      "description": "使用生锈的骨头购买（MAX）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_R1C1_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_R1C1_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_MaintenanceBox": {
+      "type": "switch",
+      "label": "保养工具箱Ⅱ",
+      "description": "使用生锈的骨头购买（MAX）。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_R1C2_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_R1C2_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_CorpArms": {
+      "type": "switch",
+      "label": "企业精选武装",
+      "description": "使用生锈的骨头购买（MAX）。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_R1C3_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_R1C3_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_WeeklyGems": {
+      "type": "switch",
+      "label": "兑换珠宝（消耗破碎的核心）",
+      "description": "使用破碎的核心兑换每周珠宝（MAX）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_R2C1_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_R2C1_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_CoreDustBox": {
+      "type": "switch",
+      "label": "芯尘盒（1H + 2H）",
+      "description": "购买 1H 与 2H 芯尘盒（MAX）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_Bot_Gate_CoreDust": {
+              "enabled": false
+            },
+            "ScrapShop_R5C1_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R6C1_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_Bot_Gate_CoreDust": {
+              "enabled": true
+            },
+            "ScrapShop_R5C1_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R6C1_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_CreditBox": {
+      "type": "switch",
+      "label": "信用点盒（1H + 2H）",
+      "description": "购买 1H 与 2H 信用点盒（MAX）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_Mid_Gate_CreditBox": {
+              "enabled": false
+            },
+            "ScrapShop_Bot_Gate_CreditBox": {
+              "enabled": false
+            },
+            "ScrapShop_R4C2_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R5C2_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_Mid_Gate_CreditBox": {
+              "enabled": true
+            },
+            "ScrapShop_Bot_Gate_CreditBox": {
+              "enabled": true
+            },
+            "ScrapShop_R4C2_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R5C2_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_BattleDataBox": {
+      "type": "switch",
+      "label": "战斗数据辑盒（1H + 2H）",
+      "description": "购买 1H 与 2H 战斗数据辑盒（MAX）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_Mid_Gate_BattleData": {
+              "enabled": false
+            },
+            "ScrapShop_Bot_Gate_BattleData": {
+              "enabled": false
+            },
+            "ScrapShop_R4C3_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R5C3_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_Mid_Gate_BattleData": {
+              "enabled": true
+            },
+            "ScrapShop_Bot_Gate_BattleData": {
+              "enabled": true
+            },
+            "ScrapShop_R4C3_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R5C3_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_GiftTickets": {
+      "type": "switch",
+      "label": "好感度兑换券",
+      "description": "购买自由使用券及五大企业好感度券。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_Mid_Gate_Gifts": {
+              "enabled": false
+            },
+            "ScrapShop_R2C2_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R2C3_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R3C1_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R3C2_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R3C3_Gate": {
+              "enabled": false
+            },
+            "ScrapShop_R4C1_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_Mid_Gate_Gifts": {
+              "enabled": true
+            },
+            "ScrapShop_R2C2_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R2C3_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R3C1_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R3C2_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R3C3_Gate": {
+              "enabled": true
+            },
+            "ScrapShop_R4C1_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "ShopScrap_Credit100K": {
+      "type": "switch",
+      "label": "信用点（100K）",
+      "description": "使用破碎的核心购买 100K 信用点（MAX）。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "ScrapShop_Bot_Gate_Credit100K": {
+              "enabled": false
+            },
+            "ScrapShop_R6C2_Gate": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "ScrapShop_Bot_Gate_Credit100K": {
+              "enabled": true
+            },
+            "ScrapShop_R6C2_Gate": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Interception_Mode": {
+      "type": "select",
+      "label": "拦截战模式",
+      "description": "两者共享每日 3 次（异常个体需第 22 章解锁），可扫荡时优先快速战斗。",
+      "default_case": "Anomaly",
+      "cases": [
+        {
+          "name": "Normal",
+          "label": "普通 / 特殊拦截战",
+          "option": [
+            "Interception_NormalLevel"
+          ],
+          "pipeline_override": {
+            "Interception_Mode_Normal": {
+              "enabled": true
+            },
+            "Interception_Mode_Anomaly": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Anomaly",
+          "label": "异常个体拦截战",
+          "option": [
+            "Interception_AnomalyBoss"
+          ],
+          "pipeline_override": {
+            "Interception_Mode_Normal": {
+              "enabled": false
+            },
+            "Interception_Mode_Anomaly": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Interception_NormalLevel": {
+      "type": "select",
+      "label": "拦截战难度",
+      "description": "选择要挑战的难度，首战自动打完后剩余次数快速扫荡。",
+      "default_case": "Special",
+      "cases": [
+        {
+          "name": "LevelD",
+          "label": "LEVEL D",
+          "pipeline_override": {
+            "Interception_Level_D": {
+              "enabled": true
+            },
+            "Interception_Level_S": {
+              "enabled": false
+            },
+            "Interception_Level_Special": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "LevelS",
+          "label": "LEVEL S",
+          "pipeline_override": {
+            "Interception_Level_D": {
+              "enabled": false
+            },
+            "Interception_Level_S": {
+              "enabled": true
+            },
+            "Interception_Level_Special": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Special",
+          "label": "特殊目标拦截战",
+          "pipeline_override": {
+            "Interception_Level_D": {
+              "enabled": false
+            },
+            "Interception_Level_S": {
+              "enabled": false
+            },
+            "Interception_Level_Special": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Interception_AnomalyBoss": {
+      "type": "select",
+      "label": "异常个体 Boss",
+      "description": "选择目标 Boss，本周首战自动实战，之后快速扫荡。",
+      "default_case": "Kraken",
+      "cases": [
+        {
+          "name": "Kraken",
+          "label": "克拉肯（定制模组）",
+          "pipeline_override": {
+            "Interception_Boss_Kraken": {
+              "enabled": true
+            },
+            "Interception_Boss_Mirror": {
+              "enabled": false
+            },
+            "Interception_Boss_Indivilia": {
+              "enabled": false
+            },
+            "Interception_Boss_Ultra": {
+              "enabled": false
+            },
+            "Interception_Boss_Harvester": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Mirror",
+          "label": "镜像容器（手部）",
+          "pipeline_override": {
+            "Interception_Boss_Kraken": {
+              "enabled": false
+            },
+            "Interception_Boss_Mirror": {
+              "enabled": true
+            },
+            "Interception_Boss_Indivilia": {
+              "enabled": false
+            },
+            "Interception_Boss_Ultra": {
+              "enabled": false
+            },
+            "Interception_Boss_Harvester": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Indivilia",
+          "label": "茵迪维利亚（身体）",
+          "pipeline_override": {
+            "Interception_Boss_Kraken": {
+              "enabled": false
+            },
+            "Interception_Boss_Mirror": {
+              "enabled": false
+            },
+            "Interception_Boss_Indivilia": {
+              "enabled": true
+            },
+            "Interception_Boss_Ultra": {
+              "enabled": false
+            },
+            "Interception_Boss_Harvester": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Ultra",
+          "label": "过激派（头部）",
+          "pipeline_override": {
+            "Interception_Boss_Kraken": {
+              "enabled": false
+            },
+            "Interception_Boss_Mirror": {
+              "enabled": false
+            },
+            "Interception_Boss_Indivilia": {
+              "enabled": false
+            },
+            "Interception_Boss_Ultra": {
+              "enabled": true
+            },
+            "Interception_Boss_Harvester": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Harvester",
+          "label": "死神（腿部）",
+          "pipeline_override": {
+            "Interception_Boss_Kraken": {
+              "enabled": false
+            },
+            "Interception_Boss_Mirror": {
+              "enabled": false
+            },
+            "Interception_Boss_Indivilia": {
+              "enabled": false
+            },
+            "Interception_Boss_Ultra": {
+              "enabled": false
+            },
+            "Interception_Boss_Harvester": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Interception_Squad": {
+      "type": "select",
+      "label": "出战编队",
+      "description": "默认直接用当前编队；指定 01–05 时会在备战页自动切换。",
+      "default_case": "Default",
+      "cases": [
+        {
+          "name": "Default",
+          "label": "默认编队（不切换）",
+          "pipeline_override": {
+            "Interception_Squad_Default": {
+              "enabled": true
+            },
+            "Interception_Squad_Select01": {
+              "enabled": false
+            },
+            "Interception_Squad_Select02": {
+              "enabled": false
+            },
+            "Interception_Squad_Select03": {
+              "enabled": false
+            },
+            "Interception_Squad_Select04": {
+              "enabled": false
+            },
+            "Interception_Squad_Select05": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Squad01",
+          "label": "编队 01",
+          "pipeline_override": {
+            "Interception_Squad_Default": {
+              "enabled": false
+            },
+            "Interception_Squad_Select01": {
+              "enabled": true
+            },
+            "Interception_Squad_Select02": {
+              "enabled": false
+            },
+            "Interception_Squad_Select03": {
+              "enabled": false
+            },
+            "Interception_Squad_Select04": {
+              "enabled": false
+            },
+            "Interception_Squad_Select05": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Squad02",
+          "label": "编队 02",
+          "pipeline_override": {
+            "Interception_Squad_Default": {
+              "enabled": false
+            },
+            "Interception_Squad_Select01": {
+              "enabled": false
+            },
+            "Interception_Squad_Select02": {
+              "enabled": true
+            },
+            "Interception_Squad_Select03": {
+              "enabled": false
+            },
+            "Interception_Squad_Select04": {
+              "enabled": false
+            },
+            "Interception_Squad_Select05": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Squad03",
+          "label": "编队 03",
+          "pipeline_override": {
+            "Interception_Squad_Default": {
+              "enabled": false
+            },
+            "Interception_Squad_Select01": {
+              "enabled": false
+            },
+            "Interception_Squad_Select02": {
+              "enabled": false
+            },
+            "Interception_Squad_Select03": {
+              "enabled": true
+            },
+            "Interception_Squad_Select04": {
+              "enabled": false
+            },
+            "Interception_Squad_Select05": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Squad04",
+          "label": "编队 04",
+          "pipeline_override": {
+            "Interception_Squad_Default": {
+              "enabled": false
+            },
+            "Interception_Squad_Select01": {
+              "enabled": false
+            },
+            "Interception_Squad_Select02": {
+              "enabled": false
+            },
+            "Interception_Squad_Select03": {
+              "enabled": false
+            },
+            "Interception_Squad_Select04": {
+              "enabled": true
+            },
+            "Interception_Squad_Select05": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Squad05",
+          "label": "编队 05",
+          "pipeline_override": {
+            "Interception_Squad_Default": {
+              "enabled": false
+            },
+            "Interception_Squad_Select01": {
+              "enabled": false
+            },
+            "Interception_Squad_Select02": {
+              "enabled": false
+            },
+            "Interception_Squad_Select03": {
+              "enabled": false
+            },
+            "Interception_Squad_Select04": {
+              "enabled": false
+            },
+            "Interception_Squad_Select05": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Arena_EnableSpecialReward": {
+      "type": "switch",
+      "label": "特殊竞技场奖励领取",
+      "description": "在方舟界面直接领取累积积分与红球。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "Arena_Gate_SpecialRewardOn": {
+              "enabled": false
+            },
+            "Arena_Gate_SpecialRewardOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "Arena_Gate_SpecialRewardOn": {
+              "enabled": true
+            },
+            "Arena_Gate_SpecialRewardOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Arena_EnableRookie": {
+      "type": "switch",
+      "label": "新人竞技场",
+      "description": "打满每日 5 次免费挑战（第 3 位对手，快速战斗）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "Arena_Gate_NeedHub_Rookie": {
+              "enabled": false
+            },
+            "Arena_Rookie_Enabled": {
+              "enabled": false
+            },
+            "Arena_Rookie_Disabled": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "Arena_Gate_NeedHub_Rookie": {
+              "enabled": true
+            },
+            "Arena_Rookie_Enabled": {
+              "enabled": true
+            },
+            "Arena_Rookie_Disabled": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Arena_EnableSpecial": {
+      "type": "switch",
+      "label": "特殊竞技场",
+      "description": "打满每日 2 次免费挑战（第 3 位对手，快速战斗）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "Arena_Gate_NeedHub_Special": {
+              "enabled": false
+            },
+            "Arena_Special_Enabled": {
+              "enabled": false
+            },
+            "Arena_Special_Disabled": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "Arena_Gate_NeedHub_Special": {
+              "enabled": true
+            },
+            "Arena_Special_Enabled": {
+              "enabled": true
+            },
+            "Arena_Special_Disabled": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Tower_EnableCorp": {
+      "type": "switch",
+      "label": "日常企业塔",
+      "description": "顺次打完当日开放的企业塔（自动连打，通关或战败即切换下一座）。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "Tower_Gate_NeedHub_Corp": {
+              "enabled": false
+            },
+            "Tower_Corp_Enabled": {
+              "enabled": false
+            },
+            "Tower_Corp_Disabled": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "Tower_Gate_NeedHub_Corp": {
+              "enabled": true
+            },
+            "Tower_Corp_Enabled": {
+              "enabled": true
+            },
+            "Tower_Corp_Disabled": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Tower_EnableMain": {
+      "type": "switch",
+      "label": "无限之塔主塔",
+      "description": "自动向上推关直至战败退出。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "Tower_Gate_NeedHub_Main": {
+              "enabled": false
+            },
+            "Tower_Main_Enabled": {
+              "enabled": false
+            },
+            "Tower_Main_Disabled": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "Tower_Gate_NeedHub_Main": {
+              "enabled": true
+            },
+            "Tower_Main_Enabled": {
+              "enabled": true
+            },
+            "Tower_Main_Disabled": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "SoloRaid_AutoStage8": {
+      "type": "switch",
+      "label": "自动打第 8 阶段",
+      "description": "第 8 阶段已解锁且分数为 0 时，依次用 1–5 编队打完一轮拿保底分。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "SoloRaid_Stage8GateEnabled": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "SoloRaid_Stage8GateEnabled": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_EnableLogin": {
+      "type": "switch",
+      "label": "签到印章",
+      "description": "一键领取活动签到奖励。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Gate_LoginOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_LoginOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Gate_LoginOn": {
+              "enabled": true
+            },
+            "EventMajor_Gate_LoginOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_EnableStory": {
+      "type": "switch",
+      "label": "剧情关卡",
+      "description": "优先进入最高已开放章节与难度，自动配队推关，全通后复刷第 11 关直至清票。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Gate_StoryOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_StoryOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Gate_StoryOn": {
+              "enabled": true
+            },
+            "EventMajor_Gate_StoryOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_EnableChallenge": {
+      "type": "switch",
+      "label": "挑战关卡",
+      "description": "优先推进最新未通挑战关，战败则自动扫荡最高已通关，直至次数用尽。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Gate_ChallengeOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_ChallengeOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Gate_ChallengeOn": {
+              "enabled": true
+            },
+            "EventMajor_Gate_ChallengeOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_EnableMission": {
+      "type": "switch",
+      "label": "活动任务",
+      "description": "一键领取活动任务与成就奖励。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Gate_MissionOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_MissionOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Gate_MissionOn": {
+              "enabled": true
+            },
+            "EventMajor_Gate_MissionOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_EnableShop": {
+      "type": "switch",
+      "label": "活动商店",
+      "description": "按下方开关购买勾选商品，未勾选商品留给手动自选。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Gate_PreBuyTicketsOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_PreBuyTicketsOff": {
+              "enabled": true
+            },
+            "EventMajor_PreShop_Slot1_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot2_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot3_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot4_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_Gate_ShopOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_ShopOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "option": [
+            "EventMajor_Shop_BuyAdvTicket",
+            "EventMajor_Shop_BuyTicket",
+            "EventMajor_Shop_BuyCoreDustBox",
+            "EventMajor_Shop_BuyCoreDust",
+            "EventMajor_Shop_BuyGemTickets",
+            "EventMajor_Shop_BuyGemFilm"
+          ],
+          "pipeline_override": {
+            "EventMajor_Gate_ShopOn": {
+              "enabled": true
+            },
+            "EventMajor_Gate_ShopOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_Shop_BuyAdvTicket": {
+      "type": "switch",
+      "label": "高级招募券",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_AdvTicket": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_AdvTicket": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_Shop_BuyTicket": {
+      "type": "switch",
+      "label": "招募券",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_Ticket": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_Ticket": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_Shop_BuyCoreDustBox": {
+      "type": "switch",
+      "label": "芯尘盒",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_CoreDustBox": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_CoreDustBox": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_Shop_BuyCoreDust": {
+      "type": "switch",
+      "label": "芯尘",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_CoreDust": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_CoreDust": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_Shop_BuyGemTickets": {
+      "type": "switch",
+      "label": "活动入场券：讨伐委托书（消耗珠宝）",
+      "description": "开启后在剧情前消耗珠宝买满门票，并自动清票领奖。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Gate_PreBuyTicketsOn": {
+              "enabled": false
+            },
+            "EventMajor_Gate_PreBuyTicketsOff": {
+              "enabled": true
+            },
+            "EventMajor_PreShop_Slot1_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot2_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot3_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot4_ClickItem": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Gate_PreBuyTicketsOn": {
+              "enabled": true
+            },
+            "EventMajor_Gate_PreBuyTicketsOff": {
+              "enabled": false
+            },
+            "EventMajor_PreShop_Slot1_ClickItem": {
+              "enabled": true
+            },
+            "EventMajor_PreShop_Slot2_ClickItem": {
+              "enabled": true
+            },
+            "EventMajor_PreShop_Slot3_ClickItem": {
+              "enabled": true
+            },
+            "EventMajor_PreShop_Slot4_ClickItem": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor_Shop_BuyGemFilm": {
+      "type": "switch",
+      "label": "回忆胶卷（消耗珠宝）",
+      "description": "开启后消耗珠宝购买回忆胶卷。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_GemFilm": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor_Shop_Item_GemFilm": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_EnableStory": {
+      "type": "switch",
+      "label": "剧情关卡",
+      "description": "优先进入最高已开放章节与难度，自动配队推关，全通后复刷第 11 关直至清票。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Gate_StoryOn": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_StoryOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Gate_StoryOn": {
+              "enabled": true
+            },
+            "EventMajor2_Gate_StoryOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_EnableChallenge": {
+      "type": "switch",
+      "label": "挑战关卡",
+      "description": "优先推进最新未通挑战关，战败则自动扫荡最高已通关，直至次数用尽。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Gate_ChallengeOn": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_ChallengeOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Gate_ChallengeOn": {
+              "enabled": true
+            },
+            "EventMajor2_Gate_ChallengeOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_EnableMission": {
+      "type": "switch",
+      "label": "活动任务",
+      "description": "一键领取活动任务与成就奖励。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Gate_MissionOn": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_MissionOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Gate_MissionOn": {
+              "enabled": true
+            },
+            "EventMajor2_Gate_MissionOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_EnableShop": {
+      "type": "switch",
+      "label": "活动商店",
+      "description": "按下方开关购买勾选商品，未勾选商品留给手动自选。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Gate_PreBuyTicketsOn": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_PreBuyTicketsOff": {
+              "enabled": true
+            },
+            "EventMajor2_PreShop_Slot1_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot2_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot3_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot4_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_ShopOn": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_ShopOff": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "option": [
+            "EventMajor2_Shop_BuyAdvTicket",
+            "EventMajor2_Shop_BuyTicket",
+            "EventMajor2_Shop_BuyCoreDustBox",
+            "EventMajor2_Shop_BuyCoreDust",
+            "EventMajor2_Shop_BuyGemTickets",
+            "EventMajor2_Shop_BuyGemFilm"
+          ],
+          "pipeline_override": {
+            "EventMajor2_Gate_ShopOn": {
+              "enabled": true
+            },
+            "EventMajor2_Gate_ShopOff": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_Shop_BuyAdvTicket": {
+      "type": "switch",
+      "label": "高级招募券",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_AdvTicket": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_AdvTicket": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_Shop_BuyTicket": {
+      "type": "switch",
+      "label": "招募券",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_Ticket": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_Ticket": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_Shop_BuyCoreDustBox": {
+      "type": "switch",
+      "label": "芯尘盒",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_CoreDustBox": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_CoreDustBox": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_Shop_BuyCoreDust": {
+      "type": "switch",
+      "label": "芯尘",
+      "description": "使用活动代币拉满购买。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_CoreDust": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_CoreDust": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_Shop_BuyGemTickets": {
+      "type": "switch",
+      "label": "活动入场券：白花（消耗珠宝）",
+      "description": "开启后在剧情前消耗珠宝买满门票，并自动清票领奖。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Gate_PreBuyTicketsOn": {
+              "enabled": false
+            },
+            "EventMajor2_Gate_PreBuyTicketsOff": {
+              "enabled": true
+            },
+            "EventMajor2_PreShop_Slot1_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot2_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot3_ClickItem": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot4_ClickItem": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Gate_PreBuyTicketsOn": {
+              "enabled": true
+            },
+            "EventMajor2_Gate_PreBuyTicketsOff": {
+              "enabled": false
+            },
+            "EventMajor2_PreShop_Slot1_ClickItem": {
+              "enabled": true
+            },
+            "EventMajor2_PreShop_Slot2_ClickItem": {
+              "enabled": true
+            },
+            "EventMajor2_PreShop_Slot3_ClickItem": {
+              "enabled": true
+            },
+            "EventMajor2_PreShop_Slot4_ClickItem": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "EventMajor2_Shop_BuyGemFilm": {
+      "type": "switch",
+      "label": "回忆胶卷（消耗珠宝）",
+      "description": "开启后消耗珠宝购买回忆胶卷。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_GemFilm": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "EventMajor2_Shop_Item_GemFilm": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "preset": [
+    {
+      "name": "BasicDaily",
+      "label": "基本日常",
+      "description": "包含启动、收菜、商店、常规方舟、装备升级、任务、通行证与退出（不含协同作战、单人突击与限时活动）。",
+      "task": [
+        {
+          "name": "Startup",
+          "enabled": true
+        },
+        {
+          "name": "Outpost",
+          "enabled": true
+        },
+        {
+          "name": "Dispatch",
+          "enabled": true
+        },
+        {
+          "name": "Mail",
+          "enabled": true
+        },
+        {
+          "name": "Social",
+          "enabled": true
+        },
+        {
+          "name": "ShopBuy",
+          "enabled": true
+        },
+        {
+          "name": "CashShopFree",
+          "enabled": true
+        },
+        {
+          "name": "Arena",
+          "enabled": true
+        },
+        {
+          "name": "SimRoomQuick",
+          "enabled": true
+        },
+        {
+          "name": "Interception",
+          "enabled": true
+        },
+        {
+          "name": "TribeTower",
+          "enabled": true
+        },
+        {
+          "name": "CoopBattle",
+          "enabled": false
+        },
+        {
+          "name": "SoloRaid",
+          "enabled": false
+        },
+        {
+          "name": "EquipUpgrade",
+          "enabled": true
+        },
+        {
+          "name": "EventMajor",
+          "enabled": false
+        },
+        {
+          "name": "EventMajor2",
+          "enabled": false
+        },
+        {
+          "name": "Mission",
+          "enabled": true
+        },
+        {
+          "name": "MissionPass",
+          "enabled": true
+        },
+        {
+          "name": "Shutdown",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "Phase1Daily",
+      "label": "完整日常",
+      "description": "包含启动、收菜、商店、方舟、任务、通行证与退出常规日常（不含限时活动，限时活动请按需手动勾选）。",
+      "task": [
+        {
+          "name": "Startup",
+          "enabled": true
+        },
+        {
+          "name": "Outpost",
+          "enabled": true
+        },
+        {
+          "name": "Dispatch",
+          "enabled": true
+        },
+        {
+          "name": "Mail",
+          "enabled": true
+        },
+        {
+          "name": "Social",
+          "enabled": true
+        },
+        {
+          "name": "ShopBuy",
+          "enabled": true
+        },
+        {
+          "name": "CashShopFree",
+          "enabled": true
+        },
+        {
+          "name": "Arena",
+          "enabled": true
+        },
+        {
+          "name": "SimRoomQuick",
+          "enabled": true
+        },
+        {
+          "name": "Interception",
+          "enabled": true
+        },
+        {
+          "name": "TribeTower",
+          "enabled": true
+        },
+        {
+          "name": "CoopBattle",
+          "enabled": true
+        },
+        {
+          "name": "SoloRaid",
+          "enabled": true
+        },
+        {
+          "name": "EquipUpgrade",
+          "enabled": true
+        },
+        {
+          "name": "EventMajor",
+          "enabled": false
+        },
+        {
+          "name": "EventMajor2",
+          "enabled": false
+        },
+        {
+          "name": "Mission",
+          "enabled": true
+        },
+        {
+          "name": "MissionPass",
+          "enabled": true
+        },
+        {
+          "name": "Shutdown",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1344 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Equip_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 12,
+    "next": [
+      {
+        "name": "Equip_DismissEnhanceSucceed",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Equip_UpgradeModalReady",
+      "Equip_EquipTabReady",
+      "Equip_InventoryReady",
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      "Equip_OpenInventory",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_OpenInventory": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "物品栏"
+        ],
+        "roi": [
+          430,
+          1215,
+          150,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1080,
+    "max_hit": 3,
+    "next": [
+      "Equip_WaitInventoryLoaded"
+    ]
+  },
+  "Equip_WaitInventoryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 15000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Equip_DismissEnhanceSucceed",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Equip_UpgradeModalReady",
+      "Equip_EquipTabReady",
+      "Equip_InventoryReady",
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_Entry",
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_UpgradeModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "装备升级"
+        ],
+        "roi": [
+          220,
+          145,
+          280,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Equip_EnsureSortAsc"
+    ]
+  },
+  "Equip_EquipTabReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "妮姬穿戴时",
+          "可提升战斗力"
+        ],
+        "roi": [
+          30,
+          150,
+          420,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Equip_TrySlot1"
+    ]
+  },
+  "Equip_InventoryReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "库存"
+        ],
+        "roi": [
+          20,
+          105,
+          160,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "Equip_SwitchToEquipTab"
+    ]
+  },
+  "Equip_SwitchToEquipTab": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 15000,
+    "max_hit": 6,
+    "next": [
+      "Equip_EquipTabReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickEquipTab",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickEquipTab": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "装备"
+        ],
+        "roi": [
+          260,
+          195,
+          130,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 610,
+    "post_delay": 1050,
+    "max_hit": 3
+  },
+  "Equip_TrySlot1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 12000,
+    "max_hit": 6,
+    "next": [
+      "Equip_UpgradeModalReady",
+      "Equip_DetailReady_Slot1",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickSlot1",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickSlot1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "妮姬穿戴时",
+          "可提升战斗力"
+        ],
+        "roi": [
+          30,
+          150,
+          420,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          132,
+          305,
+          62,
+          62
+        ]
+      }
+    },
+    "pre_delay": 650,
+    "post_delay": 1120,
+    "max_hit": 3
+  },
+  "Equip_DetailReady_Slot1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "装备能力值"
+        ],
+        "roi": [
+          180,
+          500,
+          360,
+          300
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_Slot1_CheckUpgrade"
+    ]
+  },
+  "Equip_Slot1_CheckUpgrade": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 5,
+    "next": [
+      "Equip_UpgradeModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickDetailUpgradeBtn",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_Slot1_CloseAndNext"
+    ]
+  },
+  "Equip_Slot1_CloseAndNext": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 5,
+    "next": [
+      "Equip_EquipTabReady_GoSlot2",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_EquipTabReady_GoSlot2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "妮姬穿戴时",
+          "可提升战斗力"
+        ],
+        "roi": [
+          30,
+          150,
+          420,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_TrySlot2"
+    ]
+  },
+  "Equip_TrySlot2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 12000,
+    "max_hit": 6,
+    "next": [
+      "Equip_UpgradeModalReady",
+      "Equip_DetailReady_Slot2",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickSlot2",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickSlot2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "妮姬穿戴时",
+          "可提升战斗力"
+        ],
+        "roi": [
+          30,
+          150,
+          420,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          247,
+          305,
+          62,
+          62
+        ]
+      }
+    },
+    "pre_delay": 650,
+    "post_delay": 1120,
+    "max_hit": 3
+  },
+  "Equip_DetailReady_Slot2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "装备能力值"
+        ],
+        "roi": [
+          180,
+          500,
+          360,
+          300
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_Slot2_CheckUpgrade"
+    ]
+  },
+  "Equip_Slot2_CheckUpgrade": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 5,
+    "next": [
+      "Equip_UpgradeModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickDetailUpgradeBtn",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_Slot2_CloseAndNext"
+    ]
+  },
+  "Equip_Slot2_CloseAndNext": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 5,
+    "next": [
+      "Equip_EquipTabReady_GoSlot3",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_EquipTabReady_GoSlot3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "妮姬穿戴时",
+          "可提升战斗力"
+        ],
+        "roi": [
+          30,
+          150,
+          420,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_TrySlot3"
+    ]
+  },
+  "Equip_TrySlot3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 12000,
+    "max_hit": 6,
+    "next": [
+      "Equip_UpgradeModalReady",
+      "Equip_DetailReady_Slot3",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickSlot3",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickSlot3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "妮姬穿戴时",
+          "可提升战斗力"
+        ],
+        "roi": [
+          30,
+          150,
+          420,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          362,
+          305,
+          62,
+          62
+        ]
+      }
+    },
+    "pre_delay": 650,
+    "post_delay": 1120,
+    "max_hit": 3
+  },
+  "Equip_DetailReady_Slot3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "装备能力值"
+        ],
+        "roi": [
+          180,
+          500,
+          360,
+          300
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_Slot3_CheckUpgrade"
+    ]
+  },
+  "Equip_Slot3_CheckUpgrade": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 5,
+    "next": [
+      "Equip_UpgradeModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickDetailUpgradeBtn",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickDetailUpgradeBtn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "升级"
+        ],
+        "roi": [
+          200,
+          760,
+          320,
+          285
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 1160,
+    "max_hit": 6
+  },
+  "Equip_EnsureSortAsc": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 12000,
+    "max_hit": 6,
+    "next": [
+      "Equip_SortIsAsc",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_SortIsDescFlip",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_SortIsAsc": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "equip/sort_asc_arrow.png",
+        "roi": [
+          592,
+          584,
+          62,
+          48
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_SelectMaterial1"
+    ]
+  },
+  "Equip_SortIsDescFlip": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "equip/sort_desc_arrow.png",
+        "roi": [
+          592,
+          584,
+          62,
+          48
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1080,
+    "max_hit": 3
+  },
+  "Equip_SelectMaterial1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 12000,
+    "max_hit": 6,
+    "next": [
+      "Equip_UpgradeBtnLit",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickMaterialSlot1",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickMaterialSlot1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "equip/sort_asc_arrow.png",
+        "roi": [
+          592,
+          584,
+          62,
+          48
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          102,
+          668,
+          60,
+          56
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1350,
+    "post_wait_freezes": {
+      "time": 400,
+      "threshold": 0.95,
+      "timeout": 2000
+    },
+    "max_hit": 2
+  },
+  "Equip_UpgradeBtnLit": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          388,
+          1048,
+          237,
+          63
+        ],
+        "method": 4,
+        "lower": [
+          [
+            20,
+            145,
+            200
+          ]
+        ],
+        "upper": [
+          [
+            120,
+            225,
+            255
+          ]
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_ExecuteUpgrade"
+    ]
+  },
+  "Equip_ExecuteUpgrade": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 3,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Equip_ClickUpgradeBlue"
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_ClickUpgradeBlue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          388,
+          1048,
+          237,
+          63
+        ],
+        "method": 4,
+        "lower": [
+          [
+            20,
+            145,
+            200
+          ]
+        ],
+        "upper": [
+          [
+            120,
+            225,
+            255
+          ]
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          415,
+          1058,
+          185,
+          42
+        ]
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1420,
+    "post_wait_freezes": {
+      "time": 600,
+      "threshold": 0.95,
+      "timeout": 3000
+    },
+    "max_hit": 1,
+    "next": [
+      "Equip_VerifyUpgradeDone"
+    ]
+  },
+  "Equip_VerifyUpgradeDone": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 540,
+    "post_delay": 600,
+    "post_wait_freezes": 0,
+    "timeout": 15000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Equip_DismissEnhanceSucceed",
+        "jump_back": true
+      },
+      "Equip_UpgradeDoneGrayBtn",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Equip_FailToLobby"
+    ]
+  },
+  "Equip_DismissEnhanceSucceed": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "ENHANCE",
+          "SUCCEED"
+        ],
+        "roi": [
+          180,
+          500,
+          360,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          220,
+          920,
+          280,
+          100
+        ]
+      }
+    },
+    "pre_delay": 740,
+    "post_delay": 1150,
+    "max_hit": 4
+  },
+  "Equip_UpgradeDoneGrayBtn": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          388,
+          1048,
+          237,
+          63
+        ],
+        "method": 4,
+        "lower": [
+          [
+            135,
+            130,
+            128
+          ]
+        ],
+        "upper": [
+          [
+            195,
+            192,
+            190
+          ]
+        ],
+        "count": 6000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Equip_ExitToLobby"
+    ]
+  },
+  "Equip_ExitToLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 20000,
+    "max_hit": 10,
+    "next": [
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk",
+      {
+        "name": "Equip_DismissEnhanceSucceed",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickLobbyTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Equip_FailToLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 20000,
+    "max_hit": 10,
+    "next": [
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk",
+      {
+        "name": "Equip_DismissEnhanceSucceed",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Equip_ClickLobbyTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Equip_ClickLobbyTab": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "库存"
+        ],
+        "roi": [
+          20,
+          105,
+          160,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          312,
+          1175,
+          96,
+          76
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 2600,
+    "max_hit": 4
+  }
+}

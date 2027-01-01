@@ -1,0 +1,329 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Outpost_DispatchEntry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      "Dispatch_PanelReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Dispatch_OpenFromLobby",
+        "jump_back": true
+      },
+      {
+        "name": "Dispatch_OpenFromLobbyOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Dispatch_OpenFromLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/entry_dispatch.png",
+        "roi": [
+          220,
+          995,
+          150,
+          85
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 510,
+    "post_delay": 2600,
+    "max_hit": 3
+  },
+  "Dispatch_OpenFromLobbyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "派遣",
+          "公告栏"
+        ],
+        "roi": [
+          210,
+          990,
+          170,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          240,
+          1012,
+          110,
+          56
+        ]
+      }
+    },
+    "pre_delay": 1224,
+    "post_delay": 2600,
+    "max_hit": 3
+  },
+  "Dispatch_PanelReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/dispatch_header.png",
+        "roi": [
+          55,
+          150,
+          260,
+          90
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 5000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Dispatch_ClaimAll",
+        "jump_back": true
+      },
+      {
+        "name": "Dispatch_SendAllBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Dispatch_ClaimAll": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/dispatch_claim_all.png",
+        "roi": [
+          445,
+          1035,
+          225,
+          90
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 961,
+    "max_hit": 2
+  },
+  "Dispatch_SendAllBlue": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/btn_dispatch_send_all.png",
+        "roi": [
+          245,
+          1025,
+          230,
+          100
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 1086,
+    "max_hit": 2,
+    "next": [
+      "Dispatch_WaitConfirmModal"
+    ]
+  },
+  "Dispatch_WaitConfirmModal": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 2,
+    "next": [
+      "Dispatch_ConfirmOCR",
+      "Dispatch_ConfirmBlue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Dispatch_ConfirmBlue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          380,
+          1035,
+          250,
+          85
+        ],
+        "method": 4,
+        "lower": [
+          [
+            0,
+            140,
+            220
+          ]
+        ],
+        "upper": [
+          [
+            85,
+            225,
+            255
+          ]
+        ],
+        "count": 1500
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          430,
+          1056,
+          155,
+          44
+        ]
+      }
+    },
+    "pre_delay": 842,
+    "post_delay": 1068,
+    "max_hit": 2
+  },
+  "Dispatch_ConfirmOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "派遣",
+          "确认",
+          "确定"
+        ],
+        "roi": [
+          360,
+          960,
+          290,
+          175
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 768,
+    "post_delay": 1044,
+    "max_hit": 2
+  }
+}

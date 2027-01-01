@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Default": {
+    "pre_delay": 593,
+    "post_delay": 898,
+    "post_wait_freezes": {
+      "time": 600,
+      "threshold": 0.92,
+      "timeout": 4000
+    }
+  }
+}

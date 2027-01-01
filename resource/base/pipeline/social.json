@@ -1,0 +1,251 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Social_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      "Social_PanelReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Social_OpenFriendList",
+        "jump_back": true
+      },
+      {
+        "name": "Social_OpenFriendListOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Social_OpenFriendList": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "social/entry_friends.png",
+        "roi": [
+          615,
+          300,
+          100,
+          290
+        ],
+        "threshold": 0.9,
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 760,
+    "post_delay": 2600,
+    "max_hit": 3
+  },
+  "Social_OpenFriendListOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "好友"
+        ],
+        "roi": [
+          615,
+          300,
+          102,
+          330
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          -6,
+          -30,
+          12,
+          14
+        ]
+      }
+    },
+    "pre_delay": 909,
+    "post_delay": 2600,
+    "max_hit": 3
+  },
+  "Social_PanelReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "social/friends_header.png",
+        "roi": [
+          250,
+          125,
+          220,
+          90
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 5000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Social_ConfirmSent",
+        "jump_back": true
+      },
+      {
+        "name": "Social_ConfirmSentOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Social_SendAllPoints",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Social_SendAllPoints": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "social/btn_send_active.png",
+        "roi": [
+          400,
+          1045,
+          255,
+          90
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 583,
+    "post_delay": 834,
+    "max_hit": 2
+  },
+  "Social_ConfirmSent": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "common/btn_confirm_blue.png",
+        "roi": [
+          210,
+          755,
+          300,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 947,
+    "post_delay": 1497,
+    "max_hit": 3
+  },
+  "Social_ConfirmSentOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "确认",
+          "确定"
+        ],
+        "roi": [
+          210,
+          740,
+          300,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 745,
+    "post_delay": 699,
+    "max_hit": 3
+  }
+}

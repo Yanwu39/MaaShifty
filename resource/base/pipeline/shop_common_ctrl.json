@@ -1,0 +1,347 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "CommonShop_Start": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R1_Slot01_Step"
+    ]
+  },
+  "CommonShop_R1_AfterSlot1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R1_Slot02_Step"
+    ]
+  },
+  "CommonShop_R1_Gate_GemMode": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_TryFreeRefresh"
+    ]
+  },
+  "CommonShop_R1_Gate_CoreDust": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_TryFreeRefresh"
+    ]
+  },
+  "CommonShop_R1_Gate_Credit": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R1_Slot05_Check"
+    ]
+  },
+  "CommonShop_TryFreeRefresh": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_DetectFreeRefreshBadge",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "ShopHub_Stage2_Arena"
+    ]
+  },
+  "CommonShop_DetectFreeRefreshBadge": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/refresh_free_badge.png",
+        "roi": [
+          380,
+          540,
+          110,
+          50
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          170,
+          570,
+          260,
+          30
+        ]
+      }
+    },
+    "pre_delay": 782,
+    "post_delay": 1084,
+    "timeout": 4000,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_VerifyRefreshCostZero",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "CommonShop_CancelPaidRefresh"
+    ]
+  },
+  "CommonShop_VerifyRefreshCostZero": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/refresh_cost_zero.png",
+        "roi": [
+          335,
+          645,
+          130,
+          75
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 564,
+    "post_delay": 542,
+    "timeout": 3500,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_ClickRefreshConfirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "CommonShop_CancelPaidRefresh"
+    ]
+  },
+  "CommonShop_ClickRefreshConfirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_refresh_confirm.png",
+        "roi": [
+          355,
+          750,
+          305,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 846,
+    "post_delay": 1480,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R2_Start"
+    ]
+  },
+  "CommonShop_CancelPaidRefresh": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          80,
+          778,
+          220,
+          44
+        ]
+      }
+    },
+    "pre_delay": 712,
+    "post_delay": 924,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_Stage2_Arena"
+    ]
+  },
+  "CommonShop_R2_Start": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R2_Slot01_Step"
+    ]
+  },
+  "CommonShop_R2_AfterSlot1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R2_Slot02_Step"
+    ]
+  },
+  "CommonShop_R2_Gate_GemMode": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_Stage2_Arena"
+    ]
+  },
+  "CommonShop_R2_Gate_CoreDust": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ShopHub_Stage2_Arena"
+    ]
+  },
+  "CommonShop_R2_Gate_Credit": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R2_Slot05_Check"
+    ]
+  },
+  "CommonShop_R1_AfterRow1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R1_Gate_Credit",
+      "CommonShop_TryFreeRefresh"
+    ]
+  },
+  "CommonShop_R2_AfterRow1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "CommonShop_R2_Gate_Credit",
+      "ShopHub_Stage2_Arena"
+    ]
+  }
+}

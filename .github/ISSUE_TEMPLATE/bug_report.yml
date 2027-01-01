@@ -1,0 +1,62 @@
+name: Bug 反馈
+description: 反馈日常任务异常、识别失败、卡死或 App 界面问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先确认您使用的是最新版本，且运行的是**国服安卓客户端**（国际服及海外版本即使切换为简体中文也不保证兼容）。
+        **重要隐私提示**：App「导出日志」生成的 zip 压缩包内可能包含游戏截图，上传前请先解压检查并删除或遮挡个人游戏 UID、昵称等隐私信息。
+
+  - type: input
+    id: app_version
+    attributes:
+      label: MaaShifty 版本
+      description: 可在 App「关于」页查看
+      placeholder: 例如：1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: device_info
+    attributes:
+      label: 手机型号 / Android 版本 / 授权方式
+      placeholder: 例如：OnePlus 13 / Android 15 / Shizuku 无线调试
+    validations:
+      required: true
+
+  - type: input
+    id: task_name
+    attributes:
+      label: 异常模块名称
+      description: 发生问题的具体日常任务或界面模块
+      placeholder: 例如：商店购买（竞技场商店性价比模式）/ 无限之塔
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      description: 请尽量说明触发前游戏停留在哪个界面、选项开关如何勾选、出现了什么异常现象
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与脱敏截图
+      description: 可使用 App 内置的「导出日志」导出压缩包，解压确认无敏感截图（或对含 UID/昵称的截图打码）后再上传相关日志与截图
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前核对
+      options:
+        - label: 我已确认运行的是国服安卓客户端（非国际服/海外版本）
+          required: true
+        - label: 我已解压检查上传的日志压缩包与截图，并移除或遮挡个人隐私信息
+          required: true

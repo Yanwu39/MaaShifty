@@ -1,0 +1,5393 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "SoloRaid_BattleClickAimOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          18,
+          24,
+          38,
+          38
+        ]
+      }
+    },
+    "pre_delay": 512,
+    "post_delay": 820,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 80
+  },
+  "SoloRaid_BattleClickBurstOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          78,
+          26,
+          80,
+          34
+        ]
+      }
+    },
+    "pre_delay": 512,
+    "post_delay": 820,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 80
+  },
+  "SoloRaid_BattleAlive_BurstOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3000
+  },
+  "SoloRaid_BattleAlive_AimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3000
+  },
+  "SoloRaid_BattleAlive_AutoOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3000
+  },
+  "SoloRaid_DismissResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          120,
+          950,
+          480,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1520,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 120
+  },
+  "SoloRaid_DismissDefeatBanner": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^DEFEAT$",
+          "FAILED",
+          "TIME OVER",
+          "失败",
+          "时间结束",
+          "战斗结束"
+        ],
+        "roi": [
+          80,
+          100,
+          560,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          220,
+          240,
+          280,
+          120
+        ]
+      }
+    },
+    "pre_delay": 668,
+    "post_delay": 1540,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 80
+  },
+  "SoloRaid_HandleAlertOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^确认$",
+          "^确定$"
+        ],
+        "roi": [
+          180,
+          720,
+          360,
+          220
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 80
+  },
+  "SoloRaid_RetryClickEnterBattle": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          395,
+          1050,
+          310,
+          100
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          25,
+          0
+        ],
+        "upper": [
+          255,
+          115,
+          75
+        ],
+        "count": 14000,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60
+  },
+  "SoloRaid_NormalPrepLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 30000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalPrep_Exhausted05",
+      "SoloRaid_NormalPrep_BackToHub",
+      "SoloRaid_NormalPrep_Rem5",
+      "SoloRaid_NormalPrep_Rem4",
+      "SoloRaid_NormalPrep_Rem3",
+      "SoloRaid_NormalPrep_Rem2",
+      "SoloRaid_NormalPrep_Rem1",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_ProbeEntry"
+    ]
+  },
+  "SoloRaid_NormalPrep_Exhausted05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_NormalPrep_BackToHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          40,
+          948,
+          305,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalPrep_Rem5": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])5\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Select01"
+    ]
+  },
+  "SoloRaid_NormalPrep_Rem4": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])4\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Select02"
+    ]
+  },
+  "SoloRaid_NormalPrep_Rem3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])3\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Select03"
+    ]
+  },
+  "SoloRaid_NormalPrep_Rem2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])2\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Select04"
+    ]
+  },
+  "SoloRaid_NormalPrep_Rem1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[1Il|]\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Select05"
+    ]
+  },
+  "SoloRaid_Normal_Select01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq01_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_TryClickSq01"
+    ]
+  },
+  "SoloRaid_Normal_DoClickSq01": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          312,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_VerifySq01"
+    ]
+  },
+  "SoloRaid_Normal_VerifySq01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq01_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Normal_Sq01_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          300,
+          830,
+          78,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ClickEnter"
+    ]
+  },
+  "SoloRaid_Normal_Select02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq02_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_TryClickSq02"
+    ]
+  },
+  "SoloRaid_Normal_DoClickSq02": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          388,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_VerifySq02"
+    ]
+  },
+  "SoloRaid_Normal_VerifySq02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq02_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Normal_Sq02_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          378,
+          830,
+          74,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ClickEnter"
+    ]
+  },
+  "SoloRaid_Normal_Select03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq03_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_TryClickSq03"
+    ]
+  },
+  "SoloRaid_Normal_DoClickSq03": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          463,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_VerifySq03"
+    ]
+  },
+  "SoloRaid_Normal_VerifySq03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq03_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Normal_Sq03_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          452,
+          830,
+          76,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ClickEnter"
+    ]
+  },
+  "SoloRaid_Normal_Select04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq04_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_TryClickSq04"
+    ]
+  },
+  "SoloRaid_Normal_DoClickSq04": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          539,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_VerifySq04"
+    ]
+  },
+  "SoloRaid_Normal_VerifySq04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq04_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Normal_Sq04_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          528,
+          830,
+          76,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ClickEnter"
+    ]
+  },
+  "SoloRaid_Normal_Select05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq05_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_TryClickSq05"
+    ]
+  },
+  "SoloRaid_Normal_DoClickSq05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          615,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_VerifySq05"
+    ]
+  },
+  "SoloRaid_Normal_VerifySq05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Sq05_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Normal_Sq05_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          604,
+          830,
+          76,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnter"
+    ]
+  },
+  "SoloRaid_Normal_ClickEnter": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 3000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Normal_ClickEnterRed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          395,
+          1050,
+          310,
+          100
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          25,
+          0
+        ],
+        "upper": [
+          255,
+          115,
+          75
+        ],
+        "count": 14000,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_WaitLeftPrep"
+    ]
+  },
+  "SoloRaid_Normal_ProbeEntry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2000,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe01",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_Normal_Probe01": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          312,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe01_Check"
+    ]
+  },
+  "SoloRaid_Normal_Probe01_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_Probe02_Gate"
+    ]
+  },
+  "SoloRaid_Normal_Probe02": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          388,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe02_Check"
+    ]
+  },
+  "SoloRaid_Normal_Probe02_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_Probe03_Gate"
+    ]
+  },
+  "SoloRaid_Normal_Probe03": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          463,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe03_Check"
+    ]
+  },
+  "SoloRaid_Normal_Probe03_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_Probe04_Gate"
+    ]
+  },
+  "SoloRaid_Normal_Probe04": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          539,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe04_Check"
+    ]
+  },
+  "SoloRaid_Normal_Probe04_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_Probe05_Gate"
+    ]
+  },
+  "SoloRaid_Normal_Probe05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          615,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe05_Check"
+    ]
+  },
+  "SoloRaid_Normal_Probe05_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_NormalLast_ClickEnter": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 3000,
+    "max_hit": 20,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_ProbeEntry"
+    ]
+  },
+  "SoloRaid_NormalLast_ClickEnterRed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          395,
+          1050,
+          310,
+          100
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          25,
+          0
+        ],
+        "upper": [
+          255,
+          115,
+          75
+        ],
+        "count": 14000,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "SoloRaid_NormalLast_WaitLeftPrep"
+    ]
+  },
+  "SoloRaid_NormalLast_ProbeEntry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2000,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe01",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe01": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          312,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe01_Check"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe01_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_Probe02_Gate"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe02": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          388,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe02_Check"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe02_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_Probe03_Gate"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe03": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          463,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe03_Check"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe03_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_Probe04_Gate"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe04": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          539,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe04_Check"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe04_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_Probe05_Gate"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          615,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe05_Check"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe05_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Normal_WaitLeftPrep": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_EnteredLoading",
+      "SoloRaid_Normal_EnteredHudOCR",
+      "SoloRaid_Normal_EnteredBurst",
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_RetryClickEnterBattle",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_EnteredLoading": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^LOADING",
+          "^LOAD"
+        ],
+        "roi": [
+          260,
+          650,
+          200,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_InitAim"
+    ]
+  },
+  "SoloRaid_Normal_EnteredHudOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_InitAim"
+    ]
+  },
+  "SoloRaid_Normal_EnteredBurst": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_InitAim"
+    ]
+  },
+  "SoloRaid_Normal_InitAim": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ReturnedToPrep",
+      "SoloRaid_Normal_ReturnedToHub",
+      "SoloRaid_Normal_AimReady",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleClickAimOn",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_BattleLoop"
+    ]
+  },
+  "SoloRaid_Normal_AimReady": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_InitBurst"
+    ]
+  },
+  "SoloRaid_Normal_InitBurst": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 30000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ReturnedToPrep",
+      "SoloRaid_Normal_ReturnedToHub",
+      "SoloRaid_Normal_BurstReady",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleClickBurstOn",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Normal_BattleLoop"
+    ]
+  },
+  "SoloRaid_Normal_BurstReady": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_BattleLoop"
+    ]
+  },
+  "SoloRaid_Normal_BattleLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 2000,
+    "timeout": 600000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Normal_ReturnedToPrep",
+      "SoloRaid_Normal_ReturnedToHub",
+      {
+        "name": "SoloRaid_DismissEnemyDefeated",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_BurstOrange",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_AimOrange",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_AutoOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Normal_ReturnedToPrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_ReturnedToHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          40,
+          948,
+          305,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_WaitLeftPrep": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_EnteredLoading",
+      "SoloRaid_NormalLast_EnteredHudOCR",
+      "SoloRaid_NormalLast_EnteredBurst",
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_RetryClickEnterBattle",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_EnteredLoading": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^LOADING",
+          "^LOAD"
+        ],
+        "roi": [
+          260,
+          650,
+          200,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_InitAim"
+    ]
+  },
+  "SoloRaid_NormalLast_EnteredHudOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_InitAim"
+    ]
+  },
+  "SoloRaid_NormalLast_EnteredBurst": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_InitAim"
+    ]
+  },
+  "SoloRaid_NormalLast_InitAim": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_ReturnedToPrep",
+      "SoloRaid_NormalLast_ReturnedToHub",
+      {
+        "name": "SoloRaid_DismissEnemyDefeated",
+        "jump_back": true
+      },
+      "SoloRaid_NormalLast_AimReady",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleClickAimOn",
+        "jump_back": true
+      },
+      "SoloRaid_NormalLast_DefeatFatal",
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_BattleLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_AimReady": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_InitBurst"
+    ]
+  },
+  "SoloRaid_NormalLast_InitBurst": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 30000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_ReturnedToPrep",
+      "SoloRaid_NormalLast_ReturnedToHub",
+      {
+        "name": "SoloRaid_DismissEnemyDefeated",
+        "jump_back": true
+      },
+      "SoloRaid_NormalLast_BurstReady",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleClickBurstOn",
+        "jump_back": true
+      },
+      "SoloRaid_NormalLast_DefeatFatal",
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLast_BattleLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_BurstReady": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_BattleLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_BattleLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 2000,
+    "timeout": 600000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLast_ReturnedToPrep",
+      "SoloRaid_NormalLast_ReturnedToHub",
+      {
+        "name": "SoloRaid_DismissEnemyDefeated",
+        "jump_back": true
+      },
+      "SoloRaid_NormalLast_DefeatFatal",
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_BurstOrange",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_AimOrange",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_AutoOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_NormalLast_ReturnedToPrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_NormalLast_ReturnedToHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          40,
+          948,
+          305,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_DefeatFatal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^DEFEAT$",
+          "FAILED",
+          "TIME OVER",
+          "失败",
+          "时间结束",
+          "战斗结束"
+        ],
+        "roi": [
+          80,
+          100,
+          560,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          220,
+          240,
+          280,
+          120
+        ]
+      }
+    },
+    "pre_delay": 668,
+    "post_delay": 1560,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8PrepLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 30000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8Prep_Exhausted05",
+      "SoloRaid_Stage8Prep_BackToHub",
+      "SoloRaid_Stage8Prep_Rem5",
+      "SoloRaid_Stage8Prep_Rem4",
+      "SoloRaid_Stage8Prep_Rem3",
+      "SoloRaid_Stage8Prep_Rem2",
+      "SoloRaid_Stage8Prep_Rem1",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8Prep_Exhausted05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "SoloRaid_ExitToCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8Prep_BackToHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          40,
+          948,
+          305,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "SoloRaid_ExitToCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8Prep_Rem5": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])5\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Select01"
+    ]
+  },
+  "SoloRaid_Stage8Prep_Rem4": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])4\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Select02"
+    ]
+  },
+  "SoloRaid_Stage8Prep_Rem3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])3\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Select03"
+    ]
+  },
+  "SoloRaid_Stage8Prep_Rem2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])2\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Select04"
+    ]
+  },
+  "SoloRaid_Stage8Prep_Rem1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[1Il|]\\s*/\\s*5(?:$|[^0-9])"
+        ],
+        "roi": [
+          410,
+          1100,
+          280,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Select05"
+    ]
+  },
+  "SoloRaid_Stage8_Select01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq01_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_TryClickSq01"
+    ]
+  },
+  "SoloRaid_Stage8_DoClickSq01": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          312,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_VerifySq01"
+    ]
+  },
+  "SoloRaid_Stage8_VerifySq01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq01_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8_Sq01_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          300,
+          830,
+          78,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ClickEnter"
+    ]
+  },
+  "SoloRaid_Stage8_Select02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq02_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_TryClickSq02"
+    ]
+  },
+  "SoloRaid_Stage8_DoClickSq02": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          388,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_VerifySq02"
+    ]
+  },
+  "SoloRaid_Stage8_VerifySq02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq02_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8_Sq02_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          378,
+          830,
+          74,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ClickEnter"
+    ]
+  },
+  "SoloRaid_Stage8_Select03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq03_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_TryClickSq03"
+    ]
+  },
+  "SoloRaid_Stage8_DoClickSq03": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          463,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_VerifySq03"
+    ]
+  },
+  "SoloRaid_Stage8_VerifySq03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq03_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8_Sq03_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          452,
+          830,
+          76,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ClickEnter"
+    ]
+  },
+  "SoloRaid_Stage8_Select04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq04_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_TryClickSq04"
+    ]
+  },
+  "SoloRaid_Stage8_DoClickSq04": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          539,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_VerifySq04"
+    ]
+  },
+  "SoloRaid_Stage8_VerifySq04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq04_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8_Sq04_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          528,
+          830,
+          76,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ClickEnter"
+    ]
+  },
+  "SoloRaid_Stage8_Select05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq05_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_TryClickSq05"
+    ]
+  },
+  "SoloRaid_Stage8_DoClickSq05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          615,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_VerifySq05"
+    ]
+  },
+  "SoloRaid_Stage8_VerifySq05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 504,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Sq05_Blue",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8_Sq05_Blue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          604,
+          830,
+          76,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          130,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 1300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ClickEnter"
+    ]
+  },
+  "SoloRaid_Stage8_ClickEnter": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 3000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_ProbeEntry"
+    ]
+  },
+  "SoloRaid_Stage8_ClickEnterRed": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          395,
+          1050,
+          310,
+          100
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          25,
+          0
+        ],
+        "upper": [
+          255,
+          115,
+          75
+        ],
+        "count": 14000,
+        "connected": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_WaitLeftPrep"
+    ]
+  },
+  "SoloRaid_Stage8_ProbeEntry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2000,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe01",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8_Probe01": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          312,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe01_Check"
+    ]
+  },
+  "SoloRaid_Stage8_Probe01_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_Probe02_Gate"
+    ]
+  },
+  "SoloRaid_Stage8_Probe02": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          388,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe02_Check"
+    ]
+  },
+  "SoloRaid_Stage8_Probe02_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_Probe03_Gate"
+    ]
+  },
+  "SoloRaid_Stage8_Probe03": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          463,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe03_Check"
+    ]
+  },
+  "SoloRaid_Stage8_Probe03_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_Probe04_Gate"
+    ]
+  },
+  "SoloRaid_Stage8_Probe04": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          539,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe04_Check"
+    ]
+  },
+  "SoloRaid_Stage8_Probe04_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_Probe05_Gate"
+    ]
+  },
+  "SoloRaid_Stage8_Probe05": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          615,
+          840,
+          54,
+          40
+        ]
+      }
+    },
+    "pre_delay": 542,
+    "post_delay": 860,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe05_Check"
+    ]
+  },
+  "SoloRaid_Stage8_Probe05_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_ClickEnterRed",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_ExitToCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8_WaitLeftPrep": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_EnteredLoading",
+      "SoloRaid_Stage8_EnteredHudOCR",
+      "SoloRaid_Stage8_EnteredBurst",
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_RetryClickEnterBattle",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_EnteredLoading": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^LOADING",
+          "^LOAD"
+        ],
+        "roi": [
+          260,
+          650,
+          200,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_InitAim"
+    ]
+  },
+  "SoloRaid_Stage8_EnteredHudOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_InitAim"
+    ]
+  },
+  "SoloRaid_Stage8_EnteredBurst": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_InitAim"
+    ]
+  },
+  "SoloRaid_Stage8_InitAim": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 60000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ReturnedToPrep",
+      "SoloRaid_Stage8_ReturnedToHub",
+      "SoloRaid_Stage8_AimReady",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleClickAimOn",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_BattleLoop"
+    ]
+  },
+  "SoloRaid_Stage8_AimReady": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_InitBurst"
+    ]
+  },
+  "SoloRaid_Stage8_InitBurst": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 30000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ReturnedToPrep",
+      "SoloRaid_Stage8_ReturnedToHub",
+      "SoloRaid_Stage8_BurstReady",
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleClickBurstOn",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8_BattleLoop"
+    ]
+  },
+  "SoloRaid_Stage8_BurstReady": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          95
+        ],
+        "count": 300
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_BattleLoop"
+    ]
+  },
+  "SoloRaid_Stage8_BattleLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 2000,
+    "timeout": 600000,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8_ReturnedToPrep",
+      "SoloRaid_Stage8_ReturnedToHub",
+      {
+        "name": "SoloRaid_DismissEnemyDefeated",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissDefeatBanner",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_DismissResult",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_WaitLoading",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_BurstOrange",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_AimOrange",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_BattleAlive_AutoOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "SoloRaid_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8_ReturnedToPrep": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "放弃战斗"
+        ],
+        "roi": [
+          510,
+          625,
+          195,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_ReturnedToHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "模拟战"
+        ],
+        "roi": [
+          40,
+          948,
+          305,
+          68
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45,
+    "next": [
+      "SoloRaid_ExitToCleanLobby"
+    ]
+  },
+  "SoloRaid_Normal_TryClickSq01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_DoClickSq01",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_TryClickSq02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_DoClickSq02",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_TryClickSq03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_DoClickSq03",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_TryClickSq04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_DoClickSq04",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_TryClickSq05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_DoClickSq05",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalPrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_TryClickSq01": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_DoClickSq01",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_TryClickSq02": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_DoClickSq02",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_TryClickSq03": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_DoClickSq03",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_TryClickSq04": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_DoClickSq04",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Stage8_TryClickSq05": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_DoClickSq05",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_Stage8PrepLoop"
+    ]
+  },
+  "SoloRaid_Normal_Probe02_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe02",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_Normal_Probe03_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe03",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_Normal_Probe04_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe04",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_Normal_Probe05_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Normal_Probe05",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe02_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe02",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe03_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe03",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe04_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe04",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_NormalLast_Probe05_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_NormalLast_Probe05",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_NormalLoop"
+    ]
+  },
+  "SoloRaid_Stage8_Probe02_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe02",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8_Probe03_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe03",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8_Probe04_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe04",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_Stage8_Probe05_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 700,
+    "timeout": 1500,
+    "max_hit": 30,
+    "next": [
+      "SoloRaid_Stage8_Probe05",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "SoloRaid_FailAfterCleanLobby"
+    ]
+  },
+  "SoloRaid_DismissEnemyDefeated": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "ENEMY\\s*DEFEATED",
+          "已消灭"
+        ],
+        "roi": [
+          80,
+          100,
+          560,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          220,
+          240,
+          280,
+          120
+        ]
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  }
+}

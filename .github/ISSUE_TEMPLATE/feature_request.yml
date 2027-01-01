@@ -1,0 +1,20 @@
+name: 功能建议
+description: 提出新日常模块、选项优化或交互改进想法
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 功能需求描述
+      description: 请描述希望新增或改进的功能，以及对应的游戏场景
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 期望行为与补充说明
+      description: 如有参考截图、流程说明或边界情况（如涉及付费/珠宝防误触），请一并说明（上传截图前请注意遮挡个人隐私信息）
+    validations:
+      required: false

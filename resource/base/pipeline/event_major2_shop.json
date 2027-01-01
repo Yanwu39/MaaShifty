@@ -1,0 +1,3934 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "EventMajor2_Phase_PreBuyTickets": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Gate_PreBuyTicketsOn",
+      "EventMajor2_Gate_PreBuyTicketsOff"
+    ]
+  },
+  "EventMajor2_Gate_PreBuyTicketsOn": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_OpenLoop"
+    ]
+  },
+  "EventMajor2_Gate_PreBuyTicketsOff": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_Story"
+    ]
+  },
+  "EventMajor2_PreShop_OpenLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 26000,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_PageReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_DismissStrayModal",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_PreShop_ClickEntry",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_PreShop_ClickEntry": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "商店"
+        ],
+        "roi": [
+          50,
+          965,
+          300,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 3460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "EventMajor2_PreShop_PageReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "批量购买",
+          "持有量"
+        ],
+        "roi": [
+          350,
+          340,
+          360,
+          175
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot1_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot1_InStock",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_InStock": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          36,
+          530,
+          146,
+          155
+        ],
+        "method": 4,
+        "lower": [
+          225,
+          225,
+          225
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot1_ClickItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_ClickItem": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          28,
+          520,
+          162,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot1_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot1_DoCancel",
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_ModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot1_Insufficient",
+      "EventMajor2_PreShop_Slot1_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot1_ClickMax",
+      "EventMajor2_PreShop_Slot1_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot1_DoCancel",
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          360
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot1_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_InsufficientRedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          405,
+          860,
+          140,
+          130
+        ],
+        "method": 4,
+        "lower": [
+          175,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          75,
+          75
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot1_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot1_Insufficient",
+      "EventMajor2_PreShop_Slot1_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot1_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot1_DoCancel",
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot1_PostBuyWait"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 620,
+    "post_delay": 580,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot1_BackToListOk",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot1_DoCancel",
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_BackToListOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot2_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot1_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 780,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot2_Gate",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_Gate",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot2_InStock",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_InStock": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          206,
+          530,
+          146,
+          155
+        ],
+        "method": 4,
+        "lower": [
+          225,
+          225,
+          225
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot2_ClickItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_ClickItem": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          198,
+          520,
+          162,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot2_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_DoCancel",
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_ModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot2_Insufficient",
+      "EventMajor2_PreShop_Slot2_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot2_ClickMax",
+      "EventMajor2_PreShop_Slot2_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_DoCancel",
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          360
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot2_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_InsufficientRedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          405,
+          860,
+          140,
+          130
+        ],
+        "method": 4,
+        "lower": [
+          175,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          75,
+          75
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot2_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot2_Insufficient",
+      "EventMajor2_PreShop_Slot2_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot2_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_DoCancel",
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot2_PostBuyWait"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 620,
+    "post_delay": 580,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot2_BackToListOk",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot2_DoCancel",
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_BackToListOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot3_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot2_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 780,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot3_Gate",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_Gate",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot3_InStock",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_InStock": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          376,
+          530,
+          146,
+          155
+        ],
+        "method": 4,
+        "lower": [
+          225,
+          225,
+          225
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot3_ClickItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_ClickItem": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          368,
+          520,
+          162,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot3_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_DoCancel",
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_ModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot3_Insufficient",
+      "EventMajor2_PreShop_Slot3_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot3_ClickMax",
+      "EventMajor2_PreShop_Slot3_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_DoCancel",
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          360
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot3_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_InsufficientRedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          405,
+          860,
+          140,
+          130
+        ],
+        "method": 4,
+        "lower": [
+          175,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          75,
+          75
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot3_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot3_Insufficient",
+      "EventMajor2_PreShop_Slot3_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot3_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_DoCancel",
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot3_PostBuyWait"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 620,
+    "post_delay": 580,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot3_BackToListOk",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot3_DoCancel",
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_BackToListOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot4_Gate"
+    ]
+  },
+  "EventMajor2_PreShop_Slot3_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 780,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot4_Gate",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_Gate",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_Gate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 2200,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot4_InStock",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_InStock": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          546,
+          530,
+          146,
+          155
+        ],
+        "method": 4,
+        "lower": [
+          225,
+          225,
+          225
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot4_ClickItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_ClickItem": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          538,
+          520,
+          162,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot4_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_DoCancel",
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_ModalReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot4_Insufficient",
+      "EventMajor2_PreShop_Slot4_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot4_ClickMax",
+      "EventMajor2_PreShop_Slot4_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_DoCancel",
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          360
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot4_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_InsufficientRedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          405,
+          860,
+          140,
+          130
+        ],
+        "method": 4,
+        "lower": [
+          175,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          75,
+          75
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_Slot4_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot4_Insufficient",
+      "EventMajor2_PreShop_Slot4_InsufficientRedPrice",
+      "EventMajor2_PreShop_Slot4_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_DoCancel",
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_PreShop_Slot4_PostBuyWait"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 620,
+    "post_delay": 580,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_Slot4_BackToListOk",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_Slot4_DoCancel",
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_BackToListOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_PreShop_VerifyAndBack"
+    ]
+  },
+  "EventMajor2_PreShop_Slot4_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 780,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_VerifyAndBack",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_PreShop_VerifyAndBack",
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_PreShop_VerifyAndBack": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 520,
+    "post_delay": 520,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_PreShop_BackToHub"
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_PreShop_BackToHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_HubAfterPreBuy",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_HubAfterPreBuy": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "剧情活动"
+        ],
+        "roi": [
+          0,
+          12,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 1100,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_Story"
+    ]
+  },
+  "EventMajor2_Phase_Shop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Gate_ShopOn",
+      "EventMajor2_Gate_ShopOff"
+    ]
+  },
+  "EventMajor2_Gate_ShopOn": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_OpenLoop"
+    ]
+  },
+  "EventMajor2_Gate_ShopOff": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_ExitToLobby"
+    ]
+  },
+  "EventMajor2_Shop_OpenLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 26000,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_Shop_PageReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_DismissStrayModal",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_ClickEntry",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Shop_ClickEntry": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "商店"
+        ],
+        "roi": [
+          50,
+          965,
+          300,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 3460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "EventMajor2_Shop_PageReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "批量购买",
+          "持有量"
+        ],
+        "roi": [
+          350,
+          340,
+          360,
+          175
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_ScanLoop"
+    ]
+  },
+  "EventMajor2_Shop_ScanLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 8000,
+    "max_hit": 26,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_Item_GemFilm",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_Item_AdvTicket",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_Item_Ticket",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_Item_CoreDustBox",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_Item_CoreDust",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Shop_ScrollDown",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_VerifyDoneExit"
+    ]
+  },
+  "EventMajor2_Shop_VerifyDoneExit": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 520,
+    "post_delay": 520,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_ExitToLobby"
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Shop_ScrollDown": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          340,
+          950,
+          80,
+          50
+        ],
+        "end": [
+          340,
+          680,
+          80,
+          50
+        ],
+        "duration": 780
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 1020,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10
+  },
+  "EventMajor2_Shop_Item_GemFilm": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "回忆胶卷"
+        ],
+        "roi": [
+          20,
+          510,
+          680,
+          560
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_GemFilm_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_GemFilm_ModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          220,
+          120,
+          280,
+          200
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_GemFilm_VerifyItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_GemFilm_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_GemFilm_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_GemFilm_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_PostBuyWait"
+    ]
+  },
+  "EventMajor2_Shop_Item_AdvTicket": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "高级招募券"
+        ],
+        "roi": [
+          20,
+          510,
+          680,
+          560
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_AdvTicket_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_AdvTicket_ModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          220,
+          120,
+          280,
+          200
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_AdvTicket_VerifyItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_AdvTicket_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_AdvTicket_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_AdvTicket_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_PostBuyWait"
+    ]
+  },
+  "EventMajor2_Shop_Item_Ticket": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^招募券$"
+        ],
+        "roi": [
+          20,
+          510,
+          680,
+          560
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Ticket_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Ticket_ModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          220,
+          120,
+          280,
+          200
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Ticket_VerifyItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Ticket_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_Ticket_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Ticket_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_PostBuyWait"
+    ]
+  },
+  "EventMajor2_Shop_Item_CoreDustBox": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "芯尘盒"
+        ],
+        "roi": [
+          20,
+          510,
+          680,
+          560
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_CoreDustBox_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDustBox_ModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          220,
+          120,
+          280,
+          200
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_CoreDustBox_VerifyItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDustBox_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_CoreDustBox_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDustBox_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_PostBuyWait"
+    ]
+  },
+  "EventMajor2_Shop_Item_CoreDust": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^芯尘$"
+        ],
+        "roi": [
+          20,
+          510,
+          680,
+          560
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          75,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1150,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_CoreDust_ModalReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDust_ModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          220,
+          120,
+          280,
+          200
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_CoreDust_VerifyItem",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDust_ClickMax": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          570,
+          766,
+          68,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          0,
+          0
+        ],
+        "upper": [
+          68,
+          68,
+          68
+        ],
+        "count": 1000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          576,
+          772,
+          54,
+          30
+        ]
+      }
+    },
+    "pre_delay": 560,
+    "post_delay": 660,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_CoreDust_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDust_Confirm": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_PostBuyWait"
+    ]
+  },
+  "EventMajor2_Shop_Modal_AbortIfGem": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_icon_gem.png",
+        "roi": [
+          280,
+          740,
+          200,
+          270
+        ],
+        "threshold": 0.78
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Modal_AbortIfGemBlue": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          330,
+          785,
+          130,
+          225
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          165,
+          220
+        ],
+        "upper": [
+          95,
+          255,
+          255
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Modal_AbortIfGemItemName": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "白花",
+          "回忆胶卷",
+          "珠宝"
+        ],
+        "roi": [
+          110,
+          260,
+          500,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Modal_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          360
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 12,
+    "next": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_Shop_Modal_InsufficientRedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          405,
+          860,
+          140,
+          130
+        ],
+        "method": 4,
+        "lower": [
+          175,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          75,
+          75
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 12,
+    "next": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "EventMajor2_Shop_Modal_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 620,
+    "post_delay": 580,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 12,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_Shop_BackToListOk",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_BackToListOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "持有量",
+          "批量购买"
+        ],
+        "roi": [
+          350,
+          350,
+          360,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 12
+  },
+  "EventMajor2_Shop_Modal_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 780,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 12,
+    "next": [
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_DismissStrayModal": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 1080,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6
+  },
+  "EventMajor2_Shop_Modal_ReturnOk": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "EventMajor2_Shop_GemFilm_VerifyItem": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "回忆胶卷"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_GemFilm_ClickMax",
+      "EventMajor2_Shop_GemFilm_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_AdvTicket_VerifyItem": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "高级招募券"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_AdvTicket_ClickMax",
+      "EventMajor2_Shop_AdvTicket_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_Ticket_VerifyItem": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^招募券$"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_Ticket_ClickMax",
+      "EventMajor2_Shop_Ticket_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDustBox_VerifyItem": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "芯尘盒"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_CoreDustBox_ClickMax",
+      "EventMajor2_Shop_CoreDustBox_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  },
+  "EventMajor2_Shop_CoreDust_VerifyItem": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^芯尘$"
+        ],
+        "roi": [
+          160,
+          255,
+          400,
+          85
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Shop_Modal_AbortIfGem",
+      "EventMajor2_Shop_Modal_AbortIfGemBlue",
+      "EventMajor2_Shop_Modal_AbortIfGemItemName",
+      "EventMajor2_Shop_Modal_Insufficient",
+      "EventMajor2_Shop_Modal_InsufficientRedPrice",
+      "EventMajor2_Shop_CoreDust_ClickMax",
+      "EventMajor2_Shop_CoreDust_Confirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Shop_Modal_DoCancel",
+      "EventMajor2_Shop_Modal_ReturnOk"
+    ]
+  }
+}

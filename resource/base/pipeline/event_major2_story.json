@@ -1,0 +1,2106 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "EventMajor2_StorySkip": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_story_skip.png",
+        "roi": [
+          545,
+          0,
+          170,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          38,
+          6,
+          -48,
+          -12
+        ]
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60
+  },
+  "EventMajor2_StorySkipOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "跳过",
+          "SKIP"
+        ],
+        "roi": [
+          600,
+          0,
+          115,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60
+  },
+  "EventMajor2_DismissFieldChanged": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "FIELD\\s*CHANGED",
+          "前往区域"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          950,
+          360,
+          180
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1120,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20
+  },
+  "EventMajor2_Phase_Story": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Gate_StoryOn",
+      "EventMajor2_Gate_StoryOff"
+    ]
+  },
+  "EventMajor2_Gate_StoryOn": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Story_CoverEntryLoop"
+    ]
+  },
+  "EventMajor2_Gate_StoryOff": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_Challenge"
+    ]
+  },
+  "EventMajor2_Story_CoverTicketsZero": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*\\d+(?:$|[^0-9])"
+        ],
+        "roi": [
+          260,
+          10,
+          220,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "EventMajor2_Phase_Challenge"
+    ]
+  },
+  "EventMajor2_Story_CoverClickEnter": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "ENTER"
+        ],
+        "roi": [
+          360,
+          1030,
+          320,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 680,
+    "post_delay": 2480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4
+  },
+  "EventMajor2_Story_StageListReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动关卡",
+          "加成奖励妮姬"
+        ],
+        "roi": [
+          0,
+          12,
+          420,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "EventMajor2_Story_CheckHardGate",
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_CheckHardGate": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 4500,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "EventMajor2_Story_DismissHardUnlock",
+        "jump_back": true
+      },
+      "EventMajor2_Story_HardLockedSkip",
+      "EventMajor2_Story_ClickHardTab",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_DismissHardUnlock": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "Hard难度开启",
+          "难度开启",
+          "点击继续"
+        ],
+        "roi": [
+          180,
+          680,
+          360,
+          180
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          240,
+          820,
+          240,
+          120
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "EventMajor2_Story_HardLockedSkip": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "还剩下",
+          "尚未开放",
+          "暂未开放",
+          "后开放",
+          "后开启",
+          "未解锁",
+          "通关.*后"
+        ],
+        "roi": [
+          440,
+          1090,
+          280,
+          175
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_ClickHardTab": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*HARD\\s*$"
+        ],
+        "roi": [
+          490,
+          1135,
+          230,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          -24,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Story_PostHardClick"
+    ]
+  },
+  "EventMajor2_Story_PostHardClick": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 1800,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_StageListLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 25000,
+    "max_hit": 60,
+    "next": [
+      "EventMajor2_Story_TicketsZero",
+      "EventMajor2_Story_DrawerReady",
+      {
+        "name": "EventMajor2_StorySkip",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkipOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissFieldChanged",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_DismissHardUnlock",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ClickPinkArrow",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ClickPlayOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ScrollUpIfNoSignal",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ClickAboveNoSignal",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ScrollUpIfLocked",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ClickAboveFirstLocked",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "EventMajor2_Story_BottomStage12Reached",
+      {
+        "name": "EventMajor2_Story_ScrollDown",
+        "jump_back": true
+      },
+      "EventMajor2_Story_FarmCleared_Entry"
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_TicketsZero": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*\\d+(?:$|[^0-9])"
+        ],
+        "roi": [
+          380,
+          195,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 5,
+    "next": [
+      "EventMajor2_Story_BackToHub"
+    ]
+  },
+  "EventMajor2_Story_ClickPlayOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*PLAY\\s*$"
+        ],
+        "roi": [
+          515,
+          280,
+          195,
+          860
+        ],
+        "order_by": "Vertical",
+        "index": -1
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1320,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  },
+  "EventMajor2_Story_ScrollUpIfLocked": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "ACCESS\\s*DENIED"
+        ],
+        "roi": [
+          210,
+          385,
+          260,
+          195
+        ]
+      }
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          320,
+          460,
+          80,
+          60
+        ],
+        "end": [
+          320,
+          940,
+          80,
+          60
+        ],
+        "duration": 520
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8
+  },
+  "EventMajor2_Story_ClickAboveFirstLocked": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "ACCESS\\s*DENIED"
+        ],
+        "roi": [
+          210,
+          580,
+          260,
+          560
+        ],
+        "order_by": "Vertical",
+        "index": 0
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          -145,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1320,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  },
+  "EventMajor2_Story_BottomStage12Reached": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9A-Za-z])(?:[12]|I{1,2}|[ⅠⅡl])\\s*[-–—·./]\\s*12(?:$|[^0-9])",
+          "(?:STAGE|Stage|ST|ACT|Act|EP|Ep|DAY|Day|FILE|File|LOG|Log|PAGE|Page|CASE|Case|TRACK|Track|PHASE|Phase|SCENE|Scene|NO|No|HARD|Hard|CH|Ch|第)\\s*\\.?\\s*(?:(?:[12]|I{1,2}|[ⅠⅡ])\\s*[-–—·./]\\s*)?0?12(?:$|[^0-9])",
+          "(?:^|[^A-Za-z0-9])(?:(?:[12]|I{1,2}|[ⅠⅡ])\\s*[-–—·./]\\s*)?(?:XII|Ⅻ)(?:$|[^A-Za-z0-9])",
+          "(?:^|[^一二三四五六七八九十])(?:第\\s*)?十二(?:\\s*[关章回幕话])?(?:$|[^一二三四五六七八九十])"
+        ],
+        "roi": [
+          20,
+          250,
+          680,
+          910
+        ],
+        "order_by": "Vertical",
+        "index": -1
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8,
+    "next": [
+      "EventMajor2_Story_FarmCleared_Entry"
+    ]
+  },
+  "EventMajor2_Story_ScrollDown": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动关卡"
+        ],
+        "roi": [
+          0,
+          12,
+          175,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          320,
+          960,
+          80,
+          60
+        ],
+        "end": [
+          320,
+          400,
+          80,
+          60
+        ],
+        "duration": 520
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8
+  },
+  "EventMajor2_Story_FarmCleared_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 800,
+    "timeout": 6000,
+    "max_hit": 8,
+    "next": [
+      "EventMajor2_Story_FarmCleared_RepeatLast",
+      "EventMajor2_Story_FarmCleared_Stage11OCR",
+      "EventMajor2_Story_FarmCleared_AboveStage12",
+      "EventMajor2_Story_FarmCleared_SecondLast",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_FarmCleared_NudgeUp",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_FarmCleared_RepeatLast": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*(?:REPEAT|Repeat|repeat)\\s*$"
+        ],
+        "roi": [
+          20,
+          250,
+          680,
+          910
+        ],
+        "order_by": "Vertical",
+        "index": -1
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_FarmCleared_Stage11OCR": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9A-Za-z])(?:[12]|I{1,2}|[ⅠⅡl])\\s*[-–—·./]\\s*11(?:$|[^0-9])",
+          "(?:STAGE|Stage|ST|ACT|Act|EP|Ep|DAY|Day|FILE|File|LOG|Log|PAGE|Page|CASE|Case|TRACK|Track|PHASE|Phase|SCENE|Scene|NO|No|HARD|Hard|CH|Ch|第)\\s*\\.?\\s*(?:(?:[12]|I{1,2}|[ⅠⅡ])\\s*[-–—·./]\\s*)?0?11(?:$|[^0-9])",
+          "(?:^|[^A-Za-z0-9])(?:(?:[12]|I{1,2}|[ⅠⅡ])\\s*[-–—·./]\\s*)?(?:XI|Ⅺ)(?:$|[^A-Za-z0-9])",
+          "(?:^|[^一二三四五六七八九十])(?:第\\s*)?十一(?:\\s*[关章回幕话])?(?:$|[^一二三四五六七八九十])"
+        ],
+        "roi": [
+          20,
+          250,
+          680,
+          910
+        ],
+        "order_by": "Vertical",
+        "index": -1
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_FarmCleared_AboveStage12": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9A-Za-z])(?:[12]|I{1,2}|[ⅠⅡl])\\s*[-–—·./]\\s*12(?:$|[^0-9])",
+          "(?:STAGE|Stage|ST|ACT|Act|EP|Ep|DAY|Day|FILE|File|LOG|Log|PAGE|Page|CASE|Case|TRACK|Track|PHASE|Phase|SCENE|Scene|NO|No|HARD|Hard|CH|Ch|第)\\s*\\.?\\s*(?:(?:[12]|I{1,2}|[ⅠⅡ])\\s*[-–—·./]\\s*)?0?12(?:$|[^0-9])",
+          "(?:^|[^A-Za-z0-9])(?:(?:[12]|I{1,2}|[ⅠⅡ])\\s*[-–—·./]\\s*)?(?:XII|Ⅻ)(?:$|[^A-Za-z0-9])",
+          "(?:^|[^一二三四五六七八九十])(?:第\\s*)?十二(?:\\s*[关章回幕话])?(?:$|[^一二三四五六七八九十])"
+        ],
+        "roi": [
+          20,
+          480,
+          680,
+          680
+        ],
+        "order_by": "Vertical",
+        "index": -1
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          -50,
+          -250,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_FarmCleared_SecondLast": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*(?:CLEAR|Clear|clear)\\s*$"
+        ],
+        "roi": [
+          20,
+          250,
+          680,
+          910
+        ],
+        "order_by": "Vertical",
+        "index": -2
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1180,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_FarmCleared_NudgeUp": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "活动关卡"
+        ],
+        "roi": [
+          0,
+          12,
+          175,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          320,
+          520,
+          80,
+          60
+        ],
+        "end": [
+          320,
+          820,
+          80,
+          60
+        ],
+        "duration": 520
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "EventMajor2_Story_DrawerReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "关卡信息"
+        ],
+        "roi": [
+          430,
+          580,
+          280,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 50,
+    "next": [
+      "EventMajor2_Story_TicketsZero",
+      "EventMajor2_Story_SquadEmptySlot",
+      "EventMajor2_Story_SquadEmpty",
+      "EventMajor2_Story_ClickQuickBattle",
+      "EventMajor2_Story_EnterBattleBlueGate",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_SquadEmptySlot": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/icon_squad_slot_plus.png",
+        "roi": [
+          30,
+          910,
+          125,
+          125
+        ],
+        "threshold": 0.78
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          48,
+          930,
+          84,
+          78
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_Squad_Loop"
+    ]
+  },
+  "EventMajor2_Story_SquadEmpty": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^0$",
+          "我的战斗力\\s*0"
+        ],
+        "roi": [
+          430,
+          660,
+          285,
+          200
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          48,
+          930,
+          84,
+          78
+        ]
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1350,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_Squad_Loop"
+    ]
+  },
+  "EventMajor2_Story_WaitAfterSquadSave": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_Story_DrawerReady",
+      "EventMajor2_Story_StageListReady",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_ClickQuickBattle": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_challenge_quick_orange.png",
+        "roi": [
+          265,
+          1045,
+          435,
+          115
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 1280,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "EventMajor2_Story_QuickModalLoop"
+    ]
+  },
+  "EventMajor2_Story_QuickModalLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 12000,
+    "max_hit": 6,
+    "next": [
+      {
+        "name": "EventMajor2_Story_QuickClickMax",
+        "jump_back": true
+      },
+      "EventMajor2_Story_QuickMaxFailedAbort",
+      "EventMajor2_Story_QuickMaxVerified",
+      {
+        "name": "EventMajor2_Story_ResultClickExit",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "EventMajor2_Story_TicketsZero",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_QuickClickMax": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*[1lI]\\s*[/／|]\\s*(?:[2-9]|[1-9]\\d+)\\s*$"
+        ],
+        "roi": [
+          260,
+          780,
+          200,
+          170
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          148,
+          -4,
+          16,
+          8
+        ]
+      }
+    },
+    "pre_delay": 580,
+    "post_delay": 960,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 3
+  },
+  "EventMajor2_Story_QuickMaxFailedAbort": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*[1lI]\\s*[/／|]\\s*(?:[2-9]|[1-9]\\d+)\\s*$"
+        ],
+        "roi": [
+          260,
+          780,
+          200,
+          170
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_QuickMaxVerified": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*(?:[1lI]\\s*[/／|]\\s*[1lI]|([2-9]|[1-9]\\d+)\\s*[/／|]\\s*\\1)\\s*$"
+        ],
+        "roi": [
+          260,
+          780,
+          200,
+          170
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4000,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_QuickConfirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_QuickConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "进行战斗",
+          "确认",
+          "确定"
+        ],
+        "roi": [
+          280,
+          910,
+          380,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1420,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_QuickWaitReward"
+    ]
+  },
+  "EventMajor2_Story_QuickWaitReward": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 15000,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_QuickDismissResult",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_QuickDismissResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1085,
+          420,
+          90
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1110,
+          300,
+          62
+        ]
+      }
+    },
+    "pre_delay": 740,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 6,
+    "next": [
+      "EventMajor2_Story_QuickPostDismiss"
+    ]
+  },
+  "EventMajor2_Story_QuickPostDismiss": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 8000,
+    "max_hit": 6,
+    "next": [
+      {
+        "name": "EventMajor2_Story_ResultClickExit",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "EventMajor2_Story_TicketsZero",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Story_StageListLoop"
+    ]
+  },
+  "EventMajor2_Story_EnterBattleBlueGate": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          415,
+          1140,
+          275,
+          90
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          115,
+          175
+        ],
+        "upper": [
+          95,
+          195,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 40,
+    "next": [
+      "EventMajor2_Story_ClickEnterBattle",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_Story_DrawerReady"
+    ]
+  },
+  "EventMajor2_Story_ClickEnterBattle": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_story_enter_blue.png",
+        "roi": [
+          385,
+          1135,
+          320,
+          110
+        ],
+        "threshold": 0.95
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 660,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40,
+    "next": [
+      "EventMajor2_Story_BattleLoop"
+    ]
+  },
+  "EventMajor2_Story_BattleLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1500,
+    "timeout": 360000,
+    "max_hit": 80,
+    "next": [
+      "EventMajor2_Story_StageListReady",
+      "EventMajor2_Story_DefeatExit",
+      {
+        "name": "EventMajor2_Story_DismissHardUnlock",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkip",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkipOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissFieldChanged",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ResultTicketsZero",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ResultClickNext",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ResultClickExit",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_BattleAlive_Auto",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_BattleAlive_Loading",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_ResultTicketsZero": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "(?:^|[^0-9])[0Oo]\\s*/\\s*\\d+(?:$|[^0-9])"
+        ],
+        "roi": [
+          515,
+          1105,
+          190,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1110,
+          300,
+          62
+        ]
+      }
+    },
+    "pre_delay": 740,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10
+  },
+  "EventMajor2_Story_ResultClickNext": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major/common/btn_story_next_stage.png",
+        "roi": [
+          425,
+          1175,
+          265,
+          85
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 740,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 35
+  },
+  "EventMajor2_Story_ResultClickExit": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          140,
+          1085,
+          420,
+          90
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          1110,
+          300,
+          62
+        ]
+      }
+    },
+    "pre_delay": 740,
+    "post_delay": 1460,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 45
+  },
+  "EventMajor2_Story_DefeatExit": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^\\s*DEFEAT\\s*$",
+          "^\\s*FAILED\\s*$",
+          "OPERATION\\s*FAILED",
+          "TIME\\s*OVER",
+          "作战失败",
+          "任务失败",
+          "战败",
+          "逾时"
+        ],
+        "roi": [
+          80,
+          100,
+          560,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          28,
+          1168,
+          52,
+          48
+        ]
+      }
+    },
+    "pre_delay": 740,
+    "post_delay": 2200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "EventMajor2_Story_BackToHub"
+    ]
+  },
+  "EventMajor2_BattleAlive_Auto": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          60,
+          10,
+          125,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 520,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 300
+  },
+  "EventMajor2_BattleAlive_Loading": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "LOADING",
+          "LOAD"
+        ],
+        "roi": [
+          240,
+          610,
+          240,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 520,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 120
+  },
+  "EventMajor2_Story_BackToHub": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 20000,
+    "max_hit": 3,
+    "next": [
+      "EventMajor2_HubAfterStory",
+      {
+        "name": "EventMajor2_StorySkip",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkipOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissFieldChanged",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_DismissHardUnlock",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_ResultClickExit",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissOpenDrawer",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_HubAfterStory": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "剧情活动"
+        ],
+        "roi": [
+          0,
+          12,
+          185,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 1000,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "EventMajor2_Phase_Challenge"
+    ]
+  },
+  "EventMajor2_Story_CoverEntryLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1000,
+    "timeout": 24000,
+    "max_hit": 4,
+    "next": [
+      "EventMajor2_Story_StageListReady",
+      "EventMajor2_Story_CoverTicketsZero",
+      {
+        "name": "EventMajor2_Story_TrySwitchStoryII",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_CoverClickEnter",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkip",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_StorySkipOCR",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_DismissFieldChanged",
+        "jump_back": true
+      },
+      {
+        "name": "EventMajor2_Story_DismissHardUnlock",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "EventMajor2_FailAfterLobby"
+    ]
+  },
+  "EventMajor2_Story_TrySwitchStoryII": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "STORY\\s*II",
+          "STORY\\s*2"
+        ],
+        "roi": [
+          590,
+          125,
+          130,
+          110
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          625,
+          155,
+          75,
+          50
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1480,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1
+  },
+  "EventMajor2_Story_ClickPinkArrow": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "event/major2/current/icon_story_arrow_pink.png",
+        "roi": [
+          60,
+          260,
+          600,
+          820
+        ],
+        "threshold": 0.8,
+        "order_by": "Vertical",
+        "index": -1
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          210,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1320,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  },
+  "EventMajor2_Story_ScrollUpIfNoSignal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "NO\\s*SIGNAL"
+        ],
+        "roi": [
+          190,
+          280,
+          310,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          320,
+          420,
+          80,
+          60
+        ],
+        "end": [
+          320,
+          960,
+          80,
+          60
+        ],
+        "duration": 520
+      }
+    },
+    "pre_delay": 620,
+    "post_delay": 980,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8
+  },
+  "EventMajor2_Story_ClickAboveNoSignal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "NO\\s*SIGNAL"
+        ],
+        "roi": [
+          190,
+          540,
+          310,
+          600
+        ],
+        "order_by": "Vertical",
+        "index": 0
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          0,
+          -260,
+          0,
+          0
+        ]
+      }
+    },
+    "pre_delay": 640,
+    "post_delay": 1320,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  }
+}

@@ -1,0 +1,559 @@
+diff --git a/app/src/main/java/com/aliothmoon/maafw/bridge/DriverClass.java b/app/src/main/java/com/aliothmoon/maafw/bridge/DriverClass.java
+index 4061e63..a0243f2 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/bridge/DriverClass.java
++++ b/app/src/main/java/com/aliothmoon/maafw/bridge/DriverClass.java
+@@ -112,6 +112,10 @@ public final class DriverClass {
+      * 报失败的话 MaaFramework 直接判节点失败，不会再识别一轮重点
+      */
+     public static boolean touchDown(int x, int y, int contact, int displayId) {
++        if (contact == 0) {
++            long preJitter = java.util.concurrent.ThreadLocalRandom.current().nextInt(120, 481);
++            SystemClock.sleep(preJitter);
++        }
+         InputControlUtils.TouchResult result = InputControlUtils.down(x, y, contact, displayId);
+         if (result == InputControlUtils.TouchResult.DELIVERED) {
+             downAt.put(contact, SystemClock.uptimeMillis());
+@@ -138,6 +142,10 @@ public final class DriverClass {
+             float fps = GameFpsMonitor.currentFps();
+             long minHold = TapHoldPolicy.minHoldMs(fps);
+             long pad = TapHoldPolicy.padMs(held, fps);
++            if (!swipe) {
++                long humanHoldJitter = java.util.concurrent.ThreadLocalRandom.current().nextInt(25, 96);
++                pad = Math.min(TapHoldPolicy.CAP_MS, pad + humanHoldJitter);
++            }
+             if (pad > 0) {
+                 SystemClock.sleep(pad);
+             }
+diff --git a/app/src/main/java/com/aliothmoon/maafw/log/LogExportService.kt b/app/src/main/java/com/aliothmoon/maafw/log/LogExportService.kt
+index f2181fe..0612836 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/log/LogExportService.kt
++++ b/app/src/main/java/com/aliothmoon/maafw/log/LogExportService.kt
+@@ -220,7 +220,7 @@ class LogExportService(
+ 
+     private companion object {
+         /** GitHub issue 附件上限 25MB，留一点给 zip 的中央目录 */
+-        const val MAX_ZIP_BYTES = 24L * 1024 * 1024
++        const val MAX_ZIP_BYTES = 250L * 1024 * 1024
+         const val OVER_BUDGET = "over export size budget"
+         const val MIN_RATIO_SAMPLE_BYTES = 64L * 1024
+ 
+diff --git a/app/src/main/java/com/aliothmoon/maafw/maa/MaaFrameworkLibrary.kt b/app/src/main/java/com/aliothmoon/maafw/maa/MaaFrameworkLibrary.kt
+index 9079004..1bcecbe 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/maa/MaaFrameworkLibrary.kt
++++ b/app/src/main/java/com/aliothmoon/maafw/maa/MaaFrameworkLibrary.kt
+@@ -110,6 +110,59 @@ interface MaaFrameworkLibrary : Library {
+      * 对应 `MaaEventCallback`：`void(void* handle, const char* message, const char* details_json, void* trans_arg)`
+      * 由 native 线程回调，实现里不得阻塞，也不得抛异常穿回 native
+      */
++    fun MaaResourceRegisterCustomAction(
++        res: Pointer?,
++        name: String,
++        action: MaaCustomActionCallback?,
++        transArg: Pointer?,
++    ): Byte
++
++    fun MaaControllerPostScreencap(ctrl: Pointer?): Long
++
++    fun MaaTaskerGetController(tasker: Pointer?): Pointer?
++
++    fun MaaTaskerGetRecognitionDetail(
++        tasker: Pointer?,
++        recoId: Long,
++        nodeName: Pointer?,
++        algorithm: Pointer?,
++        hit: Pointer?,
++        box: Pointer?,
++        detailJson: Pointer?,
++        raw: Pointer?,
++        draws: Pointer?,
++    ): Byte
++
++    fun MaaContextGetTasker(context: Pointer?): Pointer?
++
++    fun MaaContextRunRecognitionDirect(
++        context: Pointer?,
++        recoType: String,
++        recoParam: String,
++        image: Pointer?,
++    ): Long
++
++    fun MaaContextRunActionDirect(
++        context: Pointer?,
++        actionType: String,
++        actionParam: String,
++        box: Pointer?,
++        recoDetail: String,
++    ): Long
++
++    fun interface MaaCustomActionCallback : Callback {
++        operator fun invoke(
++            context: Pointer?,
++            taskId: Long,
++            nodeName: String?,
++            customActionName: String?,
++            customActionParam: String?,
++            recoId: Long,
++            box: Pointer?,
++            transArg: Pointer?,
++        ): Byte
++    }
++
+     fun interface MaaEventCallback : Callback {
+         operator fun invoke(handle: Pointer?, message: String?, details: String?, transArg: Pointer?)
+     }
+diff --git a/app/src/main/java/com/aliothmoon/maafw/project/PiInstaller.kt b/app/src/main/java/com/aliothmoon/maafw/project/PiInstaller.kt
+index 4ef4a86..eae6946 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/project/PiInstaller.kt
++++ b/app/src/main/java/com/aliothmoon/maafw/project/PiInstaller.kt
+@@ -139,9 +139,11 @@ class PiInstaller(
+         return install(base, onProgress, wipe = isCurrentInstall(base, File(base, AppFiles.PI_DIR)))
+     }
+ 
++    private fun installStamp(): String = pkg.archiveCrc()?.let { "$versionCode:$it" } ?: versionCode.toString()
++
+     private fun isCurrentInstall(base: File, target: File): Boolean {
+         val marker = File(base, PI_MARKER_NAME)
+-        return target.isDirectory && marker.isFile && marker.readText().trim() == versionCode.toString()
++        return target.isDirectory && marker.isFile && marker.readText().trim() == installStamp()
+     }
+ 
+     private fun install(base: File, onProgress: PiUnpackProgress, wipe: Boolean): File {
+@@ -165,7 +167,7 @@ class PiInstaller(
+         val roots = unpack(target, onProgress)
+         ensureNoMedia(base)
+         rootsFile.writeText(roots.joinToString("\n"))
+-        marker.writeText(versionCode.toString())
++        marker.writeText(installStamp())
+         return target
+     }
+ 
+diff --git a/app/src/main/java/com/aliothmoon/maafw/remote/MaaRunner.kt b/app/src/main/java/com/aliothmoon/maafw/remote/MaaRunner.kt
+index 4af1103..3982d5b 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/remote/MaaRunner.kt
++++ b/app/src/main/java/com/aliothmoon/maafw/remote/MaaRunner.kt
+@@ -58,6 +58,7 @@ class MaaRunner(
+ 
+     /** 已构建的 resource 对应的路径；变了就重建 */
+     private var loadedResourcePaths: List<String> = emptyList()
++    private var loadedHotReloadStamp: Long = -1L
+ 
+     /**
+      * 已建 controller 绑定的 display_id；变了必须重建
+@@ -105,6 +106,8 @@ class MaaRunner(
+     }
+ 
+     /** JNA 回调必须被强引用住，否则会被 GC，native 回调时踩空 */
++    private val arenaShopValueBuyAction = ArenaShopValueBuyAction.createCallback()
++
+     private val eventSink = MaaFrameworkLibrary.MaaEventCallback { _, message, detailsJson, _ ->
+         Ln.i("MaaEventCallback on $message")
+         runCatching {
+@@ -376,11 +379,22 @@ class MaaRunner(
+             } ?: return PrepareFailure.of(PrepareFailureCode.DISPLAY_NOT_STARTED, "virtual display not started")
+         }
+ 
+-        if (resource == null || loadedResourcePaths != payload.resourcePaths) {
++        val hotReloadStamp = payload.resourcePaths.maxOfOrNull { p ->
++            var d: File? = File(p)
++            var st = 0L
++            repeat(4) {
++                val f = d?.let { File(it, ".hotreload") }
++                if (f != null && f.exists()) st = maxOf(st, f.lastModified())
++                d = d?.parentFile
++            }
++            st
++        } ?: 0L
++        if (resource == null || loadedResourcePaths != payload.resourcePaths || loadedHotReloadStamp != hotReloadStamp) {
+             releaseResource(lib)
+             val res = lib.MaaResourceCreate()
+                 ?: return PrepareFailure.of(PrepareFailureCode.RESOURCE_CREATE, "MaaResourceCreate failed")
+             lib.MaaResourceAddSink(res, eventSink, null)
++            lib.MaaResourceRegisterCustomAction(res, "ArenaShopValueBuy", arenaShopValueBuyAction, null)
+             payload.resourcePaths.forEach { path ->
+                 val id = lib.MaaResourcePostBundle(res, path)
+                 if (id == INVALID_ID || lib.MaaResourceWait(res, id) != MaaStatus.SUCCEEDED) {
+@@ -390,6 +404,7 @@ class MaaRunner(
+             }
+             resource = res
+             loadedResourcePaths = payload.resourcePaths
++            loadedHotReloadStamp = hotReloadStamp
+         }
+ 
+         prepareAgents(lib, payload)?.let { return it }
+diff --git a/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksPreviewSection.kt b/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksPreviewSection.kt
+index 82bc4a4..147f931 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksPreviewSection.kt
++++ b/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksPreviewSection.kt
+@@ -160,6 +160,8 @@ internal fun LivePreview(
+     // 高度受限的宿主区域，由调用方用 weight 给出；卡片在其内按预览分辨率等比缩到最大并居中，
+     // 横屏时不再整幅吃满宽度挤掉任务列表（对齐 MaaMeow VirtualDisplayPreview 的缩放）
+     modifier: Modifier = Modifier,
++    /** 是否在卡片右上角叠绘状态胶囊；竖屏双栏模式下由右侧概览卡承接，传 false 避免与 FPS 重叠 */
++    showStatusBadge: Boolean = true,
+     /** 卡片在 window 中的位置，给画中画的进入动画用 */
+     onBoundsChanged: ((Rect?) -> Unit)? = null,
+ ) {
+@@ -186,12 +188,14 @@ internal fun LivePreview(
+         ) {
+             Box(Modifier.fillMaxSize()) {
+                 content()
+-                WatchdogStatusBadge(
+-                    status = resolvePreviewBadgeStatus(watchdogState, running),
+-                    modifier = Modifier
+-                        .align(Alignment.TopEnd)
+-                        .padding(MaaDesignTokens.Spacing.sm),
+-                )
++                if (showStatusBadge) {
++                    WatchdogStatusBadge(
++                        status = resolvePreviewBadgeStatus(watchdogState, running),
++                        modifier = Modifier
++                            .align(Alignment.TopEnd)
++                            .padding(MaaDesignTokens.Spacing.sm),
++                    )
++                }
+             }
+         }
+     }
+@@ -213,21 +217,28 @@ internal fun resolvePreviewBadgeStatus(state: WatchdogState, running: Boolean):
+     else -> PreviewBadgeStatus.RUNNING
+ }
+ 
++internal fun previewBadgeColor(status: PreviewBadgeStatus): Color = when (status) {
++    PreviewBadgeStatus.RUNNING -> Color(0xFF4CAF50)
++    PreviewBadgeStatus.APP_STOPPED -> Color(0xFFF44336)
++    PreviewBadgeStatus.DISPLAY_DRIFT -> Color(0xFFF44336)
++    PreviewBadgeStatus.READY -> Color(0xFF2196F3)
++    PreviewBadgeStatus.IDLE -> Color(0xFF9E9E9E)
++}
++
++@Composable
++internal fun previewBadgeLabel(status: PreviewBadgeStatus): String = when (status) {
++    PreviewBadgeStatus.RUNNING -> stringResource(R.string.virtual_display_task_running)
++    PreviewBadgeStatus.APP_STOPPED -> stringResource(R.string.virtual_display_game_stopped)
++    PreviewBadgeStatus.DISPLAY_DRIFT -> stringResource(R.string.virtual_display_app_drifted)
++    PreviewBadgeStatus.READY -> stringResource(R.string.virtual_display_ready)
++    PreviewBadgeStatus.IDLE -> stringResource(R.string.virtual_display_idle)
++}
++
+ @Composable
+ private fun WatchdogStatusBadge(status: PreviewBadgeStatus, modifier: Modifier = Modifier) {
+     // 配色、尺寸与文案对齐 MaaMeow VirtualDisplayPreview 右上角状态胶囊；两种坏结局同为红，文字区分指向
+-    val (dotColor, label) = when (status) {
+-        PreviewBadgeStatus.RUNNING ->
+-            Color(0xFF4CAF50) to stringResource(R.string.virtual_display_task_running)
+-        PreviewBadgeStatus.APP_STOPPED ->
+-            Color(0xFFF44336) to stringResource(R.string.virtual_display_game_stopped)
+-        PreviewBadgeStatus.DISPLAY_DRIFT ->
+-            Color(0xFFF44336) to stringResource(R.string.virtual_display_app_drifted)
+-        PreviewBadgeStatus.READY ->
+-            Color(0xFF2196F3) to stringResource(R.string.virtual_display_ready)
+-        PreviewBadgeStatus.IDLE ->
+-            Color(0xFF9E9E9E) to stringResource(R.string.virtual_display_idle)
+-    }
++    val dotColor = previewBadgeColor(status)
++    val label = previewBadgeLabel(status)
+     Row(
+         modifier = modifier
+             .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(MaaDesignTokens.CornerRadius.card))
+@@ -266,10 +277,13 @@ internal fun FullscreenPreview(
+     }
+ 
+     // 虚拟屏是横的，竖着看只有中间一条；退出时还原用户原本的方向设置
+-    DisposableEffect(activity) {
++    DisposableEffect(activity, resolution) {
+         val original = activity?.requestedOrientation
+-        if (activity?.resources?.configuration?.orientation != Configuration.ORIENTATION_LANDSCAPE) {
++        val wantLandscape = resolution.width > resolution.height
++        if (wantLandscape && activity?.resources?.configuration?.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+             activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
++        } else if (!wantLandscape && activity?.resources?.configuration?.orientation != Configuration.ORIENTATION_PORTRAIT) {
++            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+         }
+         onDispose { if (original != null) activity.requestedOrientation = original }
+     }
+diff --git a/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksScreen.kt b/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksScreen.kt
+index 8adae48..18b1321 100644
+--- a/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksScreen.kt
++++ b/app/src/main/java/com/aliothmoon/maafw/ui/tasks/TasksScreen.kt
+@@ -5,17 +5,21 @@ import com.aliothmoon.maafw.settings.search.SettingLocation
+ import com.aliothmoon.maafw.ui.settings.search.pendingSearchLocation
+ import androidx.activity.compose.BackHandler
+ import androidx.compose.animation.Crossfade
++import androidx.compose.animation.core.animateFloatAsState
+ import android.graphics.Rect
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.WindowInsets
++import androidx.compose.foundation.layout.fillMaxHeight
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.widthIn
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.outlined.ErrorOutline
+ import androidx.compose.material3.CircularProgressIndicator
+@@ -33,8 +37,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalConfiguration
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.res.stringResource
++import androidx.compose.ui.unit.dp
+ import com.aliothmoon.maafw.R
+ import com.aliothmoon.maafw.domain.RunMode
+ import com.aliothmoon.maafw.project.ProjectState
+@@ -192,6 +198,22 @@ private fun TasksContent(
+         }
+     }
+ 
++    val running = state.runner.phase.isBusy
++    val isPortraitPreview = previewResolution != null && previewResolution.height > previewResolution.width
++    // 放大/紧凑完全由用户手动切换，不随任务启停自动缩放，避免切态瞬间产生闪白与角色尺寸跳变
++    var previewExpanded by rememberSaveable { mutableStateOf(false) }
++    val targetPreviewWeight = when {
++        !isPortraitPreview -> LANDSCAPE_PREVIEW_WEIGHT
++        previewExpanded -> PORTRAIT_PREVIEW_WEIGHT_EXPANDED
++        else -> PORTRAIT_PREVIEW_WEIGHT_COMPACT
++    }
++    val previewWeight by animateFloatAsState(
++        targetValue = targetPreviewWeight,
++        animationSpec = MaaMotion.enter(),
++        label = "previewWeight",
++    )
++    val maxPortraitPreviewWidth = (LocalConfiguration.current.screenWidthDp * PORTRAIT_PREVIEW_MAX_WIDTH_FRACTION).dp
++
+     Box(modifier = modifier.fillMaxSize()) {
+         Scaffold(
+             modifier = Modifier.fillMaxSize(),
+@@ -211,18 +233,53 @@ private fun TasksContent(
+                         .padding(top = MaaDesignTokens.Spacing.md),
+                     verticalArrangement = Arrangement.spacedBy(MaaDesignTokens.Spacing.md),
+                 ) {
+-                    LivePreview(
+-                        resolution = state.previewResolution,
+-                        running = state.runner.phase.isBusy,
+-                        watchdogState = state.watchdogState,
+-                        content = previewContent.takeUnless { pipActive },
+-                        onEnterFullscreen = onEnterFullscreen,
+-                        modifier = Modifier
+-                            .fillMaxWidth()
+-                            .weight(3f),
+-                        // 小窗里这张卡缩成了巴掌大，别拿它的坐标覆盖 sourceRectHint
+-                        onBoundsChanged = { if (!pipActive) previewBounds.value = it },
+-                    )
++                    if (isPortraitPreview) {
++                        Row(
++                            modifier = Modifier
++                                .fillMaxWidth()
++                                .weight(previewWeight),
++                            horizontalArrangement = Arrangement.spacedBy(MaaDesignTokens.Spacing.md),
++                            verticalAlignment = Alignment.CenterVertically,
++                        ) {
++                            LivePreview(
++                                resolution = previewResolution,
++                                running = running,
++                                watchdogState = state.watchdogState,
++                                content = previewContent.takeUnless { pipActive },
++                                onEnterFullscreen = onEnterFullscreen,
++                                showStatusBadge = false,
++                                modifier = Modifier
++                                    .fillMaxHeight()
++                                    .widthIn(max = maxPortraitPreviewWidth),
++                                // 小窗里这张卡缩成了巴掌大，别拿它的坐标覆盖 sourceRectHint
++                                onBoundsChanged = { if (!pipActive) previewBounds.value = it },
++                            )
++                            PreviewOverviewPanel(
++                                state = state,
++                                expanded = previewExpanded,
++                                mascotActive = isActivePage && !pipActive && previewContent != null,
++                                canEnterFullscreen = previewContent != null && !pipActive,
++                                onToggleExpanded = { previewExpanded = !previewExpanded },
++                                onEnterFullscreen = onEnterFullscreen,
++                                modifier = Modifier
++                                    .weight(1f)
++                                    .fillMaxHeight(),
++                            )
++                        }
++                    } else {
++                        LivePreview(
++                            resolution = previewResolution,
++                            running = running,
++                            watchdogState = state.watchdogState,
++                            content = previewContent.takeUnless { pipActive },
++                            onEnterFullscreen = onEnterFullscreen,
++                            modifier = Modifier
++                                .fillMaxWidth()
++                                .weight(previewWeight),
++                            // 小窗里这张卡缩成了巴掌大，别拿它的坐标覆盖 sourceRectHint
++                            onBoundsChanged = { if (!pipActive) previewBounds.value = it },
++                        )
++                    }
+                     TaskWorkspace(
+                         state = state,
+                         runLog = runLog,
+@@ -231,7 +288,7 @@ private fun TasksContent(
+                         onIntent = onIntent,
+                         showLogToggle = true,
+                         backEnabled = backEnabled,
+-                        modifier = Modifier.weight(7f),
++                        modifier = Modifier.weight(TOTAL_VERTICAL_WEIGHT - previewWeight),
+                     )
+                 }
+                 Spacer(Modifier.height(MaaDesignTokens.Spacing.xs))
+@@ -257,3 +314,8 @@ private fun TasksContent(
+ 
+ /** 主导航滑动时预览坐标逐帧在变；停稳这么久才把它设给系统 */
+ private const val BOUNDS_SETTLE_MS = 150L
++private const val TOTAL_VERTICAL_WEIGHT = 10f
++private const val LANDSCAPE_PREVIEW_WEIGHT = 3f
++private const val PORTRAIT_PREVIEW_WEIGHT_COMPACT = 3.8f
++private const val PORTRAIT_PREVIEW_WEIGHT_EXPANDED = 4.8f
++private const val PORTRAIT_PREVIEW_MAX_WIDTH_FRACTION = 0.50f
+diff --git a/app/src/main/res/values-en/strings.xml b/app/src/main/res/values-en/strings.xml
+index 334a669..cc9cd4a 100644
+--- a/app/src/main/res/values-en/strings.xml
++++ b/app/src/main/res/values-en/strings.xml
+@@ -30,6 +30,10 @@
+     <string name="virtual_display_idle">Idle</string>
+     <string name="virtual_display_ready">Ready</string>
+     <string name="tasks_preview_exit_fullscreen">Exit fullscreen</string>
++    <string name="tasks_preview_expand">Larger</string>
++    <string name="tasks_preview_compact">Compact</string>
++    <string name="tasks_preview_fullscreen">Full</string>
++    <string name="tasks_preview_last_run">Last: %1$s</string>
+     <string name="tasks_remove">Remove</string>
+     <string name="tasks_drag_reorder">Drag to reorder</string>
+     <string name="tasks_rename">Rename</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index edd1360..9391d1f 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -30,6 +30,10 @@
+     <string name="virtual_display_idle">待机</string>
+     <string name="virtual_display_ready">就绪</string>
+     <string name="tasks_preview_exit_fullscreen">退出全屏</string>
++    <string name="tasks_preview_expand">放大</string>
++    <string name="tasks_preview_compact">紧凑</string>
++    <string name="tasks_preview_fullscreen">全屏</string>
++    <string name="tasks_preview_last_run">上次：%1$s</string>
+     <string name="tasks_remove">移除</string>
+     <string name="tasks_drag_reorder">拖动排序</string>
+     <string name="tasks_rename">重命名</string>
+diff --git a/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/AndroidApplicationConventionPlugin.kt b/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/AndroidApplicationConventionPlugin.kt
+index 773403d..6cad918 100644
+--- a/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/AndroidApplicationConventionPlugin.kt
++++ b/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/AndroidApplicationConventionPlugin.kt
+@@ -62,7 +62,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
+             android.defaultConfig {
+                 applicationId = maafwApplicationId()
+                 targetSdk = TARGET_SDK
+-                versionCode = gitVersionCode()
++                versionCode = textSetting("build.versionCode", "BUILD_VERSION_CODE")?.toIntOrNull() ?: gitVersionCode()
+                 val pinnedVersionName = textSetting("build.versionName", "BUILD_VERSION_NAME")
+                 versionName = pinnedVersionName ?: gitVersionName()
+ 
+@@ -248,20 +248,65 @@ private fun Project.configureProfileIcon(icon: java.io.File) {
+         "app.icon must be one of $ICON_EXTENSIONS, got .$extension (${icon.absolutePath})"
+     }
+ 
++    val adaptiveFg = java.io.File(icon.parentFile, "${icon.nameWithoutExtension}_foreground.$extension")
++    val hasAdaptive = adaptiveFg.isFile
++    val splashSrc = java.io.File(icon.parentFile, "${icon.nameWithoutExtension}_splash.$extension")
++        .takeIf { it.isFile } ?: icon
++
+     val profileResDir = layout.buildDirectory.dir("generated/profileRes")
+     val syncProfileIcon = tasks.register<Copy>("syncProfileIcon") {
+         group = "build"
+         description = "Copy the profile launcher icon into the generated resources"
+         from(icon) { rename { "$PROFILE_ICON_NAME.$extension" } }
++        if (hasAdaptive) {
++            from(adaptiveFg) { rename { "${PROFILE_ICON_NAME}_foreground.$extension" } }
++        }
+         into(profileResDir.map { it.dir("mipmap-xxxhdpi") })
+     }
++    val syncProfileSplashBmp = tasks.register<Copy>("syncProfileSplashBmp") {
++        group = "build"
++        description = "Copy the profile transparent bitmap icon for splash screen"
++        from(splashSrc) { rename { "ic_profile_splash_bmp.$extension" } }
++        into(profileResDir.map { it.dir("drawable-xxxhdpi") })
++    }
+     val writeProfileSplash = tasks.register("writeProfileSplash") {
+         group = "build"
+-        description = "Override the splash theme so it uses the profile icon"
++        description = "Override the splash theme and generate adaptive launcher icon when foreground exists"
++        inputs.property("hasAdaptive", hasAdaptive)
+         val themeOut = profileResDir.map { it.file("values/profile_splash.xml") }
+         val iconOut = profileResDir.map { it.file("drawable/ic_profile_splash.xml") }
+-        outputs.files(themeOut, iconOut)
++        val bgOut = profileResDir.map { it.file("drawable/ic_profile_launcher_background.xml") }
++        val adaptiveOut = profileResDir.map { it.file("mipmap-anydpi-v26/$PROFILE_ICON_NAME.xml") }
++        outputs.files(themeOut, iconOut, bgOut, adaptiveOut)
+         doLast {
++            if (hasAdaptive) {
++                bgOut.get().asFile.apply {
++                    parentFile.mkdirs()
++                    writeText(
++                        """
++                        <?xml version="1.0" encoding="utf-8"?>
++                        <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++                            <gradient
++                                android:angle="270"
++                                android:startColor="#D6E8FA"
++                                android:endColor="#A8CCF0" />
++                        </shape>
++                        """.trimIndent() + "\n",
++                    )
++                }
++                adaptiveOut.get().asFile.apply {
++                    parentFile.mkdirs()
++                    writeText(
++                        """
++                        <?xml version="1.0" encoding="utf-8"?>
++                        <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
++                            <background android:drawable="@drawable/ic_profile_launcher_background" />
++                            <foreground android:drawable="@mipmap/${PROFILE_ICON_NAME}_foreground" />
++                        </adaptive-icon>
++                        """.trimIndent() + "\n",
++                    )
++                }
++            }
+             // SplashScreen always circle-masks the icon. Inset so the full bitmap sits
+             // inside that circle; transparent pixels then show colorBackground, not black
+             iconOut.get().asFile.apply {
+@@ -276,7 +321,7 @@ private fun Project.configureProfileIcon(icon: java.io.File) {
+                             android:top="48dp">
+                             <bitmap
+                                 android:gravity="fill"
+-                                android:src="@mipmap/$PROFILE_ICON_NAME" />
++                                android:src="@drawable/ic_profile_splash_bmp" />
+                         </item>
+                     </layer-list>
+                     """.trimIndent() + "\n",
+@@ -300,7 +345,7 @@ private fun Project.configureProfileIcon(icon: java.io.File) {
+     }
+ 
+     tasks.named("preBuild") {
+-        dependsOn(syncProfileIcon, writeProfileSplash)
++        dependsOn(syncProfileIcon, syncProfileSplashBmp, writeProfileSplash)
+     }
+ 
+     extensions.configure<ApplicationAndroidComponentsExtension> {
+diff --git a/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/BuildProfile.kt b/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/BuildProfile.kt
+index 7704259..a330152 100644
+--- a/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/BuildProfile.kt
++++ b/build-logic/convention/src/main/kotlin/com/aliothmoon/maafw/gradle/BuildProfile.kt
+@@ -205,7 +205,7 @@ private fun Map<*, *>.toResolutionPreset(): ResolutionPresetSpec {
+     val width = int("width")
+     val height = int("height")
+     val dpi = int("dpi")
+-    require(width > height) { "display.presets[] must be landscape, got ${width}x$height" }
++    require(width > 0 && height > 0) { "display.presets[] dimensions must be positive, got ${width}x$height" }
+     require(dpi in PRESET_DPI_RANGE) { "display.presets[].dpi must be within $PRESET_DPI_RANGE, got $dpi" }
+     val label = text("label") ?: "${height}P"
+     // The label is one field of a pipe separated BuildConfig string literal

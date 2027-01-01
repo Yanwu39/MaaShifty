@@ -1,0 +1,1836 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Coop_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1500,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      "Coop_HubReady",
+      "Coop_MenuExpanded",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_OpenMoreMenu",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_FailAfterCleanLobby"
+    ]
+  },
+  "Coop_OpenMoreMenu": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^更多$"
+        ],
+        "roi": [
+          10,
+          620,
+          110,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          32,
+          574,
+          58,
+          50
+        ]
+      }
+    },
+    "pre_delay": 692,
+    "post_delay": 1800,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8
+  },
+  "Coop_MenuExpanded": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^折叠$"
+        ],
+        "roi": [
+          10,
+          620,
+          110,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 8,
+    "next": [
+      "Coop_ClickEntryOCR",
+      "Coop_ClickEntryIcon",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_NotOpenFoldBack"
+    ]
+  },
+  "Coop_ClickEntryOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "协同作战"
+        ],
+        "roi": [
+          100,
+          200,
+          360,
+          500
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 642,
+    "post_delay": 1468,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8,
+    "next": [
+      "Coop_WaitHubLoaded"
+    ]
+  },
+  "Coop_ClickEntryIcon": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "coop/icon_coop.png",
+        "roi": [
+          100,
+          200,
+          360,
+          500
+        ],
+        "threshold": 0.8
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 626,
+    "post_delay": 1452,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8,
+    "next": [
+      "Coop_WaitHubLoaded"
+    ]
+  },
+  "Coop_NotOpenFoldBack": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^折叠$"
+        ],
+        "roi": [
+          10,
+          620,
+          110,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          32,
+          574,
+          58,
+          50
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 826,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Common_BackToLobby"
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Coop_WaitHubLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1800,
+    "timeout": 25000,
+    "max_hit": 8,
+    "next": [
+      "Coop_HubReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_FailAfterCleanLobby"
+    ]
+  },
+  "Coop_HubReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "协同作战"
+        ],
+        "roi": [
+          5,
+          16,
+          130,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 8,
+    "next": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_HubCheck": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 2000,
+    "timeout": 60000,
+    "max_hit": 50,
+    "next": [
+      "Coop_AlreadyQueueing",
+      "Coop_ResumeInMatch",
+      "Coop_ResumeInReadyRoom",
+      "Coop_ResumeDifficultyModal",
+      {
+        "name": "Coop_BattleResultRetry",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Coop_ReturnedToLobby",
+      "Coop_ReturnedToLobbyArk",
+      "Coop_RewardExhausted",
+      "Coop_StartMatch"
+    ],
+    "on_error": [
+      "Coop_FailAfterCleanLobby"
+    ]
+  },
+  "Coop_AlreadyQueueing": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^取消$"
+        ],
+        "roi": [
+          575,
+          105,
+          130,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "Coop_MatchAndReadyLoop"
+    ]
+  },
+  "Coop_ResumeInMatch": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "已完成匹配",
+          "^接受$"
+        ],
+        "roi": [
+          180,
+          440,
+          450,
+          470
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "Coop_MatchAndReadyLoop"
+    ]
+  },
+  "Coop_ResumeInReadyRoom": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^准备$",
+          "^取消$"
+        ],
+        "roi": [
+          240,
+          1168,
+          260,
+          76
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "Coop_MatchAndReadyLoop"
+    ]
+  },
+  "Coop_ResumeDifficultyModal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^普通$"
+        ],
+        "roi": [
+          80,
+          565,
+          270,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40,
+    "next": [
+      "Coop_DifficultyCheck"
+    ]
+  },
+  "Coop_RewardExhausted": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[0Oo]\\s*/\\s*3",
+          "次数\\s*[0Oo]"
+        ],
+        "roi": [
+          375,
+          955,
+          320,
+          98
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 4,
+    "next": [
+      "Coop_ExitToCleanLobby"
+    ]
+  },
+  "Coop_StartMatch": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[1-3]\\s*/\\s*3"
+        ],
+        "roi": [
+          375,
+          955,
+          320,
+          98
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          410,
+          968,
+          250,
+          68
+        ]
+      }
+    },
+    "pre_delay": 674,
+    "post_delay": 986,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40,
+    "next": [
+      "Coop_DifficultyCheck"
+    ]
+  },
+  "Coop_DifficultyCheck": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 40,
+    "next": [
+      "Coop_NormalAlreadySelected",
+      {
+        "name": "Coop_SelectNormalBtn",
+        "jump_back": true
+      },
+      "Coop_AlreadyQueueing",
+      "Coop_ResumeInMatch",
+      "Coop_ResumeInReadyRoom",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_NormalAlreadySelected": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          89,
+          574,
+          250,
+          104
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          150,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 5000
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 40,
+    "next": [
+      "Coop_ClickDifficultyConfirm",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_SelectNormalBtn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^普通$"
+        ],
+        "roi": [
+          80,
+          565,
+          270,
+          120
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          140,
+          595,
+          150,
+          62
+        ]
+      }
+    },
+    "pre_delay": 586,
+    "post_delay": 742,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  },
+  "Coop_ClickDifficultyConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^确认$"
+        ],
+        "roi": [
+          65,
+          815,
+          590,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          200,
+          840,
+          320,
+          52
+        ]
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 2400,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40,
+    "next": [
+      "Coop_MatchAndReadyLoop"
+    ]
+  },
+  "Coop_MatchAndReadyLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1500,
+    "timeout": 180000,
+    "max_hit": 50,
+    "next": [
+      "Coop_BattleResult",
+      {
+        "name": "Coop_AcceptMatch",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_ClickReady",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_WaitReadyRoom",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_WaitMatchModal",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_WaitQueueing",
+        "jump_back": true
+      },
+      "Coop_EnterBattle_BurstOrange",
+      "Coop_EnterBattle_AimOrange",
+      "Coop_EnterBattle_HudOCR",
+      "Coop_ResumeDifficultyModal",
+      {
+        "name": "Coop_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Coop_ReturnedToHub",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Coop_ReturnedToLobby",
+      "Coop_ReturnedToLobbyArk"
+    ],
+    "on_error": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_EnterBattle_BurstOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 320
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Coop_BattleInitAuto"
+    ]
+  },
+  "Coop_EnterBattle_AimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 160
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Coop_BattleInitAuto"
+    ]
+  },
+  "Coop_EnterBattle_HudOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Coop_BattleInitAuto"
+    ]
+  },
+  "Coop_BattleInitAuto": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 100,
+    "next": [
+      "Coop_BattleAimAlreadyOn",
+      {
+        "name": "Coop_BattleClickAimOn",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_BattleLowPowerLoop"
+    ]
+  },
+  "Coop_BattleAimAlreadyOn": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 120
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 100,
+    "next": [
+      "Coop_BattleCheckBurst"
+    ]
+  },
+  "Coop_BattleClickAimOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          22,
+          28,
+          28,
+          28
+        ]
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 1200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  },
+  "Coop_BattleCheckBurst": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 100,
+    "next": [
+      "Coop_BattleBurstAlreadyOn",
+      {
+        "name": "Coop_BattleClickBurstOn",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_BattleLowPowerLoop"
+    ]
+  },
+  "Coop_BattleBurstAlreadyOn": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          165,
+          45,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 200
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 100,
+    "next": [
+      "Coop_BattleLowPowerLoop"
+    ]
+  },
+  "Coop_BattleClickBurstOn": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          86,
+          28,
+          66,
+          28
+        ]
+      }
+    },
+    "pre_delay": 558,
+    "post_delay": 1200,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  },
+  "Coop_BattleLowPowerLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 2500,
+    "timeout": 300000,
+    "max_hit": 100,
+    "next": [
+      {
+        "name": "Coop_BattleAlive_BurstOrange",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_BattleAlive_AimOrange",
+        "jump_back": true
+      },
+      "Coop_BattleResult",
+      "Coop_BattleAutoRecovered",
+      "Coop_ResumeDifficultyModal",
+      {
+        "name": "Coop_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Coop_ReturnedToHub",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Coop_ReturnedToLobby",
+      "Coop_ReturnedToLobbyArk"
+    ],
+    "on_error": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_BattleAlive_BurstOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          72,
+          22,
+          92,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 320
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1000
+  },
+  "Coop_BattleAlive_AimOrange": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          14,
+          20,
+          46,
+          46
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          65,
+          0
+        ],
+        "upper": [
+          255,
+          165,
+          55
+        ],
+        "count": 160
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 4500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1000
+  },
+  "Coop_BattleAutoRecovered": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "AUTO"
+        ],
+        "roi": [
+          68,
+          16,
+          112,
+          52
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60,
+    "next": [
+      "Coop_BattleInitAuto"
+    ]
+  },
+  "Coop_BattleResult": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          160,
+          1085,
+          400,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          950,
+          360,
+          140
+        ]
+      }
+    },
+    "pre_delay": 784,
+    "post_delay": 1462,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40,
+    "next": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_BattleResultRetry": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "点击任意处",
+          "下一步"
+        ],
+        "roi": [
+          160,
+          1085,
+          400,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          180,
+          950,
+          360,
+          140
+        ]
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1426,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30
+  },
+  "Coop_AcceptMatch": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^接受$"
+        ],
+        "roi": [
+          385,
+          840,
+          240,
+          70
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 504,
+    "post_delay": 502,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2000,
+    "max_hit": 100,
+    "next": [
+      "Coop_AcceptMatchClick",
+      "Coop_WaitMatchModal",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_WaitMatchModal"
+    ]
+  },
+  "Coop_AcceptMatchClick": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          388,
+          845,
+          232,
+          60
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          150,
+          200
+        ],
+        "upper": [
+          60,
+          235,
+          255
+        ],
+        "count": 3500
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          415,
+          854,
+          178,
+          42
+        ]
+      }
+    },
+    "pre_delay": 512,
+    "post_delay": 1226,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 100
+  },
+  "Coop_WaitMatchModal": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "已完成匹配",
+          "未接受"
+        ],
+        "roi": [
+          180,
+          480,
+          360,
+          320
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 506,
+    "post_delay": 1024,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 200
+  },
+  "Coop_ClickReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^准备$"
+        ],
+        "roi": [
+          240,
+          1168,
+          260,
+          76
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          280,
+          1184,
+          180,
+          44
+        ]
+      }
+    },
+    "pre_delay": 508,
+    "post_delay": 2600,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50
+  },
+  "Coop_WaitReadyRoom": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^取消$"
+        ],
+        "roi": [
+          240,
+          1168,
+          260,
+          76
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 512,
+    "post_delay": 1468,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 350
+  },
+  "Coop_WaitQueueing": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^取消$"
+        ],
+        "roi": [
+          575,
+          105,
+          130,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 514,
+    "post_delay": 2500,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 600
+  },
+  "Coop_ReturnedToHub": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "剩余奖励次数",
+          "开始匹配"
+        ],
+        "roi": [
+          375,
+          955,
+          320,
+          98
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "Coop_HubCheck"
+    ]
+  },
+  "Coop_ReturnedToLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Coop_ReenterFromLobby"
+    ]
+  },
+  "Coop_ReturnedToLobbyArk": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor_ark.png",
+        "roi": [
+          475,
+          815,
+          230,
+          100
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Coop_ReenterFromLobby"
+    ]
+  },
+  "Coop_ReenterFromLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1500,
+    "timeout": 25000,
+    "max_hit": 4,
+    "next": [
+      "Coop_HubReady",
+      "Coop_MenuExpanded",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_HandleAlertOk",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_OpenMoreMenu",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Coop_FailAfterCleanLobby"
+    ]
+  },
+  "Coop_HandleAlertOk": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^确认$",
+          "^确定$"
+        ],
+        "roi": [
+          180,
+          720,
+          360,
+          220
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 1086,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 40
+  },
+  "Coop_ExitToCleanLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 20000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_CleanupFoldMenu",
+        "jump_back": true
+      },
+      "Common_LobbyCheck",
+      "Common_LobbyCheckArk"
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  },
+  "Coop_CleanupFoldMenu": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^折叠$"
+        ],
+        "roi": [
+          10,
+          620,
+          110,
+          55
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          32,
+          574,
+          58,
+          50
+        ]
+      }
+    },
+    "pre_delay": 568,
+    "post_delay": 784,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2
+  },
+  "Coop_FailAfterCleanLobby": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "pre_wait_freezes": 0,
+    "post_wait_freezes": 0,
+    "rate_limit": 1200,
+    "timeout": 20000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Coop_CleanupFoldMenu",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      },
+      "Common_FailLobbyReached",
+      "Common_FailLobbyReachedArk"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  }
+}

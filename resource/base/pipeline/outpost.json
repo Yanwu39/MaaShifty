@@ -1,0 +1,737 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Outpost_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      "Outpost_DefensePanelReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Outpost_OpenDefensePopup",
+        "jump_back": true
+      },
+      {
+        "name": "Outpost_OpenDefensePopupOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_OpenDefensePopup": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/entry_outpost.png",
+        "roi": [
+          50,
+          1000,
+          130,
+          100
+        ],
+        "threshold": 0.9,
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 638,
+    "post_delay": 1762,
+    "max_hit": 3
+  },
+  "Outpost_OpenDefensePopupOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "前哨",
+          "防御"
+        ],
+        "roi": [
+          25,
+          990,
+          185,
+          115
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          65,
+          1020,
+          95,
+          65
+        ]
+      }
+    },
+    "pre_delay": 1352,
+    "post_delay": 1748,
+    "max_hit": 3
+  },
+  "Outpost_DefensePanelReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/panel_header.png",
+        "roi": [
+          60,
+          120,
+          320,
+          95
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 5000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_ClaimLoop"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_ClaimLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_NoRewardConfirm",
+      "Outpost_AlreadyEmpty",
+      {
+        "name": "Outpost_ClaimReward",
+        "jump_back": true
+      },
+      {
+        "name": "Outpost_ClaimRewardOCR",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_AlreadyEmpty": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "目前没有获得的奖励",
+          "没有获得的奖励"
+        ],
+        "roi": [
+          120,
+          740,
+          480,
+          180
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_WipeoutPhase"
+    ]
+  },
+  "Outpost_ClaimReward": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/btn_claim_reward.png",
+        "roi": [
+          360,
+          1040,
+          290,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 786,
+    "post_delay": 1642,
+    "max_hit": 3
+  },
+  "Outpost_ClaimRewardOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "获得奖励"
+        ],
+        "roi": [
+          355,
+          1035,
+          300,
+          105
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 794,
+    "post_delay": 1638,
+    "max_hit": 2
+  },
+  "Outpost_NoRewardConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "无可获得",
+          "没有可获得"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          320
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 3500,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_NoRewardClickConfirm"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_NoRewardClickConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "确认",
+          "确定"
+        ],
+        "roi": [
+          200,
+          720,
+          320,
+          160
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 726,
+    "post_delay": 1418,
+    "max_hit": 2,
+    "next": [
+      "Outpost_WipeoutPhase"
+    ]
+  },
+  "Outpost_WipeoutPhase": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_WipeoutModalReady",
+      {
+        "name": "Outpost_OpenWipeout",
+        "jump_back": true
+      },
+      {
+        "name": "Outpost_OpenWipeoutOCR",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_OpenWipeout": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/btn_wipeout.png",
+        "roi": [
+          70,
+          1040,
+          290,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 985,
+    "post_delay": 1148,
+    "max_hit": 3
+  },
+  "Outpost_OpenWipeoutOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "一举歼灭"
+        ],
+        "roi": [
+          65,
+          1035,
+          300,
+          105
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 619,
+    "post_delay": 1136,
+    "max_hit": 3
+  },
+  "Outpost_WipeoutModalReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/wipeout_cancel.png",
+        "roi": [
+          70,
+          950,
+          205,
+          85
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 5500,
+    "max_hit": 12,
+    "next": [
+      "Outpost_AbortGemConfirm",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_WipeoutDetectGemCost",
+      "Outpost_WipeoutDetectGemCostOCR",
+      "Outpost_WipeoutFreeOnly"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_WipeoutDetectGemCost": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/wipeout_gem_icon.png",
+        "roi": [
+          290,
+          948,
+          170,
+          76
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_CloseWipeoutModal"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_WipeoutDetectGemCostOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "50",
+          "70",
+          "100",
+          "150",
+          "200",
+          "250",
+          "300",
+          "珠宝"
+        ],
+        "roi": [
+          330,
+          952,
+          140,
+          72
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 6000,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Outpost_CloseWipeoutModal"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Outpost_WipeoutFreeOnly": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/btn_wipeout_free.png",
+        "roi": [
+          280,
+          948,
+          375,
+          76
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          330,
+          968,
+          270,
+          44
+        ]
+      }
+    },
+    "pre_delay": 749,
+    "post_delay": 1120,
+    "max_hit": 1,
+    "next": [
+      "Outpost_AfterWipeoutWait"
+    ]
+  },
+  "Outpost_AfterWipeoutWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 4500,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Outpost_CloseWipeoutModal"
+    ]
+  },
+  "Outpost_AbortGemConfirm": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "是否消耗珠宝",
+          "消耗珠宝",
+          "消耗资金",
+          "免费珠宝",
+          "付费珠宝"
+        ],
+        "roi": [
+          80,
+          440,
+          560,
+          280
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          118,
+          778,
+          196,
+          48
+        ]
+      }
+    },
+    "pre_delay": 942,
+    "post_delay": 1096,
+    "max_hit": 2,
+    "next": [
+      "Outpost_CloseWipeoutModal",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "Outpost_CloseWipeoutModal": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "outpost/wipeout_cancel.png",
+        "roi": [
+          70,
+          950,
+          205,
+          85
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 611,
+    "post_delay": 1182,
+    "max_hit": 2,
+    "next": [
+      "Common_BackToLobby"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  }
+}

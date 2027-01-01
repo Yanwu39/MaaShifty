@@ -1,0 +1,888 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "ScrapShop_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_HeaderReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "ScrapShop_ClickTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      "ScrapShop_OpenFromLobby",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "ScrapShop_OpenFromLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/entry_shop.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 884,
+    "post_delay": 1129,
+    "max_hit": 3,
+    "next": [
+      "ScrapShop_WaitEntryLoaded"
+    ]
+  },
+  "ScrapShop_ClickTab": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/tab_scrap_shop.png",
+        "roi": [
+          0,
+          945,
+          105,
+          105
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 912,
+    "post_delay": 1800,
+    "max_hit": 3
+  },
+  "ScrapShop_HeaderReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/scrap_shop_header.png",
+        "roi": [
+          105,
+          450,
+          220,
+          75
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R1C1_Check"
+    ]
+  },
+  "ScrapShop_Mid_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Mid_Gate_Gifts",
+      "ScrapShop_Mid_Gate_CreditBox",
+      "ScrapShop_Mid_Gate_BattleData",
+      "ScrapShop_Bot_Check"
+    ]
+  },
+  "ScrapShop_Mid_Gate_Gifts": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToMid"
+    ]
+  },
+  "ScrapShop_Mid_Gate_CreditBox": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToMid"
+    ]
+  },
+  "ScrapShop_Mid_Gate_BattleData": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToMid"
+    ]
+  },
+  "ScrapShop_SwipeToMid": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          380,
+          1060,
+          80,
+          40
+        ],
+        "end": [
+          380,
+          438,
+          80,
+          40
+        ],
+        "duration": 950,
+        "end_hold": 260
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 842,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R3C1_Check"
+    ]
+  },
+  "ScrapShop_Bot_Check": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_Bot_Gate_CoreDust",
+      "ScrapShop_Bot_Gate_CreditBox",
+      "ScrapShop_Bot_Gate_BattleData",
+      "ScrapShop_Bot_Gate_Credit100K",
+      "Common_BackToLobby"
+    ]
+  },
+  "ScrapShop_Bot_Gate_CoreDust": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToBot1"
+    ]
+  },
+  "ScrapShop_Bot_Gate_CreditBox": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToBot1"
+    ]
+  },
+  "ScrapShop_Bot_Gate_BattleData": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToBot1"
+    ]
+  },
+  "ScrapShop_Bot_Gate_Credit100K": {
+    "enabled": false,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToBot1"
+    ]
+  },
+  "ScrapShop_SwipeToBot1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          380,
+          1060,
+          80,
+          40
+        ],
+        "end": [
+          380,
+          320,
+          80,
+          40
+        ],
+        "duration": 560,
+        "end_hold": 160
+      }
+    },
+    "pre_delay": 562,
+    "post_delay": 684,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_SwipeToBot2"
+    ]
+  },
+  "ScrapShop_SwipeToBot2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          380,
+          1060,
+          80,
+          40
+        ],
+        "end": [
+          380,
+          320,
+          80,
+          40
+        ],
+        "duration": 560,
+        "end_hold": 200
+      }
+    },
+    "pre_delay": 546,
+    "post_delay": 782,
+    "max_hit": 1,
+    "next": [
+      "ScrapShop_R5C1_Check"
+    ]
+  },
+  "ScrapShop_Modal_BuyMaxFlow": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          240,
+          170,
+          240,
+          140
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2600,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_AbortIfGem",
+      "ScrapShop_Modal_RedPrice",
+      "ScrapShop_Modal_Insufficient",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_Modal_ClickMax",
+      "ScrapShop_Modal_ClickMaxFallback"
+    ],
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_Modal_AbortIfGem": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_icon_gem.png",
+        "roi": [
+          320,
+          780,
+          130,
+          175
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "ScrapShop_Modal_RedPrice": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          410,
+          868,
+          115,
+          48
+        ],
+        "method": 4,
+        "lower": [
+          195,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          70,
+          70
+        ],
+        "count": 150
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "ScrapShop_Modal_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          120,
+          420,
+          480,
+          360
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "ScrapShop_Modal_ClickMax": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "MAX",
+          "Max"
+        ],
+        "roi": [
+          555,
+          725,
+          95,
+          95
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 548,
+    "post_delay": 642,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_AbortIfGem",
+      "ScrapShop_Modal_RedPrice",
+      "ScrapShop_Modal_ConfirmBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_Modal_ClickMaxFallback": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          580,
+          782,
+          48,
+          20
+        ]
+      }
+    },
+    "pre_delay": 536,
+    "post_delay": 634,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_AbortIfGem",
+      "ScrapShop_Modal_RedPrice",
+      "ScrapShop_Modal_ConfirmBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_Toast_Insufficient": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "货币不足",
+          "道具不足",
+          "余额不足",
+          "资金不足",
+          "数量不足",
+          "无法购买"
+        ],
+        "roi": [
+          80,
+          440,
+          560,
+          400
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_Modal_ConfirmBuy": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 684,
+    "post_delay": 1320,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_PostBuyWait"
+    ]
+  },
+  "ScrapShop_Modal_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2800,
+    "max_hit": 50,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "ScrapShop_Modal_BackToShop"
+    ],
+    "on_error": [
+      "ScrapShop_Modal_DoCancel",
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_Modal_BackToShop": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          0,
+          945,
+          95,
+          100
+        ],
+        "method": 4,
+        "lower": [
+          225,
+          110,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          60
+        ],
+        "count": 3500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 80,
+    "next": [
+      "ScrapShop_Modal_BackToShopHeader",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "ScrapShop_Modal_PostBuyWait"
+    ]
+  },
+  "ScrapShop_Modal_BackToShopHeader": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/scrap_shop_header.png",
+        "roi": [
+          105,
+          450,
+          220,
+          75
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 80
+  },
+  "ScrapShop_Modal_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          110,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 628,
+    "post_delay": 786,
+    "max_hit": 50,
+    "next": [
+      "ScrapShop_Modal_ReturnOk"
+    ]
+  },
+  "ScrapShop_Modal_ReturnOk": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 80
+  },
+  "ScrapShop_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 8,
+    "next": [
+      "ScrapShop_HeaderReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "ScrapShop_ClickTab",
+        "jump_back": true
+      },
+      "ScrapShop_OpenFromLobby",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  }
+}

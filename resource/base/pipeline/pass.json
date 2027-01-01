@@ -1,0 +1,1023 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Pass_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      "Pass_PanelReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_OpenFromLobbyAnchor",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_OpenFromLobbyOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_OpenFromLobbyFallback",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_OpenFromLobbyAnchor": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "pass/entry_pass_list.png",
+        "roi": [
+          425,
+          115,
+          75,
+          260
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          68,
+          -12,
+          137,
+          25
+        ]
+      }
+    },
+    "pre_delay": 792,
+    "post_delay": 2800,
+    "max_hit": 3
+  },
+  "Pass_OpenFromLobbyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "PASS",
+          "通行证"
+        ],
+        "roi": [
+          480,
+          115,
+          238,
+          260
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 814,
+    "post_delay": 2800,
+    "max_hit": 3
+  },
+  "Pass_OpenFromLobbyFallback": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          515,
+          195,
+          100,
+          45
+        ]
+      }
+    },
+    "pre_delay": 836,
+    "post_delay": 2800,
+    "max_hit": 2
+  },
+  "Pass_PanelReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "奖励"
+        ],
+        "roi": [
+          25,
+          375,
+          335,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 8,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Pass_PageDispatch"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_PageDispatch": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 6000,
+    "max_hit": 30,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Pass_OpenTaskTabIfRedDot",
+      "Pass_OpenRewardTabIfRedDot",
+      {
+        "name": "Pass_ClaimAllActive",
+        "jump_back": true
+      },
+      "Pass_NextStep"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_OpenTaskTabIfRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          658,
+          378,
+          34,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          420,
+          392,
+          210,
+          30
+        ]
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 1048,
+    "timeout": 5000,
+    "max_hit": 20,
+    "next": [
+      "Pass_TaskClaimLoop"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_TaskClaimLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 40,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_ClaimAllActive",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_TaskRedDotRetry",
+        "jump_back": true
+      },
+      "Pass_TaskClaimVerify"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_TaskRedDotRetry": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          658,
+          378,
+          34,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          420,
+          392,
+          210,
+          30
+        ]
+      }
+    },
+    "pre_delay": 528,
+    "post_delay": 1146,
+    "max_hit": 8
+  },
+  "Pass_TaskClaimVerify": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "任务"
+        ],
+        "roi": [
+          360,
+          375,
+          335,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 522,
+    "post_delay": 786,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_ClaimAllActive",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_TaskRedDotRetry",
+        "jump_back": true
+      },
+      "Pass_AfterTaskCheckReward"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_AfterTaskCheckReward": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 30,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Pass_OpenRewardTabIfRedDot",
+      "Pass_NextStep"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_OpenRewardTabIfRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          330,
+          378,
+          34,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          90,
+          392,
+          210,
+          30
+        ]
+      }
+    },
+    "pre_delay": 558,
+    "post_delay": 1184,
+    "timeout": 5000,
+    "max_hit": 20,
+    "next": [
+      "Pass_RewardClaimLoop"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_RewardClaimLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 10000,
+    "max_hit": 40,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_ClaimAllActive",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_RewardRedDotRetry",
+        "jump_back": true
+      },
+      "Pass_RewardClaimVerify"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_RewardRedDotRetry": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          330,
+          378,
+          34,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          90,
+          392,
+          210,
+          30
+        ]
+      }
+    },
+    "pre_delay": 534,
+    "post_delay": 1158,
+    "max_hit": 8
+  },
+  "Pass_RewardClaimVerify": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "奖励"
+        ],
+        "roi": [
+          25,
+          375,
+          335,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 536,
+    "post_delay": 964,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_ClaimAllActive",
+        "jump_back": true
+      },
+      {
+        "name": "Pass_RewardRedDotRetry",
+        "jump_back": true
+      },
+      "Pass_NextStep"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_ClaimAllActive": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          310,
+          1188,
+          100,
+          26
+        ],
+        "method": 4,
+        "lower": [
+          215,
+          215,
+          215
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 150
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          250,
+          1182,
+          220,
+          36
+        ]
+      }
+    },
+    "pre_delay": 624,
+    "post_delay": 1612,
+    "max_hit": 60
+  },
+  "Pass_NextStep": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 20,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Pass_ClickNextRightRedDot",
+      "Pass_ClickNextLeftRedDot",
+      "Pass_FailRemainingRightRedDot",
+      "Pass_FailRemainingLeftRedDot",
+      "Pass_FailRemainingTaskRedDot",
+      "Pass_FailRemainingRewardRedDot",
+      "Pass_ClosePanel"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_ClickNextRightRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          676,
+          594,
+          36,
+          34
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          684,
+          622,
+          28,
+          38
+        ]
+      }
+    },
+    "pre_delay": 616,
+    "post_delay": 1246,
+    "max_hit": 6,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Pass_PageDispatch"
+    ]
+  },
+  "Pass_ClickNextLeftRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          10,
+          594,
+          36,
+          34
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          10,
+          622,
+          28,
+          38
+        ]
+      }
+    },
+    "pre_delay": 622,
+    "post_delay": 1242,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "Pass_PageDispatch"
+    ]
+  },
+  "Pass_FailRemainingRightRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          676,
+          594,
+          36,
+          34
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_FailRemainingLeftRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          10,
+          594,
+          36,
+          34
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_FailRemainingTaskRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          658,
+          378,
+          34,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_FailRemainingRewardRedDot": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          330,
+          378,
+          34,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          200,
+          0,
+          0
+        ],
+        "upper": [
+          255,
+          100,
+          80
+        ],
+        "count": 20
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Pass_ClosePanel": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "奖励",
+          "任务"
+        ],
+        "roi": [
+          25,
+          375,
+          670,
+          65
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          628,
+          66,
+          46,
+          44
+        ]
+      }
+    },
+    "pre_delay": 594,
+    "post_delay": 946,
+    "max_hit": 2,
+    "next": [
+      "Common_BackToLobby"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  }
+}

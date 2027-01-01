@@ -1,0 +1,603 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "CommonShop_ModalEval": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_header_buy.png",
+        "roi": [
+          240,
+          170,
+          240,
+          140
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2500,
+    "max_hit": 40,
+    "next": [
+      "CommonShop_Modal_RuleFree",
+      "CommonShop_Modal_CheckIsGem",
+      "CommonShop_Modal_CreditBranch",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "CommonShop_Modal_DoCancel",
+      "CommonShop_Modal_ReturnOk"
+    ]
+  },
+  "CommonShop_Modal_RuleFree": {
+    "enabled": true,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^100%$"
+        ],
+        "roi": [
+          470,
+          892,
+          95,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_CheckIsGem": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_icon_gem.png",
+        "roi": [
+          320,
+          780,
+          130,
+          175
+        ],
+        "threshold": 0.84
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1800,
+    "max_hit": 40,
+    "next": [
+      "CommonShop_Modal_GemCoreDust",
+      "CommonShop_Modal_GemDiscount",
+      "CommonShop_Modal_GemUnder100",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "CommonShop_Modal_DoCancel",
+      "CommonShop_Modal_ReturnOk"
+    ]
+  },
+  "CommonShop_Modal_GemCoreDust": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "芯尘"
+        ],
+        "roi": [
+          140,
+          255,
+          440,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_GemDiscount": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^[1-9][0-9]%$"
+        ],
+        "roi": [
+          470,
+          892,
+          95,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_GemUnder100": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^(?:[1-9]|[1-9][0-9]|100)$"
+        ],
+        "roi": [
+          405,
+          892,
+          85,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_CreditBranch": {
+    "enabled": true,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/modal_icon_credit.png",
+        "roi": [
+          320,
+          800,
+          140,
+          160
+        ],
+        "threshold": 0.8
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1800,
+    "max_hit": 40,
+    "next": [
+      "CommonShop_Modal_CreditProfile",
+      "CommonShop_Modal_SkipProfile",
+      "CommonShop_Modal_CreditTicket",
+      "CommonShop_Modal_SkipTicket",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CommonShop_Modal_CreditNormal"
+    ],
+    "on_error": [
+      "CommonShop_Modal_DoCancel",
+      "CommonShop_Modal_ReturnOk"
+    ]
+  },
+  "CommonShop_Modal_CreditProfile": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "简介个性化礼包",
+          "个性化礼包"
+        ],
+        "roi": [
+          140,
+          255,
+          440,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_SkipProfile": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "简介个性化礼包",
+          "个性化礼包"
+        ],
+        "roi": [
+          140,
+          255,
+          440,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "CommonShop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_CreditTicket": {
+    "enabled": false,
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "指挥官自由使用券",
+          "自由使用券",
+          "指挥官使唤券",
+          "使唤券"
+        ],
+        "roi": [
+          140,
+          255,
+          440,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 10,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_SkipTicket": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "指挥官自由使用券",
+          "自由使用券",
+          "指挥官使唤券",
+          "使唤券"
+        ],
+        "roi": [
+          140,
+          255,
+          440,
+          140
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 20,
+    "next": [
+      "CommonShop_Modal_DoCancel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_CreditNormal": {
+    "enabled": true,
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 30,
+    "next": [
+      "CommonShop_Modal_DoBuy",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "CommonShop_Modal_DoBuy": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_buy.png",
+        "roi": [
+          350,
+          860,
+          240,
+          300
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 814,
+    "post_delay": 1420,
+    "max_hit": 30,
+    "next": [
+      "CommonShop_Modal_PostBuyWait"
+    ]
+  },
+  "CommonShop_Modal_PostBuyWait": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 2600,
+    "max_hit": 30,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CommonShop_Modal_BackToShop"
+    ],
+    "on_error": [
+      "CommonShop_Modal_ReturnOk"
+    ]
+  },
+  "CommonShop_Modal_BackToShop": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          0,
+          450,
+          95,
+          95
+        ],
+        "method": 4,
+        "lower": [
+          225,
+          110,
+          0
+        ],
+        "upper": [
+          255,
+          195,
+          60
+        ],
+        "count": 3500
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 1200,
+    "max_hit": 60,
+    "next": [
+      "CommonShop_Modal_BackToShopHeader",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "CommonShop_Modal_PostBuyWait"
+    ]
+  },
+  "CommonShop_Modal_BackToShopHeader": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/common_shop_header.png",
+        "roi": [
+          105,
+          450,
+          220,
+          75
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60
+  },
+  "CommonShop_Modal_ReturnOk": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 60
+  },
+  "CommonShop_Modal_DoCancel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/btn_confirm_cancel.png",
+        "roi": [
+          120,
+          860,
+          260,
+          300
+        ],
+        "threshold": 0.82
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 682,
+    "post_delay": 864,
+    "max_hit": 40
+  }
+}

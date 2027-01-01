@@ -1,0 +1,649 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "Mission_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 25000,
+    "max_hit": 1,
+    "next": [
+      "Mission_PanelReady",
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_OpenFromLobby",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_OpenFromLobbyOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "Mission_OpenFromLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/entry_mission.png",
+        "roi": [
+          615,
+          210,
+          100,
+          290
+        ],
+        "threshold": 0.8
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 784,
+    "post_delay": 2600,
+    "max_hit": 3
+  },
+  "Mission_OpenFromLobbyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "任务"
+        ],
+        "roi": [
+          615,
+          210,
+          102,
+          330
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true,
+        "target_offset": [
+          -6,
+          -30,
+          12,
+          14
+        ]
+      }
+    },
+    "pre_delay": 816,
+    "post_delay": 2600,
+    "max_hit": 3
+  },
+  "Mission_PanelReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/panel_header.png",
+        "roi": [
+          250,
+          95,
+          220,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 1,
+    "next": [
+      "Mission_DailyReady",
+      {
+        "name": "Mission_SwitchDailyOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Mission_DailyClaimLoop"
+    ]
+  },
+  "Mission_DailyReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "DAILY",
+          "每日更新"
+        ],
+        "roi": [
+          40,
+          275,
+          300,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Mission_DailyClaimLoop"
+    ]
+  },
+  "Mission_SwitchDailyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "每日任务",
+          "每日"
+        ],
+        "roi": [
+          30,
+          205,
+          175,
+          75
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 612,
+    "post_delay": 984,
+    "max_hit": 2
+  },
+  "Mission_DailyClaimLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_ClaimDailyAll",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_ClaimDailyAllColor",
+        "jump_back": true
+      },
+      "Mission_DailyDone",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Mission_SwitchWeeklyPhase"
+    ]
+  },
+  "Mission_ClaimDailyAll": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/btn_claim_all_blue.png",
+        "roi": [
+          455,
+          1105,
+          225,
+          90
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 648,
+    "post_delay": 1412,
+    "max_hit": 5
+  },
+  "Mission_ClaimDailyAllColor": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          480,
+          1121,
+          190,
+          58
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          150,
+          200
+        ],
+        "upper": [
+          80,
+          235,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          496,
+          1128,
+          158,
+          44
+        ]
+      }
+    },
+    "pre_delay": 634,
+    "post_delay": 1428,
+    "max_hit": 5
+  },
+  "Mission_DailyDone": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/panel_header.png",
+        "roi": [
+          250,
+          95,
+          220,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Mission_SwitchWeeklyPhase"
+    ]
+  },
+  "Mission_SwitchWeeklyPhase": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      "Mission_WeeklyReady",
+      {
+        "name": "Mission_SwitchWeekly",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_SwitchWeeklyOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Mission_ClosePanel"
+    ]
+  },
+  "Mission_WeeklyReady": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "WEEKLY",
+          "每周更新"
+        ],
+        "roi": [
+          40,
+          275,
+          320,
+          130
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Mission_WeeklyClaimLoop"
+    ]
+  },
+  "Mission_SwitchWeekly": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/tab_weekly.png",
+        "roi": [
+          195,
+          210,
+          185,
+          70
+        ],
+        "threshold": 0.8
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 644,
+    "post_delay": 986,
+    "max_hit": 2
+  },
+  "Mission_SwitchWeeklyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "每周任务",
+          "每周"
+        ],
+        "roi": [
+          190,
+          205,
+          195,
+          78
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 626,
+    "post_delay": 968,
+    "max_hit": 2
+  },
+  "Mission_WeeklyClaimLoop": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 1,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_ClaimWeeklyAll",
+        "jump_back": true
+      },
+      {
+        "name": "Mission_ClaimWeeklyAllColor",
+        "jump_back": true
+      },
+      "Mission_WeeklyDone",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Mission_ClosePanel"
+    ]
+  },
+  "Mission_ClaimWeeklyAll": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/btn_claim_all_blue.png",
+        "roi": [
+          455,
+          1105,
+          225,
+          90
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 652,
+    "post_delay": 1436,
+    "max_hit": 5
+  },
+  "Mission_ClaimWeeklyAllColor": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          480,
+          1121,
+          190,
+          58
+        ],
+        "method": 4,
+        "lower": [
+          0,
+          150,
+          200
+        ],
+        "upper": [
+          80,
+          235,
+          255
+        ],
+        "count": 4000
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          496,
+          1128,
+          158,
+          44
+        ]
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1418,
+    "max_hit": 5
+  },
+  "Mission_WeeklyDone": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/panel_header.png",
+        "roi": [
+          250,
+          95,
+          220,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 1,
+    "next": [
+      "Mission_ClosePanel",
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      }
+    ]
+  },
+  "Mission_ClosePanel": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "mission/panel_header.png",
+        "roi": [
+          250,
+          95,
+          220,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          638,
+          70,
+          44,
+          42
+        ]
+      }
+    },
+    "pre_delay": 584,
+    "post_delay": 926,
+    "timeout": 4000,
+    "max_hit": 2,
+    "next": [
+      "Common_BackToLobby"
+    ],
+    "on_error": [
+      "Common_BackToLobby"
+    ]
+  }
+}

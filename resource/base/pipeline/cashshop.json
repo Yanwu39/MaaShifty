@@ -1,0 +1,1048 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MaaXYZ/MaaFramework/main/tools/pipeline.schema.json",
+  "CashShop_Entry": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 1,
+    "next": [
+      "CashShop_NormalTabReady",
+      "CashShop_NormalTabReadyOCR",
+      {
+        "name": "CashShop_SelectNormalTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickHomeButton",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClickBackButton",
+        "jump_back": true
+      },
+      "CashShop_OpenFromLobby",
+      "CashShop_OpenFromLobbyOCR",
+      "CashShop_OpenFromLobbyByAnchor",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_OpenFromLobby": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/entry_cash_shop.png",
+        "roi": [
+          10,
+          745,
+          225,
+          80
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 842,
+    "post_delay": 1418,
+    "max_hit": 3,
+    "next": [
+      "CashShop_WaitEntryLoaded"
+    ]
+  },
+  "CashShop_OpenFromLobbyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "付费商店"
+        ],
+        "roi": [
+          10,
+          745,
+          235,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 786,
+    "post_delay": 1412,
+    "max_hit": 3,
+    "next": [
+      "CashShop_WaitEntryLoaded"
+    ]
+  },
+  "CashShop_OpenFromLobbyByAnchor": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "startup/lobby_anchor.png",
+        "roi": [
+          15,
+          825,
+          220,
+          95
+        ],
+        "threshold": 0.88
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          60,
+          770,
+          140,
+          38
+        ]
+      }
+    },
+    "pre_delay": 764,
+    "post_delay": 1426,
+    "max_hit": 3,
+    "next": [
+      "CashShop_WaitEntryLoaded"
+    ]
+  },
+  "CashShop_SelectNormalTab": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/cash_tab_normal_inactive.png",
+        "roi": [
+          0,
+          248,
+          720,
+          76
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 638,
+    "post_delay": 1084,
+    "max_hit": 3
+  },
+  "CashShop_NormalTabReady": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/cash_tab_normal_active.png",
+        "roi": [
+          0,
+          248,
+          720,
+          76
+        ],
+        "threshold": 0.9
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_OpenDaily"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_NormalTabReadyOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^普通礼包$"
+        ],
+        "roi": [
+          260,
+          95,
+          220,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 5000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_OpenDaily"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_OpenDaily": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^每日$"
+        ],
+        "roi": [
+          15,
+          332,
+          690,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 685,
+    "post_delay": 1036,
+    "timeout": 4000,
+    "max_hit": 2,
+    "next": [
+      "CashShop_DailyCheck"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_DailyCheck": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 12,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_DailySoldOut",
+      "CashShop_DailySoldOutOCR",
+      {
+        "name": "CashShop_DailyFreeBright",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_DailySoldOut": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/cash_sold_out.png",
+        "roi": [
+          40,
+          595,
+          190,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_OpenWeekly"
+    ]
+  },
+  "CashShop_DailySoldOutOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "0/1"
+        ],
+        "roi": [
+          35,
+          590,
+          200,
+          125
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_OpenWeekly"
+    ]
+  },
+  "CashShop_DailyFreeBright": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          70,
+          788,
+          130,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          210,
+          210,
+          210
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 180
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 518,
+    "post_delay": 524,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 3,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_DailyClaimFree"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_DailyClaimFree": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^免费$"
+        ],
+        "roi": [
+          40,
+          780,
+          195,
+          58
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          55,
+          500,
+          160,
+          210
+        ]
+      }
+    },
+    "pre_delay": 644,
+    "post_delay": 1486,
+    "max_hit": 3
+  },
+  "CashShop_OpenWeekly": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^每周$"
+        ],
+        "roi": [
+          15,
+          332,
+          690,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 674,
+    "post_delay": 1062,
+    "timeout": 4000,
+    "max_hit": 2,
+    "next": [
+      "CashShop_WeeklyCheck"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_WeeklyCheck": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 12,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_WeeklySoldOut",
+      "CashShop_WeeklySoldOutOCR",
+      {
+        "name": "CashShop_WeeklyFreeBright",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_WeeklySoldOut": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/cash_sold_out.png",
+        "roi": [
+          40,
+          595,
+          190,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "CashShop_OpenMonthly"
+    ]
+  },
+  "CashShop_WeeklySoldOutOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "0/1"
+        ],
+        "roi": [
+          35,
+          590,
+          200,
+          125
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "CashShop_OpenMonthly"
+    ]
+  },
+  "CashShop_WeeklyFreeBright": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          70,
+          788,
+          130,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          210,
+          210,
+          210
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 180
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 528,
+    "post_delay": 516,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 3,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_WeeklyClaimFree"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_WeeklyClaimFree": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^免费$"
+        ],
+        "roi": [
+          40,
+          780,
+          195,
+          58
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          55,
+          500,
+          160,
+          210
+        ]
+      }
+    },
+    "pre_delay": 656,
+    "post_delay": 1472,
+    "max_hit": 3
+  },
+  "CashShop_OpenMonthly": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 4,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_ClickMonthlyTab",
+      {
+        "name": "CashShop_SwipeSubTabLeft",
+        "jump_back": true
+      },
+      "CashShop_ClickMonthlyEdgeFallback"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_ClickMonthlyTab": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^每月$"
+        ],
+        "roi": [
+          15,
+          332,
+          705,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 632,
+    "post_delay": 1074,
+    "max_hit": 2,
+    "next": [
+      "CashShop_MonthlyCheck"
+    ]
+  },
+  "CashShop_SwipeSubTabLeft": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "新人",
+          "特别支援"
+        ],
+        "roi": [
+          15,
+          332,
+          230,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          520,
+          352,
+          80,
+          18
+        ],
+        "end": [
+          180,
+          352,
+          80,
+          18
+        ],
+        "duration": 600,
+        "end_hold": 200
+      }
+    },
+    "pre_delay": 564,
+    "post_delay": 842,
+    "max_hit": 2
+  },
+  "CashShop_ClickMonthlyEdgeFallback": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "每"
+        ],
+        "roi": [
+          620,
+          332,
+          100,
+          62
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          636,
+          344,
+          70,
+          34
+        ]
+      }
+    },
+    "pre_delay": 618,
+    "post_delay": 1048,
+    "max_hit": 2,
+    "next": [
+      "CashShop_MonthlyCheck"
+    ]
+  },
+  "CashShop_MonthlyCheck": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 8000,
+    "max_hit": 12,
+    "next": [
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_MonthlySoldOut",
+      "CashShop_MonthlySoldOutOCR",
+      {
+        "name": "CashShop_MonthlyFreeBright",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_MonthlySoldOut": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": "shop/cash_sold_out.png",
+        "roi": [
+          40,
+          595,
+          190,
+          90
+        ],
+        "threshold": 0.85
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  },
+  "CashShop_MonthlySoldOutOCR": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "售罄",
+          "售馨",
+          "售磬",
+          "0/1"
+        ],
+        "roi": [
+          35,
+          590,
+          200,
+          125
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "max_hit": 2,
+    "next": [
+      "Common_BackToLobby"
+    ]
+  },
+  "CashShop_MonthlyFreeBright": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "roi": [
+          70,
+          788,
+          130,
+          42
+        ],
+        "method": 4,
+        "lower": [
+          210,
+          210,
+          210
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 180
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 522,
+    "post_delay": 536,
+    "post_wait_freezes": 0,
+    "timeout": 3000,
+    "max_hit": 3,
+    "next": [
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      "CashShop_MonthlyClaimFree"
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  },
+  "CashShop_MonthlyClaimFree": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^免费$"
+        ],
+        "roi": [
+          40,
+          780,
+          195,
+          58
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          55,
+          500,
+          160,
+          210
+        ]
+      }
+    },
+    "pre_delay": 648,
+    "post_delay": 1494,
+    "max_hit": 3
+  },
+  "CashShop_WaitEntryLoaded": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "post_wait_freezes": 0,
+    "timeout": 30000,
+    "max_hit": 12,
+    "next": [
+      "CashShop_NormalTabReady",
+      "CashShop_NormalTabReadyOCR",
+      {
+        "name": "CashShop_SelectNormalTab",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOverlay",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissRewardOCR",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSaleConfirm",
+        "jump_back": true
+      },
+      {
+        "name": "Common_DismissFlashSale",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupBlue",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupWhiteMask",
+        "jump_back": true
+      },
+      {
+        "name": "Common_ClosePopupDark",
+        "jump_back": true
+      },
+      "CashShop_OpenFromLobby",
+      "CashShop_OpenFromLobbyOCR",
+      "CashShop_OpenFromLobbyByAnchor",
+      {
+        "name": "Common_HandleDisconnect",
+        "jump_back": true
+      },
+      {
+        "name": "Common_HandleNetworkError",
+        "jump_back": true
+      }
+    ],
+    "on_error": [
+      "Common_FailAfterLobby"
+    ]
+  }
+}
